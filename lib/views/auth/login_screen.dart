@@ -32,8 +32,215 @@ class LoginScreen extends StatelessWidget {
     }
   }
 
+  // @override
+  // Widget build(BuildContext context) {
+  //   return Scaffold(
+  //     body: Container(
+  //       width: double.infinity,
+  //       decoration: const BoxDecoration(
+  //         gradient: LinearGradient(
+  //           colors: [
+  //             AppColors.primary,
+  //             AppColors.lighterPrimary,
+  //             AppColors.extraLightestPrimary,
+  //           ],
+  //           begin: Alignment.topCenter,
+  //         ),
+  //       ),
+  //       child: Column(
+  //         crossAxisAlignment: CrossAxisAlignment.start,
+  //         children: <Widget> [
+  //           const SizedBox(height: 80),
+  //           const Padding(
+  //             padding: EdgeInsets.fromLTRB(20,20,20,80),
+  //             child: Column(
+  //               crossAxisAlignment: CrossAxisAlignment.start,
+  //               children: [
+  //               Text(
+  //                 'Login',
+  //                 style: TextStyle(color: Colors.white, fontSize: 40),
+  //               ),
+  //               const SizedBox(height: 10),
+  //               Text(
+  //                 'Welcome Back',
+  //                 style: TextStyle(color: Colors.white70, fontSize: 18),
+  //               ),
+  //             ],)
+  //
+  //
+  //           ),
+  //
+  //           Expanded(
+  //             child: Container(
+  //               width: double.infinity,
+  //               decoration: const BoxDecoration(
+  //                 color: AppColors.extraLightestPrimary,
+  //                 borderRadius: BorderRadius.vertical(top: Radius.circular(50)),
+  //               ),
+  //               child: SingleChildScrollView(
+  //                 padding: const EdgeInsets.all(20),
+  //                 child: Column(
+  //                   crossAxisAlignment: CrossAxisAlignment.center,
+  //                   children: <Widget>[
+  //                     const SizedBox(height: 30),
+  //                     // Logo
+  //                     Container(
+  //                       width: 100,
+  //                       height: 100,
+  //                       decoration: BoxDecoration(
+  //                         shape: BoxShape.circle,
+  //                         border: Border.all(color: AppColors.primary, width: 2),
+  //                         boxShadow: [
+  //                           BoxShadow(
+  //                             color: Colors.black12,
+  //                             blurRadius: 4,
+  //                             offset: Offset(0, 2),
+  //                           ),
+  //                         ],
+  //                       ),
+  //                       child: ClipOval(
+  //                         child: Image.asset(
+  //                           'lib/assets/images/logo.png',
+  //                           fit: BoxFit.cover,
+  //                         ),
+  //                       ),
+  //                     ),
+  //                     const SizedBox(height: 20),
+  //
+  //                     // Tagline
+  //                     const Text(
+  //                       "India's No.1 Business App",
+  //                       style: TextStyle(
+  //                         fontSize: 16,
+  //                         fontWeight: FontWeight.w500,
+  //                       ),
+  //                     ),
+  //                     const SizedBox(height: 60),
+  //                     // Phone input row
+  //                     Row(
+  //                       children: [
+  //                         Container(
+  //                           height: 55,
+  //                           padding:
+  //                           const EdgeInsets.symmetric(horizontal: 15),
+  //                           decoration: BoxDecoration(
+  //                             border: Border.all(color: AppColors.grey),
+  //                             borderRadius: BorderRadius.circular(10),
+  //                           ),
+  //                           child: const Center(
+  //                             child: Text(
+  //                               "+91",
+  //                               style: TextStyle(color: AppColors.black),
+  //                             ),
+  //                           ),
+  //                         ),
+  //                         const SizedBox(width: 10),
+  //                         Expanded(
+  //                           child: Container(
+  //                             height: 55,
+  //                             decoration: BoxDecoration(
+  //                               border: Border.all(color: AppColors.grey),
+  //                               borderRadius: BorderRadius.circular(10),
+  //                             ),
+  //                             padding:
+  //                             const EdgeInsets.symmetric(horizontal: 15),
+  //                             child: Center(
+  //                               child: TextField(
+  //                                 controller: _phoneController,
+  //                                 keyboardType: TextInputType.number,
+  //                                 maxLength: 10,
+  //                                 decoration: const InputDecoration(
+  //                                   border: InputBorder.none,
+  //                                   counterText: "",
+  //                                   hintText: "Enter phone number",
+  //                                 ),
+  //                               ),
+  //                             ),
+  //                           ),
+  //                         ),
+  //                       ],
+  //                     ),
+  //
+  //                     // Error text
+  //                     Obx(() {
+  //                       final errorText = _loginController.errorText.value;
+  //                       return errorText != null
+  //                           ? Padding(
+  //                         padding: const EdgeInsets.only(top: 10),
+  //                         child: Align(
+  //                           alignment: Alignment.centerLeft,
+  //                           child: Text(
+  //                             errorText,
+  //                             style: const TextStyle(
+  //                                 color: AppColors.alertRed),
+  //                           ),
+  //                         ),
+  //                       )
+  //                           : const SizedBox.shrink();
+  //                     }),
+  //
+  //                     const SizedBox(height: 5),
+  //
+  //                     // Agreement checkbox
+  //                     Obx(() {
+  //                       return Row(
+  //                         children: [
+  //                           Checkbox(
+  //                             value: _agreed.value,
+  //                             onChanged: (value) {
+  //                               _agreed.value = value ?? false;
+  //                               if (_loginController.errorText.value ==
+  //                                   "You must agree to the terms and condition") {
+  //                                 _loginController.errorText.value = null;
+  //                               }
+  //                             },
+  //                           ),
+  //                           const Text("I agree to "),
+  //                           GestureDetector(
+  //                             onTap: () {
+  //                               _launchURL("https://uxbill.com/terms-conditions");
+  //                             },
+  //                             child: const Text(
+  //                               "Terms and Condition",
+  //                               style: TextStyle(
+  //                                 color: AppColors.primary,
+  //                                 decoration: TextDecoration.underline,
+  //                               ),
+  //                             ),
+  //                           ),
+  //                         ],
+  //                       );
+  //                     }),
+  //
+  //                     const SizedBox(height: 40),
+  //
+  //                     // Login Button
+  //                     CustomButton(text: "LOGIN", isLoading: _loginController.isLoading.value,
+  //                         radius: 100,
+  //                         textSize: 14,
+  //                         onTap: _loginController.isLoading.value ? null : _onLoginPressed),
+  //                     const SizedBox(height: 20),
+  //                   ],
+  //                 ),
+  //               ),
+  //             ),
+  //           ),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+
+    final logoSize = screenWidth * 0.25; // 25% of width
+    final headlineFont = screenWidth * 0.08; // around 30-35 for 360
+    final subTitleFont = screenWidth * 0.045; // around 16
+    final tagLineFont = screenWidth * 0.04; // 14-16
+    final buttonFont = screenWidth * 0.04;
+
     return Scaffold(
       body: Container(
         width: double.infinity,
@@ -49,25 +256,31 @@ class LoginScreen extends StatelessWidget {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget> [
-            const SizedBox(height: 80),
-            const Padding(
-              padding: EdgeInsets.fromLTRB(20,20,20,80),
+          children: <Widget>[
+            SizedBox(height: screenHeight * 0.1),
+            Padding(
+              padding: EdgeInsets.fromLTRB(20, 20, 20, screenHeight * 0.05),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                Text(
-                  'Login',
-                  style: TextStyle(color: Colors.white, fontSize: 40),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  'Welcome Back',
-                  style: TextStyle(color: Colors.white70, fontSize: 18),
-                ),
-              ],)
-
-
+                  Text(
+                    'Login',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: headlineFont,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  SizedBox(height: 10),
+                  Text(
+                    'Welcome Back',
+                    style: TextStyle(
+                      color: Colors.white70,
+                      fontSize: subTitleFont,
+                    ),
+                  ),
+                ],
+              ),
             ),
 
             Expanded(
@@ -82,15 +295,16 @@ class LoginScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: <Widget>[
-                      const SizedBox(height: 30),
+                      SizedBox(height: screenHeight * 0.03),
+
                       // Logo
                       Container(
-                        width: 100,
-                        height: 100,
+                        width: logoSize,
+                        height: logoSize,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(color: AppColors.primary, width: 2),
-                          boxShadow: [
+                          boxShadow: const [
                             BoxShadow(
                               color: Colors.black12,
                               blurRadius: 4,
@@ -105,24 +319,24 @@ class LoginScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 20),
+                      SizedBox(height: screenHeight * 0.025),
 
                       // Tagline
-                      const Text(
+                      Text(
                         "India's No.1 Business App",
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize: tagLineFont,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      const SizedBox(height: 60),
-                      // Phone input row
+                      SizedBox(height: screenHeight * 0.07),
+
+                      // Phone Input Row
                       Row(
                         children: [
                           Container(
                             height: 55,
-                            padding:
-                            const EdgeInsets.symmetric(horizontal: 15),
+                            padding: const EdgeInsets.symmetric(horizontal: 15),
                             decoration: BoxDecoration(
                               border: Border.all(color: AppColors.grey),
                               borderRadius: BorderRadius.circular(10),
@@ -142,8 +356,7 @@ class LoginScreen extends StatelessWidget {
                                 border: Border.all(color: AppColors.grey),
                                 borderRadius: BorderRadius.circular(10),
                               ),
-                              padding:
-                              const EdgeInsets.symmetric(horizontal: 15),
+                              padding: const EdgeInsets.symmetric(horizontal: 15),
                               child: Center(
                                 child: TextField(
                                   controller: _phoneController,
@@ -161,7 +374,7 @@ class LoginScreen extends StatelessWidget {
                         ],
                       ),
 
-                      // Error text
+                      // Error Text
                       Obx(() {
                         final errorText = _loginController.errorText.value;
                         return errorText != null
@@ -181,7 +394,7 @@ class LoginScreen extends StatelessWidget {
 
                       const SizedBox(height: 5),
 
-                      // Agreement checkbox
+                      // Agreement Checkbox
                       Obx(() {
                         return Row(
                           children: [
@@ -212,14 +425,19 @@ class LoginScreen extends StatelessWidget {
                         );
                       }),
 
-                      const SizedBox(height: 40),
+                      SizedBox(height: screenHeight * 0.05),
 
                       // Login Button
-                      CustomButton(text: "LOGIN", isLoading: _loginController.isLoading.value,
-                          radius: 100,
-                          textSize: 14,
-                          onTap: _loginController.isLoading.value ? null : _onLoginPressed),
-                      const SizedBox(height: 20),
+                      CustomButton(
+                        text: "LOGIN",
+                        isLoading: _loginController.isLoading.value,
+                        radius: 100,
+                        textSize: buttonFont,
+                        onTap: _loginController.isLoading.value
+                            ? null
+                            : _onLoginPressed,
+                      ),
+                      SizedBox(height: screenHeight * 0.03),
                     ],
                   ),
                 ),
@@ -230,4 +448,5 @@ class LoginScreen extends StatelessWidget {
       ),
     );
   }
+
 }

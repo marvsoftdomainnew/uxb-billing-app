@@ -106,18 +106,140 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
     }
   }
 
+  // @override
+  // Widget build(BuildContext context) {
+  //   return Scaffold(
+  //     backgroundColor: AppColors.white,
+  //     body: SafeArea(
+  //       child: Center(
+  //         child: Padding(
+  //           padding: const EdgeInsets.only(left: 16, right: 16, top: 10),
+  //           child: SingleChildScrollView(
+  //             child: ConstrainedBox(
+  //               constraints: BoxConstraints(
+  //                 minHeight: MediaQuery.of(context).size.height - MediaQuery.of(context).padding.top - 30,
+  //               ),
+  //               child: IntrinsicHeight(
+  //                 child: Column(
+  //                   children: [
+  //                     Align(
+  //                       alignment: Alignment.centerLeft,
+  //                       child: Container(
+  //                         decoration: BoxDecoration(
+  //                           color:AppColors.extraLightestPrimary,
+  //                           borderRadius: BorderRadius.circular(12),
+  //                           border: Border.all(
+  //                             color: Colors.grey.shade300,
+  //                             width: 0.5,
+  //                           ),
+  //                         ),
+  //                         child: IconButton(
+  //                           icon: const Icon(
+  //                             Icons.arrow_back,
+  //                             color: AppColors.lighterPrimary,
+  //                           ),
+  //                           onPressed: () {
+  //                             Get.back();
+  //                           },
+  //                         ),
+  //                       ),
+  //                     ),
+  //
+  //                     const SizedBox(height: 40),
+  //                     Container(
+  //                       width: 100,
+  //                       height: 100,
+  //                       decoration: BoxDecoration(
+  //                         shape: BoxShape.circle,
+  //                         border: Border.all(color: AppColors.primary, width: 2),
+  //                         boxShadow: [
+  //                           BoxShadow(
+  //                             color: Colors.black12,
+  //                             blurRadius: 4,
+  //                             offset: Offset(0, 2),
+  //                           ),
+  //                         ],
+  //                       ),
+  //                       child: ClipOval(
+  //                         child: Image.asset(
+  //                           'lib/assets/images/logo.png',
+  //                           fit: BoxFit.cover,
+  //                         ),
+  //                       ),
+  //                     ),
+  //                     const SizedBox(height: 40),
+  //                     Padding(
+  //                       padding: const EdgeInsets.symmetric(horizontal: 16),
+  //                       child: Align(alignment:Alignment.centerLeft,
+  //                           child: const Text("Enter your verification code", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold))),
+  //                     ),
+  //                     const SizedBox(height: 10),
+  //                     Padding(
+  //                       padding: const EdgeInsets.symmetric(horizontal: 16),
+  //                       child: Text("We have sent the verification code to this number +91 $mobile", style: const TextStyle(color: AppColors.grey)),
+  //                     ),
+  //                     const SizedBox(height: 30),
+  //                     Row(
+  //                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+  //                       children: List.generate(6, _otpBox),
+  //                     ),
+  //                     const SizedBox(height: 30),
+  //                     TextButton(
+  //                       onPressed: _secondsRemaining == 0
+  //                           ? () {
+  //                         _loginController.login(int.parse(mobile!), navigateToOtp: false);
+  //                       }
+  //                           : null,
+  //                       child: Text(
+  //                         _secondsRemaining > 0
+  //                             ? "RESEND OTP IN $_secondsRemaining SECONDS"
+  //                             : "Resend OTP",
+  //                         style: TextStyle(
+  //                           color: _secondsRemaining > 0
+  //                               ? AppColors.grey
+  //                               : AppColors.primary,
+  //                           fontWeight: FontWeight.w500,
+  //                         ),
+  //                       ),
+  //                     ),
+  //
+  //
+  //                     const SizedBox(height: 60),
+  //                     CustomButton(text: "VERIFY", isLoading: _otpVerificationController.isLoading.value,
+  //                         radius: 100,
+  //                         textSize: 14,
+  //                         onTap: _otpVerificationController.isLoading.value ? null : _onVerifyPressed),
+  //                     const SizedBox(height: 20), // Bottom spacing
+  //                   ],
+  //                 ),
+  //               ),
+  //             ),
+  //           ),
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+    final logoSize = screenWidth * 0.25;
+    final headingFont = screenWidth * 0.045; // ~16-18
+    final subTextFont = screenWidth * 0.035; // ~12-14
+    final otpBoxSize = screenWidth * 0.11;   // ~40-45
+    final buttonFont = screenWidth * 0.04;
+
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
         child: Center(
           child: Padding(
-            padding: const EdgeInsets.only(left: 16, right: 16, top: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             child: SingleChildScrollView(
               child: ConstrainedBox(
                 constraints: BoxConstraints(
-                  minHeight: MediaQuery.of(context).size.height - MediaQuery.of(context).padding.top - 30,
+                  minHeight: screenHeight - MediaQuery.of(context).padding.top - 30,
                 ),
                 child: IntrinsicHeight(
                   child: Column(
@@ -126,7 +248,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                         alignment: Alignment.centerLeft,
                         child: Container(
                           decoration: BoxDecoration(
-                            color:AppColors.extraLightestPrimary,
+                            color: AppColors.extraLightestPrimary,
                             borderRadius: BorderRadius.circular(12),
                             border: Border.all(
                               color: Colors.grey.shade300,
@@ -134,25 +256,22 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                             ),
                           ),
                           child: IconButton(
-                            icon: const Icon(
-                              Icons.arrow_back,
-                              color: AppColors.lighterPrimary,
-                            ),
-                            onPressed: () {
-                              Get.back();
-                            },
+                            icon: const Icon(Icons.arrow_back, color: AppColors.lighterPrimary),
+                            onPressed: () => Get.back(),
                           ),
                         ),
                       ),
 
-                      const SizedBox(height: 40),
+                      SizedBox(height: screenHeight * 0.05),
+
+                      // Logo
                       Container(
-                        width: 100,
-                        height: 100,
+                        width: logoSize,
+                        height: logoSize,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(color: AppColors.primary, width: 2),
-                          boxShadow: [
+                          boxShadow: const [
                             BoxShadow(
                               color: Colors.black12,
                               blurRadius: 4,
@@ -167,23 +286,77 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 40),
+
+                      SizedBox(height: screenHeight * 0.05),
+
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Align(alignment:Alignment.centerLeft,
-                            child: const Text("Enter your verification code", style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold))),
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            "Enter your verification code",
+                            style: TextStyle(
+                              fontSize: headingFont,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
                       ),
                       const SizedBox(height: 10),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Text("We have sent the verification code to this number +91 $mobile", style: const TextStyle(color: AppColors.grey)),
+                        child: Text(
+                          "We have sent the verification code to this number +91 $mobile",
+                          style: TextStyle(
+                            color: AppColors.grey,
+                            fontSize: subTextFont,
+                          ),
+                        ),
                       ),
-                      const SizedBox(height: 30),
+
+                      SizedBox(height: screenHeight * 0.04),
+
+                      // OTP Boxes
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: List.generate(6, _otpBox),
+                        children: List.generate(6, (index) {
+                          return SizedBox(
+                            width: otpBoxSize,
+                            height: otpBoxSize,
+                            child: TextField(
+                              controller: _controllers[index],
+                              focusNode: _focusNodes[index],
+                              keyboardType: TextInputType.number,
+                              maxLength: 1,
+                              textAlign: TextAlign.center,
+                              textAlignVertical: TextAlignVertical.center,
+                              style: TextStyle(
+                                fontSize: screenWidth * 0.05,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              decoration: InputDecoration(
+                                counterText: "",
+                                contentPadding: EdgeInsets.zero,
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                  borderSide: const BorderSide(color: AppColors.primary),
+                                ),
+                              ),
+                              onChanged: (value) {
+                                if (value.length == 1 && index < 5) {
+                                  _focusNodes[index + 1].requestFocus();
+                                } else if (value.isEmpty && index > 0) {
+                                  _focusNodes[index - 1].requestFocus();
+                                }
+                              },
+                            ),
+                          );
+                        }),
                       ),
-                      const SizedBox(height: 30),
+
+                      SizedBox(height: screenHeight * 0.04),
+
+                      // Resend OTP
                       TextButton(
                         onPressed: _secondsRemaining == 0
                             ? () {
@@ -192,24 +365,27 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                             : null,
                         child: Text(
                           _secondsRemaining > 0
-                              ? "RESEND OTP IN $_secondsRemaining SECONDS"
+                              ? "Resend OTP in $_secondsRemaining second"
                               : "Resend OTP",
                           style: TextStyle(
-                            color: _secondsRemaining > 0
-                                ? AppColors.grey
-                                : AppColors.primary,
+                            color: _secondsRemaining > 0 ? AppColors.grey : AppColors.primary,
                             fontWeight: FontWeight.w500,
+                            fontSize: subTextFont,
                           ),
                         ),
                       ),
 
+                      SizedBox(height: screenHeight * 0.08),
 
-                      const SizedBox(height: 60),
-                      CustomButton(text: "VERIFY", isLoading: _otpVerificationController.isLoading.value,
-                          radius: 100,
-                          textSize: 14,
-                          onTap: _otpVerificationController.isLoading.value ? null : _onVerifyPressed),
-                      const SizedBox(height: 20), // Bottom spacing
+                      // Verify Button
+                      Obx(() => CustomButton(
+                        text: "Verify",
+                        isLoading: _otpVerificationController.isLoading.value,
+                        radius: 100,
+                        textSize: buttonFont,
+                        onTap: _otpVerificationController.isLoading.value ? null : _onVerifyPressed,
+                      )),
+                      SizedBox(height: screenHeight * 0.03),
                     ],
                   ),
                 ),
@@ -220,6 +396,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
       ),
     );
   }
+
 
 }
 

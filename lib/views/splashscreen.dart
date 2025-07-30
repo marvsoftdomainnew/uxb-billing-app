@@ -60,6 +60,9 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final imageSize = screenWidth * 0.35; // 35% of screen width
+
     return Scaffold(
       backgroundColor: Colors.white,
       body: Center(
@@ -68,11 +71,11 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
           child: ScaleTransition(
             scale: _scaleAnimation,
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(35),
+              borderRadius: BorderRadius.circular(imageSize * 0.25), // proportional border radius
               child: Image.asset(
                 'lib/assets/images/logo.png',
-                height: 200,
-                width: 200,
+                height: imageSize,
+                width: imageSize,
                 fit: BoxFit.cover,
               ),
             ),
@@ -81,5 +84,6 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
       ),
     );
   }
+
 }
 
