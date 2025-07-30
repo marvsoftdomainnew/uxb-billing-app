@@ -1,448 +1,606 @@
-import 'package:audioplayers/audioplayers.dart';
+import 'package:billing_app/roots/routes.dart';
+import 'package:billing_app/viewmodels/get_product_controller.dart';
+import 'package:billing_app/services/printer_service.dart';
+import 'package:billing_app/views/sale%20and%20invoice/widgets/product_card.dart';
+import 'package:billing_app/widgets/custom_appBar.dart';
+import 'package:billing_app/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
-import '../add_product_screen.dart';
+import 'package:get/get.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../../constants/api_constants.dart';
+import '../../constants/app_colors.dart';
+import '../../constants/app_keys.dart';
+import '../../models/responses/get_category_response.dart';
+import '../../models/responses/get_product_response.dart';
+import '../../services/sharedpreferences_service.dart';
+import '../../utils/network_utils.dart';
+import '../../viewmodels/create_order_controller.dart';
+import '../../viewmodels/selected_index_controller.dart';
+import '../../viewmodels/get_category_controller.dart';
+import '../../viewmodels/payment_method_controller.dart';
 
 class SaleInvoiceScreen extends StatefulWidget {
   const SaleInvoiceScreen({super.key});
 
   @override
-  _SaleInvoiceScreenState createState() => _SaleInvoiceScreenState();
+  State<SaleInvoiceScreen> createState() => _SaleInvoiceScreenState();
 }
 
 class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
+  Map<int, double> itemOffsets = {};
+
+  final GetCategoryController _getCategoryController = Get.put(GetCategoryController(),);
+  final GetProductController _getProductController = Get.put(GetProductController(),);
+  final SelectedIndexController _selectedIndexController = Get.put(SelectedIndexController(),);
+  final CreateOrderController _createOrderController = Get.put(CreateOrderController(),);
+  final PaymentMethodController _paymentMethodController = Get.put(PaymentMethodController());
+
+  final ScrollController _scrollController = ScrollController();
+  bool _isCategoryTapped = false;
+
   int selectedIndex = 0;
+  double totalPrice = 0.0;
+  Map<Product, int> productCounts = {};
+  List<GlobalKey> itemKeys = [];
+  bool _hasInternet = true;
+  bool _checkingInternet = true;
 
-  final List<String> categories = [
-    'All',
-    'Food',
-    'Drink',
-    'Cloth',
-    'Sweets',
-    'Flowers',
-  ];
+  void scrollToCategory(int index) async {
+    setState(() => selectedIndex = index);
+    _isCategoryTapped = true;
 
-  final Map<String, List<Product>> allItems = {
-    'All': [
-      Product(
-        name: 'Tomato',
-        count: 0,
-        mrp: 20,
-        image: 'https://cdn.moglix.com/p/0m0AB951nIwtm-xxlarge.jpg',
-      ),
-      Product(
-        name: 'Onion',
-        count: 0,
-        mrp: 38,
-        image: 'https://cdn.moglix.com/p/0m0AB951nIwtm-xxlarge.jpg',
-      ),
-      Product(
-        name: 'Bun',
-        count: 0,
-        mrp: 16,
-        image: 'https://cdn.moglix.com/p/0m0AB951nIwtm-xxlarge.jpg',
-      ),
-      Product(
-        name: 'Pot',
-        count: 0,
-        mrp: 41,
-        image: 'https://cdn.moglix.com/p/0m0AB951nIwtm-xxlarge.jpg',
-      ),
-      Product(
-        name: 'Pot',
-        count: 0,
-        mrp: 41,
-        image: 'https://cdn.moglix.com/p/0m0AB951nIwtm-xxlarge.jpg',
-      ),
-    ],
-    'Food': [],
-    'Drink': [],
-    'Cloth': [],
-    'Sweets': [],
-    'Flowers': [],
-  };
+    await Future.delayed(Duration(milliseconds: 100));
+
+    final keyContext = itemKeys[index].currentContext;
+
+    if (keyContext != null) {
+      await Scrollable.ensureVisible(
+        keyContext,
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeInOut,
+        // alignment: 0.1,
+      );
+    } else if (itemOffsets.containsKey(index)) {
+      await _scrollController.animateTo(
+        itemOffsets[index]!,
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeInOut,
+      );
+    }
+
+    await Future.delayed(const Duration(milliseconds: 200));
+    _isCategoryTapped = false;
+  }
+  int? _isAppActive;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkInternet();
+    _getCategoryController.getItemCategory().then((_) {
+      _getProductController.getProductList().then((_) {
+        setState(() {
+          itemKeys = List.generate(
+            _getCategoryController.categoryList.length,
+            (_) => GlobalKey(),
+          );
+        });
+      });
+    });
+    _scrollController.addListener(_onScroll);
+    _loadAppActiveStatus();
+  }
+  Future<void> _loadAppActiveStatus() async {
+    final prefs = await SharedPreferencesService.getInstance();
+    setState(() {
+      _isAppActive = prefs.getInt(AppKeys.isAppActiveKey) ?? 0;
+    });
+  }
+  void _checkInternet() async {
+    _hasInternet = await NetworkUtils.hasInternet();
+    setState(() {
+      _checkingInternet = false;
+    });
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  Map<String, List<Product>> get allItems {
+    final categories = _getCategoryController.categoryList;
+    final products = _getProductController.productList;
+    final Map<String, List<Product>> groupedItems = {};
+
+    for (var category in categories) {
+      groupedItems[category.name ?? ''] =
+          products
+              .where((product) => product.categoryId == category.id)
+              .toList();
+    }
+
+    return groupedItems;
+  }
+
+  void _onScroll() {
+    if (_isCategoryTapped) return; // Ignore scroll while category is tapped
+
+    for (int i = 0; i < itemKeys.length; i++) {
+      final keyContext = itemKeys[i].currentContext;
+      if (keyContext != null) {
+        final box = keyContext.findRenderObject() as RenderBox;
+        final position = box.localToGlobal(Offset.zero);
+
+        if (position.dy >= 0 && position.dy <= 150) {
+          if (selectedIndex != i) {
+            setState(() {
+              selectedIndex = i;
+            });
+          }
+          break;
+        }
+      }
+    }
+  }
+
+  void _updateTotalPrice() {
+    double newTotal = 0.0;
+    for (var entry in productCounts.entries) {
+      final price = double.tryParse(entry.key.price ?? '0') ?? 0;
+      newTotal += entry.value * price;
+    }
+    setState(() => totalPrice = newTotal);
+  }
+
+  Future<void> _createOrderOnce({
+    required BuildContext context,
+    required String fromButton,
+  }) async {
+
+    final selectedProductData = productCounts.entries.map((entry) => {'id': entry.key.id, 'count': entry.value},).toList();
+
+    await _createOrderController.createOrderCont(
+      context: context,
+      selectedItems: selectedProductData,
+      customerName: '',
+      customerMobile: '',
+      cgst: '',
+      sgst: '',
+      serviceCharge: '',
+      discount: '',
+      fromButton: fromButton,
+    );
+
+  }
+
 
   @override
   Widget build(BuildContext context) {
-    final selectedCategory = categories[selectedIndex];
-    final List<Product> items = selectedCategory == 'All'
-        ? allItems['All']!
-        : allItems[selectedCategory]!;
-
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.deepPurple,
-        title: const Text(
-          'Sale | Invoice',
-          style: TextStyle(color: Colors.white),
-        ),
-        leading: const BackButton(color: Colors.white),
-        centerTitle: true,
+      backgroundColor: AppColors.white,
+      appBar: CustomAppBar(
+        title: "Sale | Invoice",
+        showBack: true,
+        onBack: () => Navigator.pop(context),
+        // showAdd: true,
       ),
-      body: Column(
-        children: [
-          const SizedBox(height: 10),
-          Align(
-            alignment: Alignment.centerRight,
-            child: InkWell(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => AddProductScreen()),
+      body:_checkingInternet
+              ? const Center(child: CircularProgressIndicator())
+              : !_hasInternet
+              ? _noInternetWidget()
+              : Obx(() {
+                final categories = _getCategoryController.categoryList;
+                if (_getCategoryController.isLoading.value) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+
+                if (categories.isEmpty) {
+                  return _emptyCategoryWidget();
+                }
+
+                return Column(
+                  children: [
+                    const SizedBox(height: 5),
+                    Expanded(
+                      child: Column(
+                        children: [
+                          SizedBox(height: 3,),
+                          _buildCategoryPanel(categories),
+                          SizedBox(height: 8,),
+                          Expanded(
+                            child: _buildGroupedProductSection(categories),
+                          ),
+                        ],
+                      ),
+                    ),
+                    /// payment method
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8.0, left: 12),
+                      child: Row(
+                        children: [
+                          _buildBorderButton('Cash'),
+                          _buildBorderButton('Card'),
+                          _buildBorderButton('UPI'),
+                        ],
+                      ),
+                    ),
+
+                    _buildFooterSection(context),
+                  ],
                 );
+              }),
+    );
+  }
+  void _showSubscriptionDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (_) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          title: const Text("Subscription Required"),
+          content: const Text("Please subscribe to activate KOT printing."),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text("Later"),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(context);
+                _launchURL("https://uxbill.com/");
               },
-              child: Container(
-                margin: const EdgeInsets.only(right: 16),
-                padding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
-                decoration: BoxDecoration(
-                  color: Colors.deepPurpleAccent.shade100,
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: Colors.deepPurpleAccent,
-                    width: 1.5,
-                  ),
-                ),
-                child: const Text(
-                  '+ Item',
-                  style: TextStyle(color: Colors.white, fontSize: 14),
-                ),
-              ),
+              child: const Text("Subscribe Now"),
+            ),
+          ],
+        );
+      },
+    );
+  }
+  void _launchURL(String url) async {
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+
+  Widget _buildBorderButton(String value) {
+    return Obx(() {
+      final isSelected = _paymentMethodController.selectedPaymentMethod.value == value;
+
+      return GestureDetector(
+        onTap: () {
+          _paymentMethodController.selectMethod(value);
+        },
+        child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 2),
+          decoration: BoxDecoration(
+            color: isSelected ? AppColors.accentGreen : Colors.white,
+            border: Border.all(
+              color: isSelected ? AppColors.primary : Colors.grey,
+              width: 1,
+            ),
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: Text(
+            value,
+            style: TextStyle(
+              color: isSelected ? AppColors.white : Colors.black,
+              fontSize: 11,
             ),
           ),
-          Expanded(
-            child: Row(
-              children: [
-                Container(
-                  width: 70,
-                  color: Colors.grey[200],
-                  child: ListView.builder(
-                    itemCount: categories.length,
-                    itemBuilder: (context, index) {
-                      return GestureDetector(
-                        onTap: () => setState(() => selectedIndex = index),
-                        child: Container(
-                          height: 20,
-                          color: selectedIndex == index
-                              ? Colors.green[100]
-                              : Colors.transparent,
-                          padding: const EdgeInsets.symmetric(vertical:0),
-                          child: Center(
-                            child: Text(
-                              categories[index],
-                              textAlign: TextAlign.center,
-                              style: TextStyle(fontSize: 10,color: Colors.black),
-                              maxLines: 1,
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 6),
-                    child: GridView.builder(
-                      itemCount: items.length,
-                      gridDelegate:
-                      const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        crossAxisSpacing: 5,
-                        mainAxisSpacing: 10,
-                        childAspectRatio: 0.55, // Adjust the aspect ratio to make the cards smaller
-                      ),
-                      itemBuilder: (context, index) {
-                        return ProductCard(product: items[index]);
-                      },
-                    ),
-                  ),
-                ),
-              ],
-            ),
+        ),
+      );
+    });
+  }
+
+
+  Widget _noInternetWidget() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: const [
+          Icon(Icons.wifi_off, size: 60, color: Colors.red),
+          SizedBox(height: 12),
+          Text(
+            'No Internet Connection',
+            style: TextStyle(fontSize: 18, color: Colors.red),
           ),
         ],
       ),
     );
   }
-}
 
-class Product {
-  final String name;
-  final double count;
-  final double mrp;
-  final String image;
-
-  Product({
-    required this.name,
-    required this.count,
-    required this.mrp,
-    required this.image,
-  });
-}
-
-// class ProductCard extends StatelessWidget {
-//   final Product product;
-//
-//   const ProductCard({super.key, required this.product});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     final screenWidth = MediaQuery.of(context).size.width;
-//
-//     return SizedBox(
-//       child: Stack(
-//         children: [
-//           Container(
-//             color: Colors.grey.shade100,
-//             child: Padding(
-//               padding: const EdgeInsets.all(5),
-//               child: Column(
-//                 children: [
-//                   Image.network(
-//                     product.image,
-//                     width: screenWidth * 0.22,
-//                     height: screenWidth * 0.20,
-//                     fit: BoxFit.cover,
-//                   ),
-//                   const SizedBox(height: 4),
-//                   Text(
-//                     product.name,
-//                     textAlign: TextAlign.center,
-//                     style: const TextStyle(fontSize: 12,fontWeight: FontWeight.bold),
-//                   ),
-//                   const Spacer(),
-//                   Row(
-//                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                     children: [
-//                       Container(
-//                         height: 20,
-//                         width: 20,
-//                         alignment: Alignment.center,
-//                         decoration: BoxDecoration(
-//                           border: Border.all(color: Colors.black),
-//                           borderRadius: BorderRadius.circular(4),
-//                         ),
-//                         child: Text(
-//                           "${product.count}",
-//                           style: const TextStyle(fontSize: 10),
-//                         ),
-//                       ),
-//                       Container(
-//                         height: 20,
-//                         width: 20,
-//                         padding: const EdgeInsets.symmetric(horizontal: 6),
-//                         alignment: Alignment.center,
-//                         decoration: BoxDecoration(
-//                           border: Border.all(color: Colors.black),
-//                           borderRadius: BorderRadius.circular(4),
-//                           // Simulate dotted border using a dashed decoration
-//                         ),
-//                         child: Text(
-//                           "${product.mrp}",
-//                           style: const TextStyle(
-//                             fontSize: 10,
-//                             color: Colors.grey,
-//                           ),
-//                         ),
-//                       ),
-//                     ],
-//                   ),
-//                 ],
-//               ),
-//             ),
-//           ),
-//           Positioned(
-//             top: 0,
-//             right: 0,
-//             child: Material(
-//               elevation: 3,
-//               shape: RoundedRectangleBorder(
-//                 borderRadius: BorderRadius.circular(6),
-//               ),
-//               color: Colors.red,
-//               child: InkWell(
-//                 borderRadius: BorderRadius.circular(6),
-//                 onTap: () {
-//                   // Add delete/remove action here if needed
-//                 },
-//                 child: const SizedBox(
-//                   height: 20,
-//                   width: 20,
-//                   child: Icon(
-//                     Icons.close,
-//                     size: 14,
-//                     color: Colors.white,
-//                   ),
-//                 ),
-//               ),
-//             ),
-//           ),
-//         ]
-//       ),
-//     );
-//   }
-// }
-class ProductCard extends StatefulWidget {
-  final Product product;
-
-  const ProductCard({super.key, required this.product});
-
-  @override
-  State<ProductCard> createState() => _ProductCardState();
-}
-
-class _ProductCardState extends State<ProductCard> {
-  int count = 0;
-  final AudioPlayer _player = AudioPlayer();
-
-  Future<void> _incrementCount() async {
-    await _playTapSound();
-    setState(() {
-      count++;
-    });
-  }
-
-  void _resetCount() {
-    setState(() {
-      count = 0;
-    });
-  }
-  Future<void> _playTapSound() async {
-    try {
-      await _player.play(AssetSource('lib/assets/tape.aac'));
-    } catch (e) {
-      debugPrint("Error playing sound: $e");
-    }
-  }
-  @override
-  void dispose() {
-    _player.dispose();
-    super.dispose();
-  }
-
-
-  @override
-  Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final bool showCross = count > 0;
-
-    return GestureDetector(
-      onTap: _incrementCount,
-      child: Stack(
+  Widget _emptyCategoryWidget() {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Container(
-            decoration: BoxDecoration(
-              color: count > 0 ? Colors.green.shade400 : Colors.grey.shade100,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(5),
+          const Text(
+            'No categories found.\n Please add your first category.',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 16),
+          ),
+          const SizedBox(height: 16),
+          ElevatedButton(
+            onPressed: () {
+              _selectedIndexController.changeTab(2);
+              Future.delayed(const Duration(milliseconds: 300), () {
+                Navigator.of(context).pop();
+              });
+            },
+            child: const Text('Add Category'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCategoryPanel(List<CategoryModel> categories) {
+    return SizedBox(
+      height: 90,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: categories.length,
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        itemBuilder: (context, index) {
+          final category = categories[index];
+          final isSelected = selectedIndex == index;
+          return GestureDetector(
+            onTap: () {
+              scrollToCategory(index);
+            },
+            child: Container(
+              width: 80,
+              margin: const EdgeInsets.only(right: 5),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                color:
+                isSelected
+                    ? AppColors.primary.withOpacity(0.1)
+                    : Colors.transparent,
+                border: Border.all(
+                  color: isSelected ? AppColors.primary : Colors.grey.shade300,
+                  width: 1.5,
+                ),
+              ),
+              padding: const EdgeInsets.all(3),
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  CircleAvatar(
+                    radius: 24,
+                    backgroundColor: Colors.grey.shade200,
+                    backgroundImage: category.image != null && category.image!.isNotEmpty
+                        ? NetworkImage(
+                      '${ApiConstants.ImageBaseUrl}/${category.image}',
+                    )
+                        : const AssetImage(
+                      "assets/images/placeholder.png",
+                    ) as ImageProvider,
+                  ),
+                  const SizedBox(height: 6),
                   SizedBox(
-                    width: screenWidth * 0.22,
-                    height: screenWidth * 0.20,
-                    child: Image.network(
-                      widget.product.image,
-                      fit: BoxFit.cover,
+                    width: 68,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        "${category.name ?? ''} (${category.productCount ?? 0})",
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: isSelected ? AppColors.primary : Colors.black,
+                        ),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    widget.product.name,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
-                  ),
-                  const Spacer(),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Container(
-                        height: 20,
-                        width: 20,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          border: Border.all(color: Colors.black),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          "$count",
-                          style: const TextStyle(fontSize: 10),
-                        ),
-                      ),
-                      Container(
-                        height: 20,
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          border: Border.all(color: Colors.black,),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          "${widget.product.mrp}",
-                          style: const TextStyle(
-                            fontSize: 10,
-                            color: Colors.grey,
-                          ),
-                        ),
-                      ),
-                    ],
                   ),
                 ],
               ),
             ),
-          ),
-          if (showCross)
-          Positioned(
-            top: 0,
-            right: 0,
-            child: Material(
-              elevation: 3,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(6),
-              ),
-              color: Colors.red,
-              child: InkWell(
-                borderRadius: BorderRadius.circular(6),
-                onTap: _resetCount,
-                child: const SizedBox(
-                  height: 20,
-                  width: 20,
-                  child: Icon(
-                    Icons.close,
-                    size: 14,
-                    color: Colors.white,
+          );
+        },
+      ),
+    );
+  }
+  Widget _buildGroupedProductSection(List<CategoryModel> categories) {
+    if (categories.isEmpty || itemKeys.length != categories.length) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    final grouped = allItems;
+
+    return ListView.builder(
+      controller: _scrollController,
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      itemCount: categories.length,
+      itemBuilder: (context, index) {
+        final category = categories[index];
+        final products = grouped[category.name] ?? [];
+
+        return LayoutBuilder(
+          builder: (context, constraints) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              final box =
+                  itemKeys[index].currentContext?.findRenderObject()
+                      as RenderBox?;
+              if (box != null && box.hasSize) {
+                final offset = box.localToGlobal(
+                  Offset.zero,
+                  ancestor: context.findRenderObject(),
+                );
+                itemOffsets[index] = _scrollController.offset + offset.dy;
+              }
+            });
+
+            return Container(
+              key: itemKeys[index],
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    category.name ?? '',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
+                  Container(
+                    width: double.infinity,
+                    height: 1,
+                    color: AppColors.primary,
+                  ),
+                  const SizedBox(height: 8),
+                  GridView.builder(
+                    itemCount: products.length,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 4,
+                          crossAxisSpacing: 8,
+                          mainAxisSpacing: 10,
+                          childAspectRatio: 0.5,
+                        ),
+                    itemBuilder: (context, idx) {
+                      final product = products[idx];
+                      return ProductCard(
+                        product: product,
+                        onPriceChanged: (double value) {
+                          final price =
+                              double.tryParse(product.price ?? '0') ?? 0;
+                          final count =
+                              (price == 0) ? 0 : (value / price).round();
+                          if (count == 0) {
+                            productCounts.remove(product);
+                          } else {
+                            productCounts[product] = count;
+                          }
+                          _updateTotalPrice();
+                        },
+                      );
+                    },
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Widget _buildFooterSection(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.fromLTRB(
+        12,
+        6,
+        12,
+        6 + MediaQuery.of(context).padding.bottom,
+      ),
+      color: AppColors.white,
+      child: Row(
+        children: [
+          Expanded(
+            flex: 1,
+            child: CustomButton(
+              text: "KOT",
+              onTap: totalPrice < 1
+                      ? null
+                      : () async {
+                        if (productCounts.isEmpty) return;
+                        if (_isAppActive == 0) {
+                          _showSubscriptionDialog(context);
+                          return;
+                        }
+                        await _createOrderOnce(context: context, fromButton: "kot");
+                        final now = DateTime.now();
+                        final kotDate = "${now.day.toString().padLeft(2, '0')}-${now.month.toString().padLeft(2, '0')}-${now.year}";
+                        final kotTime = TimeOfDay.fromDateTime(
+                          now,
+                        ).format(context);
+                        await PrinterService.printKot(context, productCounts, kotDate, kotTime,);
+                      },
+              height: 40,
+              textSize: 12,
+              radius: 5,
+              isDisabled: totalPrice < 1,
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            flex: 1,
+            child: CustomButton(
+              text: "Bill",
+              onTap: () async {
+                await _createOrderOnce(context: context, fromButton: "BillButton");
+              },
+              height: 40,
+              textSize: 12,
+              radius: 5,
+              isDisabled: totalPrice < 1 ,
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            flex: 1,
+            child: GestureDetector(
+              onTap: totalPrice < 1 ? null
+                      : () {
+                        final selectedProductData =
+                            productCounts.entries
+                                .map(
+                                  (entry) => {
+                                    'id': entry.key.id,
+                                    'count': entry.value,
+                                  },
+                                )
+                                .toList();
+                        Get.toNamed(
+                          AppRoutes.customerDetail,
+                          arguments: selectedProductData,
+                        );
+                      },
+              child: Container(
+                height: 40,
+                decoration: BoxDecoration(
+                  color:totalPrice < 1
+                          ? AppColors.lighterGrey
+                          : AppColors.primary,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                alignment: Alignment.center,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      '₹ ${totalPrice.toStringAsFixed(1)}',
+                      style: TextStyle(
+                        color: totalPrice < 1 ? AppColors.darkGrey : Colors.white,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                      ),
+                    ),
+                    Text(
+                      'Tax Invoice',
+                      style: TextStyle(
+                        color: totalPrice < 1
+                                ? AppColors.darkGrey
+                                : AppColors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
-//             Positioned(
-//               top: 4,
-//               right: 4,
-//               child: Material(
-//                 color: Colors.transparent,
-//                 elevation: 2,
-//                 child: InkWell(
-//                   onTap: _resetCount,
-//                   borderRadius: BorderRadius.circular(10),
-//                   child: Container(
-//                     decoration: BoxDecoration(
-//                       color: Colors.red,
-//                       borderRadius: BorderRadius.circular(10),
-//                     ),
-//                     padding: const EdgeInsets.all(2),
-//                     child: const Icon(
-//                       Icons.close,
-//                       size: 12,
-//                       color: Colors.white,
-//                     ),
-//                   ),
-//                 ),
-//               ),
-//             ),
         ],
       ),
     );

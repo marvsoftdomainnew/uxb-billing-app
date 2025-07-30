@@ -1,23 +1,53 @@
+import 'package:billing_app/views/category/add_category_screen.dart';
+import 'package:billing_app/views/complete_profile_screen.dart';
+import 'package:billing_app/views/customer_details_screen.dart';
+import 'package:billing_app/views/order/order_details_screen.dart';
+import 'package:billing_app/views/setting/settings_screen.dart';
+import 'package:billing_app/views/splashscreen.dart';
+import 'package:billing_app/views/subscription_screen.dart';
+import 'package:billing_app/views/product/add_product_screen.dart';
 import 'package:billing_app/views/auth/login_screen.dart';
 import 'package:billing_app/views/auth/otp_verification_screen.dart';
-import 'package:billing_app/views/dashboard_screen.dart';
-import 'package:billing_app/views/day_book_report_screen.dart';
-import 'package:billing_app/views/home_screen.dart';
-import 'package:billing_app/views/inventory_screen.dart';
-import 'package:billing_app/views/reports_screen.dart';
-import 'package:billing_app/views/sale%20and%20invoice/sale_report_screen.dart';
+import 'package:billing_app/views/dashboard/dashboard_screen.dart';
+import 'package:billing_app/views/dashboard/home/home_screen.dart';
+import 'package:billing_app/views/order/order_summary_screen.dart';
+import 'package:billing_app/views/product/product_screen.dart';
+import 'package:billing_app/views/dashboard/reports_screen.dart';
+import 'package:billing_app/views/profile/profile_screen.dart';
+import 'package:billing_app/views/reports/cash_report_screen.dart';
+import 'package:billing_app/views/reports/gst_report_screen.dart';
+import 'package:billing_app/views/reports/kot_report_screen.dart';
+import 'package:billing_app/views/reports/online_report_screen.dart';
+import 'package:billing_app/views/sale%20and%20invoice/sale_invoice_screen.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import 'package:get/get_navigation/src/routes/transitions_type.dart';
+import '../views/order/order_screen.dart';
+import '../views/reports/seles_report_screen.dart';
 
 class AppRoutes {
+  static const splash = '/splash';
   static const login = '/login';
   static const otpVerification = '/otpVerification';
   static const dashboard = '/dashboard';
   static const home = '/home';
-  static const inventory = '/inventory';
-  static const dayBookreport = '/dayBookreport';
+  static const product = '/product';
   static const reports = '/reports';
-  static const saleReports = '/saleReports';
+  static const addCategory = '/addCategory';
+  static const addProduct = '/addProduct';
+  static const saleInvoice = '/saleInvoice';
+  static const orderSummaryScreen = '/orderSummaryScreen';
+  static const order = '/order';
+  static const customerDetail = '/customerDetail';
+  static const completeProfile = '/completeProfile';
+  static const salesReport = '/salesReport';
+  static const cashReport = '/cashReport';
+  static const onlineReport = '/onlineReport';
+  static const kotReport = '/kotReport';
+  static const gstReport = '/gstReport';
+  static const subscribe = '/subscribe';
+  static const profile = '/profile';
+  static const orderDetail = '/orderDetail';
+  static const settings = '/settings';
 
 
   static const _defaultTransition = Transition.cupertino;
@@ -37,14 +67,29 @@ class AppRoutes {
 
   static List<GetPage> getRoutes() {
     return [
+      _buildPage(name: splash, page: () => SplashScreen()),
       _buildPage(name: login, page: () => LoginScreen()),
       _buildPage(name: otpVerification, page: () => OtpVerificationScreen()),
       _buildPage(name: dashboard, page: () => DashboardScreen()),
       _buildPage(name: home, page: () => HomeScreen()),
-      _buildPage(name: inventory, page: () => InventoryScreen()),
-      _buildPage(name: dayBookreport, page: () => DayBookReportScreen()),
+      _buildPage(name: product, page: () => ProductScreen()),
       _buildPage(name: reports, page: () => ReportsScreen()),
-      _buildPage(name: saleReports, page: () => SaleReportScreen()),
+      _buildPage(name: addCategory, page: () => AddCategoryScreen()),
+      _buildPage(name: addProduct, page: () => AddProductScreen()),
+      _buildPage(name: saleInvoice, page: () => SaleInvoiceScreen()),
+      _buildPage(name: orderSummaryScreen, page: () => OrderSummaryScreen()),
+      _buildPage(name: order, page: () => OrderScreen()),
+      _buildPage(name: customerDetail, page: () => CustomerDetailsScreen()),
+      _buildPage(name: completeProfile, page: () => CompleteProfileScreen()),
+      _buildPage(name: salesReport, page: () => SalesReportScreenNew()),
+      _buildPage(name: cashReport, page: () => CashReportScreen()),
+      _buildPage(name: onlineReport, page: () => OnlineReportScreen()),
+      _buildPage(name: kotReport, page: () => KOTReportScreen()),
+      _buildPage(name: gstReport, page: () => GSTReportScreen()),
+      _buildPage(name: subscribe, page: () => SubscriptionScreen()),
+      _buildPage(name: profile, page: () => ProfileScreen()),
+      _buildPage(name: orderDetail, page: () => OrderDetailsScreen()),
+      _buildPage(name: settings, page: () => SettingsScreen()),
     ];
   }
 }

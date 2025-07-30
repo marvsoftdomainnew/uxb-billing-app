@@ -1,0 +1,70 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:billing_app/repositorys/update_profile_repository.dart';
+import 'package:billing_app/utils/snackbar_util.dart';
+import 'package:get/get.dart';
+import '../constants/app_keys.dart';
+import '../roots/routes.dart';
+import '../services/sharedpreferences_service.dart';
+
+class UpdateProfileController extends GetxController {
+  final UpdateProfileRepository _repository = UpdateProfileRepository();
+  final isLoading = false.obs;
+
+  Future<bool> updateProfile({
+    required String name,
+    required String businessName,
+    required String email,
+    required String gst,
+    required String city,
+    required String pincode,
+    required String address,
+    File? imageFile,
+    File? logoFile,
+    bool fromProfile = false,
+  }) async {
+    isLoading.value = true;
+    try {
+      final response = await _repository.updateProfile(
+        name: name,
+        businessName: businessName,
+        email: email,
+        gst: gst,
+        city: city,
+        pincode: pincode,
+        address: address,
+        imageFile: imageFile,
+        logoFile: logoFile,
+      );
+
+      if (response.status == true) {
+        final data = response.data!;
+        final prefs = await SharedPreferencesService.getInstance();
+        await prefs.setBool(AppKeys.isProfile, true);
+        SnackbarUtil.showSuccess("Success",response.message ?? "Profile updated successfully",);
+        if (fromProfile) {
+          final String userJson = jsonEncode(data.toJson());
+          await prefs.setString(AppKeys.userData, userJson);
+          await prefs.setString(AppKeys.logoKey, data.logo ?? "");
+          await prefs.setString(AppKeys.shopnameKey, data.businessName ?? "");
+          return true;
+        } else {
+          final String userJson = jsonEncode(data.toJson());
+          await prefs.setString(AppKeys.userData, userJson);
+          await prefs.setString(AppKeys.logoKey, data.logo ?? "");
+          await prefs.setString(AppKeys.shopnameKey, data.businessName ?? "");
+          Get.offAllNamed(AppRoutes.dashboard);
+          return false;
+        }
+
+      } else {
+        SnackbarUtil.showError("Update Failed", response.message ?? "Unknown error");
+        return false;
+      }
+    } catch (e) {
+      return false;
+    } finally {
+      isLoading.value = false;
+    }
+  }
+}

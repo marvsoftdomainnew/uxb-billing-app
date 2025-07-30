@@ -1,7 +1,12 @@
-import 'dart:io';
-import 'package:billing_app/views/profile/edit_Profile_screen.dart';
+import 'package:billing_app/constants/app_colors.dart';
+import 'package:billing_app/roots/routes.dart';
+import 'package:billing_app/widgets/custom_appBar.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
+import 'package:get/get.dart';
+import '../../constants/api_constants.dart';
+import '../../viewmodels/get_profile_controllar.dart';
+import 'edit_profile_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -11,163 +16,277 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  File? _imageFile;
-  final picker = ImagePicker();
+  final GetProfileControllar _profileControllar = Get.put(GetProfileControllar());
 
-  Future<void> _pickImage() async {
-    final pickedFile = await showModalBottomSheet<XFile?>(
-      context: context,
-      builder: (context) => Wrap(
-        children: [
-          ListTile(
-            leading: const Icon(Icons.camera_alt),
-            title: const Text('Take a picture'),
-            onTap: () async {
-              final file = await picker.pickImage(source: ImageSource.camera);
-              Navigator.pop(context, file);
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.photo_library),
-            title: const Text('Pick from gallery'),
-            onTap: () async {
-              final file = await picker.pickImage(source: ImageSource.gallery);
-              Navigator.pop(context, file);
-            },
-          ),
-        ],
-      ),
-    );
-
-    if (pickedFile != null) {
-      setState(() {
-        _imageFile = File(pickedFile.path);
-      });
-    }
+  @override
+  void initState() {
+    super.initState();
+    _profileControllar.getProfileData();
   }
 
-  final List<String> industries = ['Retail', 'Restaurant', 'Pharmacy'];
-  String? selectedIndustry;
+
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.deepPurple,
-        title: const Text('Profile',style: TextStyle(color: Colors.white),),
-        leading: const BackButton(color: Colors.white),
-        centerTitle: true,
-      ),
-      body: Container(
-        color: const Color(0xFFF8F1FF),
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Stack(
-                alignment: Alignment.bottomRight,
-                children: [
-                  InkWell(
-                    onTap: _pickImage,
-                    child: CircleAvatar(
-                      radius: 50,
-                      backgroundColor: Colors.grey[300],
-                      backgroundImage:
-                      _imageFile != null ? FileImage(_imageFile!) : null,
-                      child: _imageFile == null
-                          ? const Icon(Icons.person, size: 50, color: Colors.white)
+      body: Obx(() {
+        if (_profileControllar.isLoading.value) {
+          return const Center(child: CircularProgressIndicator());
+        }
+
+        final data = _profileControllar.userProfile.value;
+        if (data == null) {
+          return const Center(child: Text("Failed to load profile."));
+        }
+
+        return Column(
+          children: [
+            Stack(
+              children: [
+                Container(
+                  height: 240,
+                  child: Stack(
+                  children: [
+                    // Cover Image
+                    Container(
+                      height: 200,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        image: _profileControllar.userProfile.value?.image != null
+                            ? DecorationImage(
+                          image: CachedNetworkImageProvider(
+                            "${ApiConstants.ImageBaseUrl}/${_profileControllar.userProfile.value!.image}",
+                          ),
+                          fit: BoxFit.cover,
+                        )
+                            : null,
+                        color: AppColors.lighterGrey,
+                      ),
+                      child: _profileControllar.userProfile.value?.image == null
+                          ? const Center(child: Icon(Icons.image, size: 80, color: Colors.white))
                           : null,
                     ),
+                  ],
+                ),),
+                // Back button
+                Positioned(
+                  top: 50,
+                  left: 16,
+                  child: CircleAvatar(
+                    backgroundColor: AppColors.black.withOpacity(0.5),
+                    child: IconButton(
+                      icon: const Icon(Icons.arrow_back, color: Colors.white),
+                      onPressed: () => Navigator.of(context).pop(),
+                    ),
                   ),
-                  Positioned(
-                    bottom: 0,
-                    right: 4,
-                    child: InkWell(
-                      onTap: (){
-                        Navigator.push(context, MaterialPageRoute(builder: (context) => EditProfileScreen()));
+                ),
+                // Edit button
+                Positioned(
+                  top: 50,
+                  right: 16,
+                  child: CircleAvatar(
+                    backgroundColor: AppColors.black.withOpacity(0.5),
+                    child: IconButton(
+                      icon: const Icon(Icons.edit, color: Colors.white),
+                      onPressed: () {
+                        final profile = _profileControllar.userProfile.value;
+                        if (profile != null) {
+                          Get.to(() => EditProfileScreen(profileData: profile))
+                              ?.then((_) {
+                            _profileControllar.getProfileData();
+                          });
+                        }
                       },
-                      child: Container(
-                        decoration: const BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.deepPurple,
-                        ),
-                        padding: const EdgeInsets.all(6),
-                        child: const Icon(Icons.edit, size: 16, color: Colors.white),
+                    )
+                  ),
+                ),
+                // Logo - overlapping
+                Positioned(
+                  bottom: 0, // changed from -40 to 0
+                  left: 0,
+                  right: 0,
+                  child: Center(
+                    child: CircleAvatar(
+                      radius: 50,
+                      backgroundColor: Colors.white,
+                      child: CircleAvatar(
+                        radius: 46,
+                        backgroundColor: AppColors.lighterGrey,
+                        backgroundImage: _profileControllar.userProfile.value?.logo != null
+                            ? CachedNetworkImageProvider(
+                            "${ApiConstants.ImageBaseUrl}/${_profileControllar.userProfile.value!.logo}")
+                            : null,
+                        child: _profileControllar.userProfile.value?.logo == null
+                            ? const Icon(Icons.person, size: 40, color: Colors.white)
+                            : null,
                       ),
                     ),
                   ),
-                ],
-              ),
-              const SizedBox(height: 30),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Bill Book',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              DropdownButtonFormField<String>(
-                value: selectedIndustry,
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
-                  labelText: "Select Industry",
-                ),
-                items: industries
-                    .map((item) => DropdownMenuItem(
-                  value: item,
-                  child: Text(item),
-                ))
-                    .toList(),
-                onChanged: (value) {
-                  setState(() {
-                    selectedIndustry = value;
-                  });
-                },
-              ),
-              const SizedBox(height: 16),
-              _buildInputField("Business Name"),
-              const SizedBox(height: 16),
-              _buildInputField("Contact Person Name"),
-              const SizedBox(height: 16),
-              _buildInputField("Contact Person Phone", keyboardType: TextInputType.phone),
-              const SizedBox(height: 16),
-              _buildInputField("Contact Person Email", keyboardType: TextInputType.emailAddress),
-              const SizedBox(height: 30),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.deepPurple,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30),
+
+              ],
+            ),
+
+            const SizedBox(height: 30),
+
+            Expanded(
+              child: SingleChildScrollView(
+                child:
+                Column(
+                  children: [
+                    _buildInfoRowPair(
+                      icon1: Icons.business,
+                      label1: 'Business Name',
+                      value1: data.businessName,
+                      icon2: Icons.person,
+                      label2: 'Name',
+                      value2: data.name,
                     ),
-                  ),
-                  onPressed: () {
-                    // Save logic
-                  },
-                  child: const Text("Save", style: TextStyle(fontSize: 16,color: Colors.white)),
+                    _buildInfoRowPair(
+                      icon1: Icons.phone,
+                      label1: 'Phone',
+                      value1: data.mobile,
+                      icon2: Icons.email,
+                      label2: 'Email',
+                      value2: data.email,
+                    ),
+                    _buildInfoRowPair(
+                      icon1: Icons.location_city,
+                      label1: 'City',
+                      value1: data.city,
+                      icon2: Icons.pin_drop,
+                      label2: 'Pincode',
+                      value2: data.pincode,
+                    ),
+                    _buildInfoRow(
+                      icon: Icons.badge,
+                      label: 'GST',
+                      value: data.gst,
+                    ),
+                    _buildInfoRow(
+                      icon: Icons.home,
+                      label: 'Address',
+                      value: data.address,
+                    ),
+                  ],
                 ),
+
               ),
-            ],
+            ),
+          ],
+        );
+      }),
+    );
+  }
+
+  Widget _buildInfoRowPair({
+    required IconData icon1,
+    required String label1,
+    required String value1,
+    required IconData icon2,
+    required String label2,
+    required String value2,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 12),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          // First Column
+          Expanded(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: AppColors.lightPrimary.withOpacity(0.2),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon1, color: AppColors.primary, size: 16),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(label1, style: const TextStyle(fontSize: 14, color: Colors.grey)),
+                      const SizedBox(height: 4),
+                      Text(value1, style: const TextStyle(fontSize: 16, color: Colors.black)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
+
+          const SizedBox(width: 12), // spacing between columns
+
+          // Second Column
+          Expanded(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: AppColors.lightPrimary.withOpacity(0.2),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(icon2, color: AppColors.primary, size: 16),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(label2, style: const TextStyle(fontSize: 14, color: Colors.grey)),
+                      const SizedBox(height: 4),
+                      Text(value2, style: const TextStyle(fontSize: 16, color: Colors.black)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+  Widget _buildInfoRow({required IconData icon, required String label, required String value}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0,horizontal: 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: AppColors.lightPrimary.withOpacity(0.2),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, color: AppColors.primary, size: 16),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: const TextStyle(fontSize: 14, color: Colors.grey),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  value,
+                  style: const TextStyle(fontSize: 18, color: Colors.black),
+                ),
+              ],
+            ),
+          )
+        ],
       ),
     );
   }
 
-  Widget _buildInputField(String label,
-      {TextInputType keyboardType = TextInputType.text}) {
-    return TextField(
-      keyboardType: keyboardType,
-      decoration: InputDecoration(
-        labelText: label,
-        border: const OutlineInputBorder(),
-        suffixIcon: const Icon(Icons.mic, color: Colors.deepPurple),
-      ),
-    );
-  }
 }

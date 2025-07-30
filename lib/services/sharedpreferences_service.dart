@@ -17,7 +17,6 @@ class SharedPreferencesService {
   }
 
   // Setters
-
   Future<bool> setBool(String key, bool value) {
     return _preferences!.setBool(key, value);
   }
@@ -39,10 +38,10 @@ class SharedPreferencesService {
   }
 
   // Getters
-
   bool? getBool(String key) {
     return _preferences!.getBool(key);
   }
+
 
   int? getInt(String key) {
     return _preferences!.getInt(key);
@@ -61,14 +60,16 @@ class SharedPreferencesService {
   }
 
   // Remove
-
   Future<bool> remove(String key) {
     return _preferences!.remove(key);
   }
 
   // Clear all data
-
   Future<bool> clear() {
     return _preferences!.clear();
+  }
+  // Get all keys
+  Set<String> getKeys() {
+    return _preferences!.getKeys();
   }
 }

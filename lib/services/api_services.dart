@@ -15,30 +15,40 @@ class ApiService {
 
   Dio get dio => _dio;
 
-  Options _getOptionsWithAuthorization({String? token}) {
+  Options _getOptionsWithAuthorization({String? token, required String contentType}) {
     return Options(
-      headers: token != null ? {'Authorization': 'Bearer $token'} : null,
+      headers: {
+        if (token != null) 'Authorization': 'Bearer $token',
+        'Content-Type': contentType,
+      },
     );
   }
 
-  Future<Response> post(String path, {Map<String, dynamic>? data, String? token}) async {
+
+
+  Future<Response> post(String path, {dynamic data, String? token, bool isMultipart = false}) async {
     try {
       return await _dio.post(
         path,
         data: data,
-        options: _getOptionsWithAuthorization(token: token),
+        options: _getOptionsWithAuthorization(
+          token: token,
+          contentType: isMultipart ? 'multipart/form-data' : 'application/json',
+        ),
       );
     } on DioError catch (e) {
       rethrow;
     }
   }
 
+
+
   Future<Response> get(String path, {Map<String, dynamic>? queryParameters, String? token}) async {
     try {
       return await _dio.get(
         path,
         queryParameters: queryParameters,
-        options: _getOptionsWithAuthorization(token: token),
+        options: _getOptionsWithAuthorization(token: token, contentType: 'application/json'),
       );
     } on DioError catch (e) {
       rethrow;
@@ -50,7 +60,7 @@ class ApiService {
       return await _dio.put(
         path,
         data: data,
-        options: _getOptionsWithAuthorization(token: token),
+        options: _getOptionsWithAuthorization(token: token, contentType:'application/json',),
       );
     } on DioError catch (e) {
       rethrow;
@@ -62,7 +72,7 @@ class ApiService {
       return await _dio.patch(
         path,
         data: data,
-        options: _getOptionsWithAuthorization(token: token),
+        options: _getOptionsWithAuthorization(token: token, contentType: 'application/json'),
       );
     } on DioError catch (e) {
       rethrow;
@@ -74,7 +84,7 @@ class ApiService {
       return await _dio.delete(
         path,
         data: data,
-        options: _getOptionsWithAuthorization(token: token),
+        options: _getOptionsWithAuthorization(token: token, contentType: 'application/json'),
       );
     } on DioError catch (e) {
       rethrow;

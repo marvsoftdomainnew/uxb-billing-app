@@ -1,56 +1,36 @@
 import 'package:billing_app/constants/app_colors.dart';
-import 'package:billing_app/constants/app_keys.dart';
 import 'package:billing_app/roots/routes.dart';
 import 'package:billing_app/services/sharedpreferences_service.dart';
+import 'package:billing_app/utils/thems/app_theme.dart';
+import 'package:billing_app/viewmodels/app_state_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'constants/app_strings.dart';
 
 Future<void> main() async {
-WidgetsFlutterBinding.ensureInitialized();
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferencesService.getInstance();
+  final appStateController = AppStateController(prefs);
+  await appStateController.initialize();
 
-SharedPreferencesService prefsService = await SharedPreferencesService.getInstance();
-
-// bool hasSeenOnboarding = prefsService.getBool(onboardingStatusKey) ?? false;
-bool isLogged = prefsService.getBool(AppKeys.isLoggedIn) ?? false;
-// print('aaakash: $hasSeenOnboarding');
-// print('aaakash: $isLogged');
-
-  runApp(MyApp(initialRoute: isLogged ? AppRoutes.dashboard : AppRoutes.login));
+  Get.put(appStateController);
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  final String initialRoute;
-  const MyApp({super.key, required this.initialRoute});
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
+    final appState = Get.find<AppStateController>();
+    return Obx(()=>GetMaterialApp(
       debugShowCheckedModeBanner: false,
       title: AppStrings.appName,
-      theme: ThemeData.light().copyWith(
-        primaryColor: AppColors.primary,
-        scaffoldBackgroundColor: AppColors.white,
-        colorScheme: const ColorScheme.light(
-          primary: AppColors.primary,
-          secondary: AppColors.secondary,
-        ),
-      ),
-      // darkTheme: ThemeData.dark().copyWith(
-      //   primaryColor: DarkColors.primaryColor,
-      //   scaffoldBackgroundColor: DarkColors.black,
-      //   colorScheme: const ColorScheme.dark(
-      //     primary: DarkColors.primaryColor,
-      //     secondary: DarkColors.secondaryColor,
-      //   ),
-      //   textTheme: const TextTheme(
-      //     bodyLarge: TextStyle(color: DarkColors.textBlack),
-      //     bodyMedium: TextStyle(color: DarkColors.textBlack),
-      //   ),
-      // ),
-      // themeMode: currentTheme,
-      initialRoute: initialRoute,
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: appState.themeMode.value,
+      initialRoute: AppRoutes.splash,
       getPages: AppRoutes.getRoutes(),
-    );
+    ));
   }
 }

@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   // Common Colors
-  static const Color primary = Color(0xFF088ac1);
-  static const Color darkprimary = Color(0xFF076e9d);
-  static const Color secondary = Color(0xFF3dc3f3);
-  static const Color lightPrimary = Color(0xFFbce8fb);
-  static const Color lighterPrimary = Color(0xFFe1f3fd);
-  static const Color lightestPrimary = Color(0xFFf0faff);
-  static const Color accent = Color(0xFF0f4d6b);
+  static const Color primary = Color(0xFF5f259f);
+  static const Color darkPrimary = Color(0xFF350a61);
+  static const Color secondary = Color(0xFF7228c8);
+  static const Color lightPrimary = Color(0xFFe6d7fd);
+  static const Color lighterPrimary = Color(0xFFd3b7fb);
+  static const Color lightestPrimary = Color(0xFFf1e9fe);
+  static const Color extraLightestPrimary = Color(0xFFf9f5ff);
   static const Color white = Color(0xFFFFFFFF);
   static const Color black = Color(0xFF000000);
   // Greens
@@ -16,6 +16,8 @@ class AppColors {
   static const Color successGreen = Color(0xFF2E7D32);
   static const Color confirmGreen = Color(0xFF43A047);
   static const Color accentGreen = Color(0xFF66BB6A);
+  static const Color gold = Color(0xFFFDD017);
+  static const Color transparent = Color(0x00000000);
   // Reds
   static const Color lightRed = Color(0xFFFFCDD2);
   static const Color darkRed = Color(0xFFD32F2F);
@@ -28,7 +30,7 @@ class AppColors {
   static const Color extraLightGrey = Color(0xFFF8F8F8);
   static const Color darkGrey = Color(0xFF616161);
   static const Color borderGrey = Color(0xFFDDDDDD);
-  static const Color textGrey = Color(0xFF757575);
+  static const Color hintTextGrey = Color(0xFF757575);
   static const Color iconGrey = Color(0xFFB0B0B0);
   static const Color backgroundGrey = Color(0xFFF5F5F5);
 
