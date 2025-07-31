@@ -93,15 +93,102 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return true;
   }
 
+  // @override
+  // Widget build(BuildContext context) {
+  //   return WillPopScope(
+  //     onWillPop: _onWillPop,
+  //     child: Obx(() {
+  //       final index = _selectedIndexController.selectedIndex.value;
+  //       return Scaffold(
+  //         key: _scaffoldKey,
+  //         drawer: index == 0 ? _buildDrawer() : null,
+  //         appBar: CustomAppBar(
+  //           title: _titles[index],
+  //           showMenu: index == 0,
+  //           onMenuTap: () {
+  //             _scaffoldKey.currentState?.openDrawer();
+  //           },
+  //         ),
+  //         body: Stack(
+  //           children: [
+  //             _pages[index],
+  //             if (index == 0)
+  //               Positioned(
+  //                 bottom: 20,
+  //                 left: 0,
+  //                 right: 0,
+  //                 child: Center(
+  //                   child: CustomFloatingButton(
+  //                     label: "Sale | Invoice",
+  //                     onTap: () {
+  //                       Get.toNamed(AppRoutes.saleInvoice);
+  //                     },
+  //                   ),
+  //                 ),
+  //               ),
+  //           ],
+  //         ),
+  //         bottomNavigationBar: BottomNavigationBar(
+  //           currentIndex: index,
+  //           backgroundColor: AppColors.lightestPrimary,
+  //           onTap: _selectedIndexController.changeTab,
+  //           type: BottomNavigationBarType.fixed,
+  //           selectedItemColor: AppColors.primary,
+  //           unselectedItemColor: AppColors.black,
+  //           items: const [
+  //             BottomNavigationBarItem(
+  //               icon: Icon(LucideIcons.home),
+  //               label: "Home",
+  //             ),
+  //             BottomNavigationBarItem(
+  //               icon: Icon(LucideIcons.shoppingCart),
+  //               label: "Orders",
+  //             ),
+  //             BottomNavigationBarItem(
+  //               icon: Icon(LucideIcons.box),
+  //               label: "Product",
+  //             ),
+  //             BottomNavigationBarItem(
+  //               icon: Icon(Icons.subscriptions_outlined),
+  //               label: "Social media",
+  //             ),
+  //             BottomNavigationBarItem(
+  //               icon: Icon(LucideIcons.settings),
+  //               label: "Setting",
+  //             ),
+  //           ],
+  //         ),
+  //       );
+  //     }),
+  //   );
+  // }
+
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+
+    final drawerWidth = screenWidth * 0.75;
+    final iconSize = screenWidth * 0.06;
+    final fontSize = screenWidth * 0.04;
+    final smallSpacing = screenHeight * 0.01;
+    final hearderHight = screenHeight * 0.21;
+
     return WillPopScope(
       onWillPop: _onWillPop,
       child: Obx(() {
         final index = _selectedIndexController.selectedIndex.value;
         return Scaffold(
           key: _scaffoldKey,
-          drawer: index == 0 ? _buildDrawer() : null,
+          drawer: index == 0
+              ? _buildDrawer(
+            drawerWidth: drawerWidth,
+            fontSize: fontSize,
+            iconSize: iconSize,
+            spacing: smallSpacing,
+            hearderHight: hearderHight,
+          )
+              : null,
           appBar: CustomAppBar(
             title: _titles[index],
             showMenu: index == 0,
@@ -114,16 +201,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
               _pages[index],
               if (index == 0)
                 Positioned(
-                  bottom: 20,
+                  bottom: 15,
                   left: 0,
                   right: 0,
                   child: Center(
-                    child: CustomFloatingButton(
+                    child:
+                    // CustomFloatingButton(
+                    //   label: "Sale | Invoice",
+                    //   onTap: () {
+                    //     Get.toNamed(AppRoutes.saleInvoice);
+                    //   },
+                    // ),
+                    CustomFloatingButton(
                       label: "Sale | Invoice",
+                      iconSize: MediaQuery.of(context).size.width * 0.05,
+                      textSize: MediaQuery.of(context).size.width * 0.035,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: MediaQuery.of(context).size.width * 0.04,
+                        vertical: MediaQuery.of(context).size.width * 0.035,
+                      ),
                       onTap: () {
                         Get.toNamed(AppRoutes.saleInvoice);
                       },
                     ),
+
                   ),
                 ),
             ],
@@ -135,25 +236,25 @@ class _DashboardScreenState extends State<DashboardScreen> {
             type: BottomNavigationBarType.fixed,
             selectedItemColor: AppColors.primary,
             unselectedItemColor: AppColors.black,
-            items: const [
+            items: [
               BottomNavigationBarItem(
-                icon: Icon(LucideIcons.home),
+                icon: Icon(index == 0 ? Icons.home_rounded : LucideIcons.home),
                 label: "Home",
               ),
               BottomNavigationBarItem(
-                icon: Icon(LucideIcons.shoppingCart),
+                icon: Icon(index == 1 ? Icons.shopping_cart_rounded : LucideIcons.shoppingCart),
                 label: "Orders",
               ),
               BottomNavigationBarItem(
-                icon: Icon(LucideIcons.box),
+                icon: Icon(index == 2 ? LucideIcons.packageOpen : LucideIcons.box),
                 label: "Product",
               ),
               BottomNavigationBarItem(
-                icon: Icon(Icons.subscriptions_outlined),
-                label: "Social media",
+                icon: Icon(index == 3 ? Icons.subscriptions_rounded : Icons.subscriptions_outlined),
+                label: "Social Media",
               ),
               BottomNavigationBarItem(
-                icon: Icon(LucideIcons.settings),
+                icon: Icon(index == 4 ? Icons.settings_rounded : LucideIcons.settings),
                 label: "Setting",
               ),
             ],
@@ -291,133 +392,270 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return UserData.fromJson(jsonMap);
   }
 
-  Widget _buildDrawer() {
-    return Drawer(
-      child: Column(
-        children: [
-          // Header
-          FutureBuilder<UserData?>(
-            future: loadUserFromPrefs(),
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const DrawerHeader(
-                  decoration: BoxDecoration(color: AppColors.primary),
-                  child: Center(
-                    child: CircularProgressIndicator(color: Colors.white),
-                  ),
-                );
-              }
-              final user = snapshot.data;
-              return DrawerHeader(
-                decoration: BoxDecoration(color: AppColors.primary),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
+  // Widget _buildDrawer() {
+  //   return Drawer(
+  //     child: Column(
+  //       children: [
+  //         // Header
+  //         FutureBuilder<UserData?>(
+  //           future: loadUserFromPrefs(),
+  //           builder: (context, snapshot) {
+  //             if (snapshot.connectionState == ConnectionState.waiting) {
+  //               return const DrawerHeader(
+  //                 decoration: BoxDecoration(color: AppColors.primary),
+  //                 child: Center(
+  //                   child: CircularProgressIndicator(color: Colors.white),
+  //                 ),
+  //               );
+  //             }
+  //             final user = snapshot.data;
+  //             return DrawerHeader(
+  //               decoration: BoxDecoration(color: AppColors.primary),
+  //               child: Column(
+  //                 crossAxisAlignment: CrossAxisAlignment.start,
+  //                 children: [
+  //                   Row(
+  //                     children: [
+  //                       CircleAvatar(
+  //                         radius: 35,
+  //                         backgroundColor: Colors.white,
+  //                         backgroundImage: user?.logo != null
+  //                             ? NetworkImage('${ApiConstants.ImageBaseUrl}/${user?.logo}')
+  //                             : null,
+  //                         child: user?.logo == null
+  //                             ? Icon(Icons.store, color: AppColors.primary)
+  //                             : null,
+  //                       ),
+  //                       SizedBox(width: 20,),
+  //                       Expanded(
+  //                         child: Column(
+  //                           crossAxisAlignment: CrossAxisAlignment.start,
+  //                           children: [
+  //                           Text(
+  //                             user?.name ?? '',
+  //                             style: const TextStyle(color: Colors.white, fontSize: 16),
+  //                           ),
+  //                           Text(
+  //                             user?.mobile != null ? "+91 ${user?.mobile}" : '',
+  //                             style: const TextStyle(color: Colors.white70, fontSize: 12),
+  //                           ),
+  //                           Text(
+  //                             user?.email ?? '',
+  //                             style: const TextStyle(color: Colors.white70, fontSize: 12),
+  //                           ),
+  //                         ],)
+  //                       ),
+  //                     ],
+  //                   ),
+  //                   SizedBox(height: 10,),
+  //                   Text(
+  //                     user?.businessName ?? "My Store",
+  //                     style: const TextStyle(
+  //                       fontSize: 18,
+  //                       color: Colors.white,
+  //                       fontWeight: FontWeight.bold,
+  //                     ),
+  //                     maxLines: 1,
+  //                     overflow: TextOverflow.ellipsis,
+  //                   ),
+  //                 ],
+  //               ),
+  //             );
+  //           },
+  //         ),
+  //
+  //         // Main List (Scrollable)
+  //         Expanded(
+  //           child: ListView(
+  //             padding: EdgeInsets.zero,
+  //             children: [
+  //               const Padding(
+  //                 padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+  //                 child: Text(
+  //                   "Reports",
+  //                   style: TextStyle(
+  //                     fontWeight: FontWeight.bold,
+  //                     fontSize: 16,
+  //                     color: AppColors.primary,
+  //                   ),
+  //                 ),
+  //               ),
+  //               _drawerTile(Icons.insert_chart, "Sales Report", () {
+  //                 // Get.back();
+  //                 Get.toNamed(AppRoutes.salesReport);
+  //               }),
+  //               _drawerTile(Icons.account_balance_wallet, "Cash Report", () {
+  //                 Get.toNamed(AppRoutes.cashReport);
+  //               }),
+  //               _drawerTile(Icons.book_online, "Online Report", () {
+  //                 Get.toNamed(AppRoutes.onlineReport);
+  //               }),
+  //               _drawerTile(Icons.receipt_long, "GST Report", () {
+  //                 Get.toNamed(AppRoutes.gstReport);
+  //               }),
+  //               _drawerTile(Icons.subscriptions_rounded, "Subscription", () {
+  //                 Get.toNamed(AppRoutes.subscribe);
+  //               }),
+  //             ],
+  //           ),
+  //         ),
+  //
+  //         // Divider and Logout Button (Always at Bottom)
+  //         SafeArea(
+  //           child: Column(
+  //             children: [
+  //               const Divider(color: AppColors.borderGrey,),
+  //               ListTile(
+  //                 leading: const Icon(Icons.logout, color: Colors.red),
+  //                 title: const Text("Logout", style: TextStyle(color: Colors.red)),
+  //                 onTap: () {
+  //                   _showLogoutDialog(context);
+  //                 },
+  //               ),
+  //             ],
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //   );
+  // }
+  Widget _buildDrawer({
+    required double drawerWidth,
+    required double fontSize,
+    required double iconSize,
+    required double spacing,
+    required double hearderHight,
+  }) {
+    return SizedBox(
+      width: drawerWidth,
+      child: Drawer(
+        child: Column(
+          children: [
+            FutureBuilder<UserData?>(
+              future: loadUserFromPrefs(),
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const DrawerHeader(
+                    decoration: BoxDecoration(color: AppColors.primary),
+                    child: Center(
+                      child: CircularProgressIndicator(color: Colors.white),
+                    ),
+                  );
+                }
+                final user = snapshot.data;
+                return SizedBox(
+                  height: hearderHight,
+                  child: DrawerHeader(
+                    decoration: const BoxDecoration(color: AppColors.primary),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CircleAvatar(
-                          radius: 35,
-                          backgroundColor: Colors.white,
-                          backgroundImage: user?.logo != null
-                              ? NetworkImage('${ApiConstants.ImageBaseUrl}/${user?.logo}')
-                              : null,
-                          child: user?.logo == null
-                              ? Icon(Icons.store, color: AppColors.primary)
-                              : null,
+                        Row(
+                          children: [
+                            CircleAvatar(
+                              radius: drawerWidth * 0.10,
+                              backgroundColor: Colors.white,
+                              backgroundImage: user?.logo != null
+                                  ? NetworkImage('${ApiConstants.ImageBaseUrl}/${user?.logo}')
+                                  : null,
+                              child: user?.logo == null
+                                  ? Icon(Icons.store, color: AppColors.primary, size: iconSize)
+                                  : null,
+                            ),
+                            SizedBox(width: spacing),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(user?.name ?? '',
+                                      style: TextStyle(color: Colors.white, fontSize: fontSize)),
+                                  Text(
+                                    user?.mobile != null ? "+91 ${user?.mobile}" : '',
+                                    style: TextStyle(color: Colors.white70, fontSize: fontSize * 0.8),
+                                  ),
+                                  Text(
+                                    user?.email ?? '',
+                                    style: TextStyle(color: Colors.white70, fontSize: fontSize * 0.8),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
-                        SizedBox(width: 20,),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                            Text(
-                              user?.name ?? '',
-                              style: const TextStyle(color: Colors.white, fontSize: 16),
-                            ),
-                            Text(
-                              user?.mobile != null ? "+91 ${user?.mobile}" : '',
-                              style: const TextStyle(color: Colors.white70, fontSize: 12),
-                            ),
-                            Text(
-                              user?.email ?? '',
-                              style: const TextStyle(color: Colors.white70, fontSize: 12),
-                            ),
-                          ],)
+                        SizedBox(height: spacing),
+                        Text(
+                          user?.businessName ?? "My Store",
+                          style: TextStyle(
+                            fontSize: fontSize * 1.1,
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ],
                     ),
-                    SizedBox(height: 10,),
-                    Text(
-                      user?.businessName ?? "My Store",
-                      style: const TextStyle(
-                        fontSize: 18,
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
+                  ),
+                );
+              },
+            ),
 
-          // Main List (Scrollable)
-          Expanded(
-            child: ListView(
-              padding: EdgeInsets.zero,
-              children: [
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  child: Text(
-                    "Reports",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 16,
-                      color: AppColors.primary,
+            // List items
+            Expanded(
+              child: ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: spacing, vertical: spacing / 1.5),
+                    child: Text(
+                      "Reports",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: fontSize * 1.1,
+                        color: AppColors.primary,
+                      ),
                     ),
                   ),
-                ),
-                _drawerTile(Icons.report_gmailerrorred, "Sales Report", () {
-                  // Get.back();
-                  Get.toNamed(AppRoutes.salesReport);
-                }),
-                _drawerTile(Icons.attach_money, "Cash Report", () {
-                  Get.toNamed(AppRoutes.cashReport);
-                }),
-                _drawerTile(Icons.account_balance_wallet, "Online Report", () {
-                  Get.toNamed(AppRoutes.onlineReport);
-                }),
-                _drawerTile(Icons.receipt_long, "GST Report", () {
-                  Get.toNamed(AppRoutes.gstReport);
-                }),
-                _drawerTile(Icons.subscriptions_rounded, "Subscription", () {
-                  Get.toNamed(AppRoutes.subscribe);
-                }),
-              ],
+                  _drawerTile(Icons.insert_chart, "Sales Report", () {
+                    Get.toNamed(AppRoutes.salesReport);
+                  }, iconSize, fontSize),
+                  _drawerTile(Icons.account_balance_wallet, "Cash Report", () {
+                    Get.toNamed(AppRoutes.cashReport);
+                  }, iconSize, fontSize),
+                  _drawerTile(Icons.book_online, "Online Report", () {
+                    Get.toNamed(AppRoutes.onlineReport);
+                  }, iconSize, fontSize),
+                  _drawerTile(Icons.receipt_long, "GST Report", () {
+                    Get.toNamed(AppRoutes.gstReport);
+                  }, iconSize, fontSize),
+                  _drawerTile(Icons.subscriptions_rounded, "Subscription", () {
+                    Get.toNamed(AppRoutes.subscribe);
+                  }, iconSize, fontSize),
+                ],
+              ),
             ),
-          ),
 
-          // Divider and Logout Button (Always at Bottom)
-          SafeArea(
-            child: Column(
-              children: [
-                const Divider(color: AppColors.borderGrey,),
-                ListTile(
-                  leading: const Icon(Icons.logout, color: Colors.red),
-                  title: const Text("Logout", style: TextStyle(color: Colors.red)),
-                  onTap: () {
-                    _showLogoutDialog(context);
-                  },
-                ),
-              ],
+            // Logout
+            SafeArea(
+              child: Column(
+                children: [
+                  const Divider(color: AppColors.borderGrey),
+                  ListTile(
+                    leading: Icon(Icons.logout, color: Colors.red, size: iconSize),
+                    title: Text("Logout", style: TextStyle(color: Colors.red, fontSize: fontSize)),
+                    onTap: () {
+                      _showLogoutDialog(context);
+                    },
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
+
   void _showLogoutDialog(BuildContext context) {
     if (Platform.isIOS) {
       showCupertinoDialog(
@@ -467,11 +705,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
 
-  Widget _drawerTile(IconData icon, String title, VoidCallback onTap) {
+  // Widget _drawerTile(IconData icon, String title, VoidCallback onTap) {
+  //   return ListTile(
+  //     leading: Icon(icon, color: AppColors.primary),
+  //     title: Text(title),
+  //     onTap: onTap,
+  //   );
+  // }
+
+  Widget _drawerTile(
+      IconData icon, String title, VoidCallback onTap, double iconSize, double fontSize) {
     return ListTile(
-      leading: Icon(icon, color: AppColors.primary),
-      title: Text(title),
+      dense: true,
+      leading: Icon(icon, color: AppColors.primary, size: iconSize),
+      title: Text(title, style: TextStyle(fontSize: fontSize)),
       onTap: onTap,
     );
   }
+
 }

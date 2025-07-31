@@ -72,8 +72,8 @@ class _ProductScreenState extends State<ProductScreen>
                   color: AppColors.primary,
                 ),
                 tabs: const [
-                  Tab(text: "PRODUCTS"),
-                  Tab(text: "CATEGORIES"),
+                  Tab(text: "Products"),
+                  Tab(text: "Categories"),
                 ],
                 labelColor: AppColors.white,
                 unselectedLabelColor: AppColors.primary,
@@ -96,10 +96,16 @@ class _ProductScreenState extends State<ProductScreen>
             ],
           ),
           Positioned(
-            bottom: 20,
+            bottom: 15,
             right: 16,
             child: CustomFloatingButton(
-              label: _selectedTabIndex == 0 ? "NEW ITEM" : "NEW CATEGORY",
+              label: _selectedTabIndex == 0 ? "New Item" : "New Category",
+              iconSize: MediaQuery.of(context).size.width * 0.05,
+              textSize: MediaQuery.of(context).size.width * 0.035,
+              padding: EdgeInsets.symmetric(
+                horizontal: MediaQuery.of(context).size.width * 0.04,
+                vertical: MediaQuery.of(context).size.width * 0.035,
+              ),
               onTap: () {
                 if (_selectedTabIndex == 0) {
                   Get.toNamed(AppRoutes.addProduct)?.then((value) {

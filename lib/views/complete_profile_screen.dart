@@ -92,16 +92,18 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
             ? Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.cloud_upload, color: AppColors.primary, size: 28),
+            Icon(Icons.cloud_upload, color: AppColors.primary, size: 24),
             SizedBox(height: 6),
-            Text("Upload $label", style: TextStyle(color: AppColors.primary)),
-            SizedBox(height: 4),
             Padding(
-              padding: const EdgeInsets.all(5),
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: Text("Upload $label", style: TextStyle(color: AppColors.primary,fontSize: 10)),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 5),
               child: Text(
                 "Please avoid images larger than 2MB",
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 10, color: Colors.redAccent),
+                style: TextStyle(fontSize: 8,),
               ),
             ),
           ],
@@ -311,10 +313,10 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
 
-    final imagePickerHeight = screenHeight * 0.18;
-    final fieldFontSize = screenWidth * 0.038;
-    final iconSize = screenWidth * 0.06;
-    final verticalSpacing = screenHeight * 0.015;
+    final imagePickerHeight = screenHeight * 0.12;
+    final fieldFontSize = screenWidth * 0.034;
+    final iconSize = screenWidth * 0.05;
+    final buttonFont = screenWidth * 0.04;
 
     return Scaffold(
       appBar: CustomAppBar(title: "Complete your profile"),
@@ -350,9 +352,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                           ),
                         ],
                       ),
-
-                      SizedBox(height: verticalSpacing),
-
                       _buildTextField("Name", _nameController,
                           validator: _requiredValidator,
                           icon: Icons.person,
@@ -393,7 +392,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                           icon: Icons.home,
                           fontSize: fieldFontSize,
                           iconSize: iconSize),
-                      SizedBox(height: verticalSpacing * 2),
                     ],
                   ),
                 ),
@@ -405,6 +403,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
               child: CustomButton(
                 text: "Submit",
+                radius: 100,
+                textSize: buttonFont,
                 isLoading: _updateProfileController.isLoading.value,
                 onTap: _submit,
               ),
@@ -462,7 +462,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
         double? iconSize,
       }) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      padding: const EdgeInsets.symmetric(vertical: 6.0),
       child: SizedBox(
         height: fixedHeight,
         child: TextFormField(
@@ -479,8 +479,19 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
             prefixIcon: icon != null
                 ? Icon(icon, color: AppColors.primary, size: iconSize)
                 : null,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide(color: AppColors.grey),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide(color: AppColors.primary, width: 1.5),
+              ),
             alignLabelWithHint: true,
+              counterText: ""
           ),
           style: TextStyle(fontSize: fontSize),
           validator: validator,

@@ -50,7 +50,7 @@ class DashboardCard extends StatelessWidget {
                           item.label,
                           textAlign: TextAlign.center,
                           style: const TextStyle(
-                            fontSize: 14,
+                            fontSize: 13,
                             color: Colors.white,
                             fontWeight: FontWeight.w500,
                           ),
@@ -84,7 +84,7 @@ class DashboardCard extends StatelessWidget {
     if (!needsRupee) {
       return DefaultTextStyle(
         style: const TextStyle(
-          fontSize: 24,
+          fontSize: 22,
           fontWeight: FontWeight.bold,
           color: Colors.white,
         ),
@@ -95,7 +95,7 @@ class DashboardCard extends StatelessWidget {
     // Otherwise, wrap in a Row with rupee symbol
     return DefaultTextStyle(
       style: const TextStyle(
-        fontSize: 24,
+        fontSize: 22,
         fontWeight: FontWeight.bold,
         color: Colors.white,
       ),

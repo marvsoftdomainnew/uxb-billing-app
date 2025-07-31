@@ -23,6 +23,8 @@ class _AddCategoryScreenState extends State<AddCategoryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final buttonFont = screenWidth * 0.04;
     return Scaffold(
       appBar: CustomAppBar(title: "Add Category", showBack: true,onBack: () => Navigator.of(context).pop(),),
       body: SafeArea(
@@ -95,6 +97,8 @@ class _AddCategoryScreenState extends State<AddCategoryScreen> {
                   bottom: 16+MediaQuery.of(context).padding.bottom,
                   left: 20,right: 20),
                 child: CustomButton(
+                  textSize: buttonFont,
+                  radius: 100,
                   text: 'Save Category',
                   onTap: () async {
                     final name = _controller.text.trim();

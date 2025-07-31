@@ -29,7 +29,7 @@ class PrinterService {
           child: Receipt(
             builder: (context) => _buildKotReceipt(productCounts, kotDate, kotTime),
             onInitialized: (controller) async {
-              await _handlePrintInit(controller, context, addFeeds: 2);
+              await _handlePrintInit(controller, context, addFeeds: 5);
             },
           ),
         ),
@@ -43,6 +43,7 @@ class PrinterService {
       String billDate,
       String billTime,
       FindOrderController controller,
+      {required String shopName, String? logoUrl, required String customerMobile}
       ) async {
     final isReady = await BluetoothUtils.preparePrinterConnection(context);
     if (!isReady) return;
@@ -54,9 +55,9 @@ class PrinterService {
         backgroundColor: Colors.transparent,
         child: SizedBox.expand(
           child: Receipt(
-            builder: (context) => _buildBillReceipt(productCounts, billDate, billTime,controller,),
+            builder: (context) => _buildBillReceipt(productCounts, billDate, billTime,controller,shopName,logoUrl,customerMobile),
             onInitialized: (controller) async {
-              await _handlePrintInit(controller, context, addFeeds: 2);
+              await _handlePrintInit(controller, context, addFeeds: 5);
             },
           ),
         ),
@@ -89,7 +90,7 @@ class PrinterService {
           child: Receipt(
             builder: (context) => _buildTextInvoiceReceipt(products, orderId, customerName, customerMobile, date, time, controller,shopName,logoUrl),
             onInitialized: (controller) async {
-              await _handlePrintInit(controller, context, addFeeds: 2);
+              await _handlePrintInit(controller, context, addFeeds: 5);
             },
           ),
         ),
@@ -119,7 +120,7 @@ class PrinterService {
 
     final rows = <Widget>[
       Center(child: Text("KOT", style: TextStyle(fontSize:headerFontSize,fontWeight: FontWeight.bold))),
-      SizedBox(height: 10),
+      SizedBox(height: 20),
       Row(
         children: [
           Expanded(
@@ -128,6 +129,7 @@ class PrinterService {
           ),
         ],
       ),
+      SizedBox(height: 20),
       Divider(thickness: 1),
       Row(
         children: [
@@ -185,8 +187,8 @@ class PrinterService {
           Expanded(
               flex: 2,
               child: Text('${productCounts.length}',
-                  style: TextStyle(fontWeight: FontWeight.bold,fontSize: columnTitleFontSize),
-                  textAlign: TextAlign.right)),
+                  style: TextStyle(fontWeight: FontWeight.bold,fontSize: 24),
+                  textAlign: TextAlign.right,)),
         ],
       ),
       SizedBox(height: 10),
@@ -198,21 +200,42 @@ class PrinterService {
     );
   }
 
-  static Widget _buildBillReceipt(Map<Product, int> productCounts, String billDate, String billTime,  FindOrderController controller,) {
+  static Widget _buildBillReceipt(Map<Product, int> productCounts, String billDate, String billTime,  FindOrderController controller, String shopName,
+      String? logoUrl,
+      String customerMobile,) {
     final orderData = controller.orderData.value!;
     final orderNo = orderData.orderNo ?? 'N/A';
     double total = 0.0;
     const double headerFontSize = 26;
     const double labelFontSize = 18;
-    const double rowFontSize = 20;
+    const double rowFontSize = 22;
+    const double totalFontSize = 24;
     const double columnTitleFontSize = 22;
     String formatAmount(double value) {
       return value % 1 == 0 ? value.toStringAsFixed(0) : value.toStringAsFixed(2);
     }
 
     final rows = <Widget>[
-      Center(child: Text("BILL", style: TextStyle(fontSize: headerFontSize, fontWeight: FontWeight.bold))),
-      SizedBox(height: 10),
+      if (logoUrl != null)
+        Center(
+          child: ClipOval(
+            child: Image.network(
+              logoUrl,
+              height: 100,
+              width: 100,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => const Icon(Icons.image_not_supported, size: 50),
+            ),
+          ),
+        ),
+
+      const SizedBox(height: 20),
+      Center(
+        child: Text(
+          shopName, style: const TextStyle(fontSize: headerFontSize, fontWeight: FontWeight.bold),
+        ),
+      ),
+      const SizedBox(height: 20),
       Row(
         children: [
           Expanded(flex: 3, child: Text("No: $orderNo", style: TextStyle(fontSize: labelFontSize))),
@@ -222,8 +245,14 @@ class PrinterService {
           ),
         ],
       ),
-      Divider(thickness: 1),
       SizedBox(height: 10),
+      Row(
+        children: [
+          Expanded(child: Text("Phone: $customerMobile", style: TextStyle(fontSize: 20))),
+        ],
+      ),
+      SizedBox(height: 20),
+      Divider(thickness: 1),
       Row(
         children: [
           Expanded(child: Text('SL', style: TextStyle(fontWeight: FontWeight.bold,fontSize: columnTitleFontSize))),
@@ -266,19 +295,29 @@ class PrinterService {
             flex: 8,
             child: Align(
               alignment: Alignment.centerRight,
-              child: Text('Total Amount:', style: TextStyle(fontWeight: FontWeight.bold,fontSize: rowFontSize)),
+              child: Text('Total:', style: TextStyle(fontWeight: FontWeight.bold,fontSize: rowFontSize)),
             ),
           ),
           Expanded(
             flex: 3,
             child: Text('₹${formatAmount(total)}',
-              style: TextStyle(fontWeight: FontWeight.bold,fontSize: rowFontSize),
+              style: TextStyle(fontWeight: FontWeight.bold,fontSize: totalFontSize),
               textAlign: TextAlign.right,
             ),
           ),
         ],
       ),
-      SizedBox(height: 10),
+      SizedBox(height: 40),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            ' Thank you \nvisit again',
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30),
+          ),
+        ],
+      )
+
     ]);
 
     return Column(
@@ -323,15 +362,15 @@ class PrinterService {
           child: ClipOval(
             child: Image.network(
               logoUrl,
-              height: 60,
-              width: 60,
+              height: 100,
+              width: 100,
               fit: BoxFit.cover,
               errorBuilder: (_, __, ___) => const Icon(Icons.image_not_supported, size: 50),
             ),
           ),
         ),
 
-      const SizedBox(height: 10),
+      const SizedBox(height: 20),
       Center(
         child: Text(
           shopName,
@@ -346,11 +385,11 @@ class PrinterService {
           Expanded(flex: 6, child: Text("$date $time", style: TextStyle(fontSize: labelFontSize), textAlign: TextAlign.right)),
         ],
       ),
-      SizedBox(height: 8),
+      SizedBox(height: 20),
       Row(
         children: [
-          Expanded(flex: 6,child: Text("Customer: $customerName", style: TextStyle(fontSize: 18))),
-          Expanded(flex: 6,child: Text("Phone: $customerMobile", style: TextStyle(fontSize: 18), textAlign: TextAlign.right)),
+          Expanded(flex: 6,child: Text("Customer: $customerName", style: TextStyle(fontSize: 20))),
+          Expanded(flex: 6,child: Text("Phone: $customerMobile", style: TextStyle(fontSize: 20), textAlign: TextAlign.right)),
         ],
       ),
       SizedBox(height: 10),
@@ -423,8 +462,17 @@ class PrinterService {
       _buildAmountRow("SGST @${sgstPercent.toStringAsFixed(0)}%", sgstAmount),
       _buildAmountRow("CGST @${cgstPercent.toStringAsFixed(0)}%", cgstAmount),
       Divider(thickness: 1),
-      _buildAmountRow("Total Amount", finalAmount, isBold: true, color: Colors.green[800]),
-      SizedBox(height: 10),
+      _buildAmountRow("Total", finalAmount, isBold: true, color: Colors.green[800]),
+      SizedBox(height: 40),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text(
+            ' Thank you \nvisit again',
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30),
+          ),
+        ],
+      )
     ]);
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: rows);
@@ -433,11 +481,11 @@ class PrinterService {
   static Widget _buildAmountRow(String label, double amount, {bool isBold = false, Color? color}) {
     return Row(
       children: [
-        Expanded(flex: 8, child: Text(label, style: TextStyle(fontSize: 18, fontWeight: isBold ? FontWeight.bold : FontWeight.normal, color: color))),
-        Expanded(flex: 3, child: Text(
+        Expanded(flex: 8, child: Text(label, style: TextStyle(fontSize: 20, fontWeight: isBold ? FontWeight.bold : FontWeight.normal, color: color))),
+        Expanded(flex: 5, child: Text(
           amount >= 0 ? '₹${amount.toStringAsFixed(2)}' : '- ₹${amount.abs().toStringAsFixed(2)}',
           textAlign: TextAlign.right,
-          style: TextStyle(fontSize: 18, fontWeight: isBold ? FontWeight.bold : FontWeight.normal, color: color),
+          style: TextStyle(fontSize: 24, fontWeight: isBold ? FontWeight.bold : FontWeight.normal, color: color),
         )),
       ],
     );

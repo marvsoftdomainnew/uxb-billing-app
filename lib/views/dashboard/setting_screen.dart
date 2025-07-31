@@ -34,8 +34,8 @@ class _SettingScreenState extends State<SettingScreen> {
 
   final LogoutController _logoutController = Get.put(LogoutController());
   final List<_SettingItem> settingsOptions = const [
-    _SettingItem(icon: Icons.person, label: "Profile"),
-    _SettingItem(icon: Icons.settings, label: "Settings"),
+    _SettingItem(icon: Icons.person_2_outlined, label: "Profile"),
+    _SettingItem(icon: Icons.settings_outlined, label: "Settings"),
   ];
 
   final List<_SettingItem> infoOptions = const [

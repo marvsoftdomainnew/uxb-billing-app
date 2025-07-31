@@ -31,7 +31,7 @@ class ProductTab extends StatelessWidget {
       }
 
       if (productList.isEmpty) {
-        return const Center(child: Text("No products available.\n Please add your first category."));
+        return const Center(child: Text("No products available.\nPlease add your first category.", style: TextStyle(fontSize: 12),));
       }
 
       return ListView.builder(
@@ -108,7 +108,7 @@ class ProductCard extends StatelessWidget {
               padding: const EdgeInsets.all(8.0),
               child: Container(
                 width: 60,
-                height: 70,
+                height: 60,
                 clipBehavior: Clip.hardEdge,
                 decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(Radius.circular(10)),
@@ -142,7 +142,7 @@ class ProductCard extends StatelessWidget {
                     Text(
                       '${product.name ?? ''} (${product.unit ?? ''})',
                       style: const TextStyle(
-                        fontSize: 16,
+                        fontSize: 14,
                       ),
                       maxLines: 1,
                     ),
@@ -204,7 +204,7 @@ class _CategoryTabState extends State<CategoryTab> {
       }
 
       if (categories.isEmpty) {
-        return const Center(child: Text("No categories available.\n Please add your category."));
+        return const Center(child: Text("No categories available.\nPlease add your category.", style: TextStyle(fontSize: 12),));
       }
 
       return ListView.builder(

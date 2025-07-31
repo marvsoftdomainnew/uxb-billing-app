@@ -68,6 +68,8 @@ class _ProductCardState extends State<ProductCard> {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+    final fontSize = screenWidth * 0.025;
     final bool showCross = count > 0;
 
     return GestureDetector(
@@ -84,8 +86,8 @@ class _ProductCardState extends State<ProductCard> {
               child: Column(
                 children: [
                   Container(
-                    width: screenWidth * 0.22,
-                    height: screenWidth * 0.20,
+                    width: screenWidth * 0.21,
+                    height: screenWidth * 0.18,
                     clipBehavior: Clip.hardEdge,
                     decoration: BoxDecoration(
                       borderRadius: const BorderRadius.all(Radius.circular(10)),
@@ -108,14 +110,14 @@ class _ProductCardState extends State<ProductCard> {
                       fit: BoxFit.cover,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  SizedBox(height: screenHeight * 0.0010),
                   Text(
                     widget.product.unit != null && widget.product.unit!.isNotEmpty
                         ? '${widget.product.name ?? 'N/A'} (${widget.product.unit})'
                         : widget.product.name ?? 'N/A',
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 12,
+                    style: TextStyle(
+                      fontSize: fontSize,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -136,6 +138,8 @@ class _ProductCardState extends State<ProductCard> {
   }
 
   Widget _buildCountBox() {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final fontSize = screenWidth * 0.025;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
       alignment: Alignment.center,
@@ -143,7 +147,7 @@ class _ProductCardState extends State<ProductCard> {
       constraints: const BoxConstraints(minHeight: 20, minWidth: 20),
       child: Text(
         _splitValue('$count'),
-        style: const TextStyle(fontSize: 10),
+        style: TextStyle(fontSize: fontSize),
         textAlign: TextAlign.center,
       ),
     );
@@ -155,6 +159,8 @@ class _ProductCardState extends State<ProductCard> {
   }
 
   Widget _buildPriceBox() {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final fontSize = screenWidth * 0.025;
     // Format price: one digit after decimal
     String priceText = widget.product.price ?? 'N/A';
     final parsedPrice = double.tryParse(priceText);
@@ -171,7 +177,7 @@ class _ProductCardState extends State<ProductCard> {
       constraints: const BoxConstraints(minHeight: 20,minWidth: 20),
       child: Text(
         _splitValue(priceText), // Custom logic to wrap if more than 6 digits
-        style: const TextStyle(fontSize: 10, color: AppColors.black),
+        style: TextStyle(fontSize: fontSize, color: AppColors.black),
         textAlign: TextAlign.center,
       ),
     );

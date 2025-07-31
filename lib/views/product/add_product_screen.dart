@@ -120,6 +120,8 @@ class _AddProductScreenState extends State<AddProductScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final buttonFont = screenWidth * 0.04;
     return Scaffold(
       appBar: CustomAppBar(
         title: 'Add Product',
@@ -152,7 +154,9 @@ class _AddProductScreenState extends State<AddProductScreen> {
               padding: const EdgeInsets.all(12.0),
               child: CustomButton(
                   text: 'Save',
+                  radius: 100,
                   onTap: handleSubmit,
+                textSize: buttonFont,
                   isLoading: _addProductController.isLoading.value,
                 ),
             ),

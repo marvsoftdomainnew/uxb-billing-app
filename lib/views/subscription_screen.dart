@@ -115,7 +115,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
           final subscriptions = _subscriptionController.subscriptions;
 
           if (subscriptions.isEmpty) {
-            return const Center(child: Text("No subscriptions found."));
+            return const Center(child: Text("No subscriptions found.", style: TextStyle(fontSize: 12),));
           }
 
           return ListView.builder(

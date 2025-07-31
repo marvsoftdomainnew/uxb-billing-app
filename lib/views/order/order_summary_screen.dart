@@ -202,7 +202,10 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                                 price: item['amount'].toString(),
                               ): item['quantity'].value,
                           };
-                          await PrinterService.printBill(context, productCounts, formattedDate, formattedTime,_findOrderController);
+                          final customerMobile = _findOrderController.orderData.value?.customerMobile ?? "N/A";
+                          await PrinterService.printBill(context, productCounts, formattedDate, formattedTime,_findOrderController,shopName: shopName,
+                            logoUrl: logoUrl,
+                            customerMobile: customerMobile,);
                           await _completeOrderControllar.completeOrderCont(_paymentMethodController.selectedPaymentMethod.toLowerCase(), orderId);
                         } else {
                           final customerName = _findOrderController.orderData.value?.customerName ?? "N/A";

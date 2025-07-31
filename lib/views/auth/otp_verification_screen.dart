@@ -55,36 +55,36 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
     super.dispose();
   }
 
-  Widget _otpBox(int index) {
-    return SizedBox(
-      width: 45,
-      height: 45,
-      child: TextField(
-        controller: _controllers[index],
-        focusNode: _focusNodes[index],
-        keyboardType: TextInputType.number,
-        maxLength: 1,
-        textAlign: TextAlign.center,
-        textAlignVertical: TextAlignVertical.center,
-        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-        decoration: InputDecoration(
-          counterText: "",
-          contentPadding: EdgeInsets.zero,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: AppColors.primary),
-          ),
-        ),
-        onChanged: (value) {
-          if (value.length == 1 && index < 5) {
-            _focusNodes[index + 1].requestFocus();
-          } else if (value.isEmpty && index > 0) {
-            _focusNodes[index - 1].requestFocus();
-          }
-        },
-      ),
-    );
-  }
+  // Widget _otpBox(int index) {
+  //   return SizedBox(
+  //     width: 45,
+  //     height: 45,
+  //     child: TextField(
+  //       controller: _controllers[index],
+  //       focusNode: _focusNodes[index],
+  //       keyboardType: TextInputType.number,
+  //       maxLength: 1,
+  //       textAlign: TextAlign.center,
+  //       textAlignVertical: TextAlignVertical.center,
+  //       style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+  //       decoration: InputDecoration(
+  //         counterText: "",
+  //         contentPadding: EdgeInsets.zero,
+  //         border: OutlineInputBorder(
+  //           borderRadius: BorderRadius.circular(10),
+  //           borderSide: const BorderSide(color: AppColors.primary),
+  //         ),
+  //       ),
+  //       onChanged: (value) {
+  //         if (value.length == 1 && index < 5) {
+  //           _focusNodes[index + 1].requestFocus();
+  //         } else if (value.isEmpty && index > 0) {
+  //           _focusNodes[index - 1].requestFocus();
+  //         }
+  //       },
+  //     ),
+  //   );
+  // }
 
 
   void _onVerifyPressed() async {
@@ -100,9 +100,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
 
       _otpVerificationController.isLoading.value = false;
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Please enter valid 6-digit OTP"), backgroundColor: AppColors.alertRed),
-      );
+      _otpError.value = "Please enter valid 6-digit OTP";
     }
   }
 
@@ -220,13 +218,15 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
   //     ),
   //   );
   // }
+  final RxnString _otpError = RxnString();
+
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
-    final logoSize = screenWidth * 0.25;
+    final logoSize = screenWidth * 0.28;
     final headingFont = screenWidth * 0.045; // ~16-18
-    final subTextFont = screenWidth * 0.035; // ~12-14
+    final subTextFont = screenWidth * 0.031; // ~12-14
     final otpBoxSize = screenWidth * 0.11;   // ~40-45
     final buttonFont = screenWidth * 0.04;
 
@@ -343,16 +343,33 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                                 ),
                               ),
                               onChanged: (value) {
+                                if (_otpError.value != null) _otpError.value = null; // clear error
                                 if (value.length == 1 && index < 5) {
                                   _focusNodes[index + 1].requestFocus();
                                 } else if (value.isEmpty && index > 0) {
                                   _focusNodes[index - 1].requestFocus();
                                 }
                               },
+
                             ),
                           );
                         }),
                       ),
+                      Obx(() => _otpError.value != null
+                          ? Padding(
+                        padding: const EdgeInsets.only(top: 8,left: 16),
+                        child: Align(alignment: Alignment.centerLeft,
+                          child: Text(
+                            _otpError.value!,
+                            style: const TextStyle(
+                              color: AppColors.alertRed,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                      )
+                          : const SizedBox.shrink()),
 
                       SizedBox(height: screenHeight * 0.04),
 
@@ -374,9 +391,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                           ),
                         ),
                       ),
-
                       SizedBox(height: screenHeight * 0.08),
-
                       // Verify Button
                       Obx(() => CustomButton(
                         text: "Verify",
@@ -385,7 +400,6 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                         textSize: buttonFont,
                         onTap: _otpVerificationController.isLoading.value ? null : _onVerifyPressed,
                       )),
-                      SizedBox(height: screenHeight * 0.03),
                     ],
                   ),
                 ),

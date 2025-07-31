@@ -207,8 +207,10 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
                       child: Column(
                         children: [
                           SizedBox(height: 3,),
+                          /// category
                           _buildCategoryPanel(categories),
                           SizedBox(height: 8,),
+                          /// products
                           Expanded(
                             child: _buildGroupedProductSection(categories),
                           ),
@@ -314,25 +316,39 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
   }
 
   Widget _emptyCategoryWidget() {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final buttonFont = screenWidth * 0.03;
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const Text(
-            'No categories found.\n Please add your first category.',
+            'No categories found.\nPlease add your first category.',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 16),
+            style: TextStyle(fontSize: 12),
           ),
           const SizedBox(height: 16),
-          ElevatedButton(
-            onPressed: () {
-              _selectedIndexController.changeTab(2);
-              Future.delayed(const Duration(milliseconds: 300), () {
-                Navigator.of(context).pop();
-              });
-            },
-            child: const Text('Add Category'),
-          ),
+          CustomButton(
+            textSize: buttonFont,
+            text: "Add Category",
+            radius: 100,
+            width: screenWidth * 0.4,
+            onTap: () {
+            _selectedIndexController.changeTab(2);
+            Future.delayed(const Duration(milliseconds: 300), () {
+              Navigator.of(context).pop();
+            });
+          },
+          )
+          // ElevatedButton(
+          //   onPressed: () {
+          //     _selectedIndexController.changeTab(2);
+          //     Future.delayed(const Duration(milliseconds: 300), () {
+          //       Navigator.of(context).pop();
+          //     });
+          //   },
+          //   child: const Text('Add Category'),
+          // ),
         ],
       ),
     );
@@ -513,10 +529,10 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
                       ? null
                       : () async {
                         if (productCounts.isEmpty) return;
-                        if (_isAppActive == 0) {
-                          _showSubscriptionDialog(context);
-                          return;
-                        }
+                        // if (_isAppActive == 0) {
+                        //   _showSubscriptionDialog(context);
+                        //   return;
+                        // }
                         await _createOrderOnce(context: context, fromButton: "kot");
                         final now = DateTime.now();
                         final kotDate = "${now.day.toString().padLeft(2, '0')}-${now.month.toString().padLeft(2, '0')}-${now.year}";

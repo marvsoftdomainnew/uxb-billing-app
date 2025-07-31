@@ -61,7 +61,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    final imageSize = screenWidth * 0.35; // 35% of screen width
+    final imageSize = screenWidth * 0.45; // 45% of screen width
 
     return Scaffold(
       backgroundColor: Colors.white,

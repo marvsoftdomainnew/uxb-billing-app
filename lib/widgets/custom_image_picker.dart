@@ -67,7 +67,7 @@ class CustomImagePicker extends StatelessWidget {
             const SizedBox(height: 4),
             const Text(
               "Please avoid uploading images larger than 2MB",
-              style: TextStyle(fontSize: 12, color: Colors.redAccent),
+              style: TextStyle(fontSize: 12,),
             ),
           ],
         ),

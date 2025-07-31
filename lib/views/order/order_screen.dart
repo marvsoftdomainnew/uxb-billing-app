@@ -88,7 +88,7 @@ class _OrderScreenState extends State<OrderScreen> {
         final orders = getOrderController.orderList;
 
         if (orders.isEmpty) {
-          return const Center(child: Text("No orders found."));
+          return const Center(child: Text("No orders found.", style: TextStyle(fontSize: 12),));
         }
 
         final sortedOrders = [...orders];
@@ -221,7 +221,7 @@ class OrderCard extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(
-            fontSize: 14,
+            fontSize: 12,
             color: Colors.grey,
             fontWeight: FontWeight.w500,
           ),
@@ -239,7 +239,7 @@ class OrderCard extends StatelessWidget {
           child: Text(
             value,
             style: TextStyle(
-              fontSize: 14,
+              fontSize: 12,
               fontWeight: FontWeight.bold,
               color: isStatus
                   ? _getStatusColor(order.status)

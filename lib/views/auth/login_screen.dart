@@ -235,7 +235,7 @@ class LoginScreen extends StatelessWidget {
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
 
-    final logoSize = screenWidth * 0.25; // 25% of width
+    final logoSize = screenWidth * 0.28; // 25% of width
     final headlineFont = screenWidth * 0.08; // around 30-35 for 360
     final subTitleFont = screenWidth * 0.045; // around 16
     final tagLineFont = screenWidth * 0.04; // 14-16
@@ -268,10 +268,8 @@ class LoginScreen extends StatelessWidget {
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: headlineFont,
-                      fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 10),
                   Text(
                     'Welcome Back',
                     style: TextStyle(
@@ -296,7 +294,6 @@ class LoginScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: <Widget>[
                       SizedBox(height: screenHeight * 0.03),
-
                       // Logo
                       Container(
                         width: logoSize,
@@ -335,7 +332,7 @@ class LoginScreen extends StatelessWidget {
                       Row(
                         children: [
                           Container(
-                            height: 55,
+                            height: 50,
                             padding: const EdgeInsets.symmetric(horizontal: 15),
                             decoration: BoxDecoration(
                               border: Border.all(color: AppColors.grey),
@@ -351,7 +348,7 @@ class LoginScreen extends StatelessWidget {
                           const SizedBox(width: 10),
                           Expanded(
                             child: Container(
-                              height: 55,
+                              height: 50,
                               decoration: BoxDecoration(
                                 border: Border.all(color: AppColors.grey),
                                 borderRadius: BorderRadius.circular(10),
@@ -366,6 +363,7 @@ class LoginScreen extends StatelessWidget {
                                     border: InputBorder.none,
                                     counterText: "",
                                     hintText: "Enter phone number",
+                                    hintStyle: TextStyle(fontSize: 14,color: AppColors.hintTextGrey)
                                   ),
                                 ),
                               ),
@@ -379,13 +377,13 @@ class LoginScreen extends StatelessWidget {
                         final errorText = _loginController.errorText.value;
                         return errorText != null
                             ? Padding(
-                          padding: const EdgeInsets.only(top: 10),
+                          padding: const EdgeInsets.only(top: 5),
                           child: Align(
                             alignment: Alignment.centerLeft,
                             child: Text(
                               errorText,
                               style: const TextStyle(
-                                  color: AppColors.alertRed),
+                                  color: AppColors.alertRed,fontSize: 12),
                             ),
                           ),
                         )
@@ -425,18 +423,18 @@ class LoginScreen extends StatelessWidget {
                         );
                       }),
 
-                      SizedBox(height: screenHeight * 0.05),
+                      SizedBox(height: screenHeight * 0.06),
 
                       // Login Button
-                      CustomButton(
-                        text: "LOGIN",
+                      Obx(() => CustomButton(
+                        text: "Login",
                         isLoading: _loginController.isLoading.value,
                         radius: 100,
                         textSize: buttonFont,
                         onTap: _loginController.isLoading.value
                             ? null
                             : _onLoginPressed,
-                      ),
+                      ),),
                       SizedBox(height: screenHeight * 0.03),
                     ],
                   ),
