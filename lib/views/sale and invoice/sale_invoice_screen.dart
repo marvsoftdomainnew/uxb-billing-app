@@ -529,10 +529,10 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
                       ? null
                       : () async {
                         if (productCounts.isEmpty) return;
-                        // if (_isAppActive == 0) {
-                        //   _showSubscriptionDialog(context);
-                        //   return;
-                        // }
+                        if (_isAppActive == 0) {
+                          _showSubscriptionDialog(context);
+                          return;
+                        }
                         await _createOrderOnce(context: context, fromButton: "kot");
                         final now = DateTime.now();
                         final kotDate = "${now.day.toString().padLeft(2, '0')}-${now.month.toString().padLeft(2, '0')}-${now.year}";
