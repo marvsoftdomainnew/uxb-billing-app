@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:billing_app/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_rx/src/rx_workers/rx_workers.dart';
@@ -68,20 +69,41 @@ class OrderProductCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  AutoSizeText(
                     name,
-                    style: const TextStyle(fontSize: 16),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: 2),
-                  Obx(() => Text(
-                    '$amount × ${quantity.value} = ₹${total.value.toStringAsFixed(1)}',
                     style: const TextStyle(
-                      fontSize: 14,
-                      color: AppColors.primary,
+                      fontSize: 16,
                     ),
-                  )),
+                    maxLines: 1, // You can increase if needed
+                    minFontSize: 8, // Minimum font size to shrink down to
+                    stepGranularity: 0.5, // Smooth font size steps
+                    wrapWords: true, // Allows wrapping mid-word if needed
+                  ),
+                  // Text(
+                  //   name,
+                  //   style: const TextStyle(fontSize: 16),
+                  //   maxLines: 1,
+                  //   overflow: TextOverflow.ellipsis,
+                  // ),
+                  const SizedBox(height: 2),
+                  Obx(()=> AutoSizeText(
+                      '$amount × ${quantity.value} = ₹${total.value.toStringAsFixed(1)}',
+                      style: const TextStyle(
+                        fontSize: 14,color: AppColors.primary,
+                      ),
+                      maxLines: 1, // You can increase if needed
+                      minFontSize: 8, // Minimum font size to shrink down to
+                      stepGranularity: 0.5, // Smooth font size steps
+                      wrapWords: true, // Allows wrapping mid-word if needed
+                    ),
+                  ),
+                  // Obx(() => Text(
+                  //   '$amount × ${quantity.value} = ₹${total.value.toStringAsFixed(1)}',
+                  //   style: const TextStyle(
+                  //     fontSize: 14,
+                  //     color: AppColors.primary,
+                  //   ),
+                  // )),
                 ],
               ),
             ),

@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:billing_app/constants/api_constants.dart';
 import 'package:billing_app/constants/app_colors.dart';
 import 'package:billing_app/models/responses/get_product_response.dart';
@@ -139,22 +140,44 @@ class ProductCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    AutoSizeText(
                       '${product.name ?? ''} (${product.unit ?? ''})',
                       style: const TextStyle(
                         fontSize: 14,
+                        fontWeight: FontWeight.bold,
                       ),
-                      maxLines: 1,
+                      maxLines: 1, // You can increase if needed
+                      minFontSize: 8, // Minimum font size to shrink down to
+                      stepGranularity: 0.5, // Smooth font size steps
+                      wrapWords: true, // Allows wrapping mid-word if needed
                     ),
+                    // Text(
+                    //   '${product.name ?? ''} (${product.unit ?? ''})',
+                    //   style: const TextStyle(
+                    //     fontSize: 14,
+                    //   ),
+                    //   maxLines: 1,
+                    // ),
                     const SizedBox(height: 2),
-                    Text(
+                    AutoSizeText(
                       '₹ ${product.price ?? '0'}',
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 14,
                           color: AppColors.confirmGreen
                       ),
-                      maxLines: 1,
+                      maxLines: 1, // You can increase if needed
+                      minFontSize: 8, // Minimum font size to shrink down to
+                      stepGranularity: 0.5, // Smooth font size steps
+                      wrapWords: true, // Allows wrapping mid-word if needed
                     ),
+                    // Text(
+                    //   '₹ ${product.price ?? '0'}',
+                    //   style: TextStyle(
+                    //     fontSize: 14,
+                    //       color: AppColors.confirmGreen
+                    //   ),
+                    //   maxLines: 1,
+                    // ),
                   ],
                 ),
               ),

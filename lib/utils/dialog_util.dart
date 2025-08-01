@@ -26,7 +26,7 @@ class DialogUtil {
               Text(title),
             ],
           ),
-          content: Text(content),
+          content: Text(content,style: TextStyle(fontSize: 14, color: AppColors.hintTextGrey),),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),

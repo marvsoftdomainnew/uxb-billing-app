@@ -1,4 +1,5 @@
 import 'package:audioplayers/audioplayers.dart';
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../constants/api_constants.dart';
@@ -71,7 +72,6 @@ class _ProductCardState extends State<ProductCard> {
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final screenHeight = MediaQuery.of(context).size.height;
-    final fontSize = screenWidth * 0.025;
     final bool showCross = count > 0;
 
     return GestureDetector(
@@ -113,15 +113,19 @@ class _ProductCardState extends State<ProductCard> {
                     ),
                   ),
                   SizedBox(height: screenHeight * 0.0010),
-                  Text(
+                  AutoSizeText(
                     widget.product.unit != null && widget.product.unit!.isNotEmpty
                         ? '${widget.product.name ?? 'N/A'} (${widget.product.unit})'
                         : widget.product.name ?? 'N/A',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: fontSize,
+                    style: const TextStyle(
+                      fontSize: 10,
                       fontWeight: FontWeight.bold,
                     ),
+                    maxLines: 4, // You can increase if needed
+                    minFontSize: 6, // Minimum font size to shrink down to
+                    stepGranularity: 0.5, // Smooth font size steps
+                    wrapWords: true, // Allows wrapping mid-word if needed
                   ),
                   const Spacer(),
                   Row(

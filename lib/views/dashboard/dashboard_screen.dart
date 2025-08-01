@@ -172,7 +172,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final iconSize = screenWidth * 0.06;
     final fontSize = screenWidth * 0.04;
     final smallSpacing = screenHeight * 0.01;
-    final hearderHight = screenHeight * 0.21;
+    final hearderHight = screenHeight * 0.23;
 
     return WillPopScope(
       onWillPop: _onWillPop,

@@ -241,8 +241,8 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
       builder: (_) {
         return AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          title: const Text("Subscription Required"),
-          content: const Text("Please subscribe to activate KOT printing."),
+          title: const Text("Subscription Required",style: TextStyle(fontSize: 20),),
+          content: const Text("Please subscribe to activate KOT printing.",style: TextStyle(fontSize: 14, color: AppColors.hintTextGrey),),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
