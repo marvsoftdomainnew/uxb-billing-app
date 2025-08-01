@@ -9,7 +9,7 @@ class ProductCard extends StatefulWidget {
   final Product product;
   final ValueChanged<double> onPriceChanged;
 
-  const ProductCard({super.key, required this.product, required this.onPriceChanged});
+  const ProductCard({super.key, required this.product, required this.onPriceChanged,});
 
   @override
   State<ProductCard> createState() => _ProductCardState();
@@ -36,6 +36,8 @@ class _ProductCardState extends State<ProductCard> {
       debugPrint("Audio play error: $e");
     }
   }
+
+
   void _playSystemTapFeedback() {
     HapticFeedback.lightImpact();
   }

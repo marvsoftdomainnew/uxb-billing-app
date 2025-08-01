@@ -57,7 +57,7 @@ class PrinterService {
           child: Receipt(
             builder: (context) => _buildBillReceipt(productCounts, billDate, billTime,controller,shopName,logoUrl,customerMobile),
             onInitialized: (controller) async {
-              await _handlePrintInit(controller, context, addFeeds: 5);
+              // await _handlePrintInit(controller, context, addFeeds: 5);
             },
           ),
         ),
@@ -90,7 +90,7 @@ class PrinterService {
           child: Receipt(
             builder: (context) => _buildTextInvoiceReceipt(products, orderId, customerName, customerMobile, date, time, controller,shopName,logoUrl),
             onInitialized: (controller) async {
-              await _handlePrintInit(controller, context, addFeeds: 5);
+              // await _handlePrintInit(controller, context, addFeeds: 5);
             },
           ),
         ),

@@ -238,11 +238,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
             unselectedItemColor: AppColors.black,
             items: [
               BottomNavigationBarItem(
-                icon: Icon(index == 0 ? Icons.home_rounded : LucideIcons.home),
+                icon: Icon(index == 0 ? Icons.home_rounded : Icons.home_outlined),
                 label: "Home",
               ),
               BottomNavigationBarItem(
-                icon: Icon(index == 1 ? Icons.shopping_cart_rounded : LucideIcons.shoppingCart),
+                icon: Icon(index == 1 ? Icons.shopping_cart_rounded : Icons.shopping_cart_outlined),
                 label: "Orders",
               ),
               BottomNavigationBarItem(

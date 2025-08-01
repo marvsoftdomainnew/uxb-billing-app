@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bluetooth_printer/flutter_bluetooth_printer_library.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 class BluetoothUtils {
@@ -25,14 +26,19 @@ class BluetoothUtils {
 
       if (isConnected == true) {
         printerAddress = device.address;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Connected to ${device.name}")),
+        Fluttertoast.showToast(
+          msg: "Connected to ${device.name}",
+          toastLength: Toast.LENGTH_SHORT,
+          gravity: ToastGravity.BOTTOM,
         );
+
         return true;
       } else {
         printerAddress = null; // Clear address if failed
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("Failed to connect to ${device.name}. Please turn on the printer.")),
+        Fluttertoast.showToast(
+          msg: "Failed to connect to ${device.name}. Please turn on the printer.",
+          toastLength: Toast.LENGTH_LONG,
+          gravity: ToastGravity.BOTTOM,
         );
         return false;
       }

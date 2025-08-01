@@ -1,3 +1,4 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:billing_app/roots/routes.dart';
 import 'package:billing_app/viewmodels/get_product_controller.dart';
 import 'package:billing_app/services/printer_service.dart';
@@ -28,7 +29,6 @@ class SaleInvoiceScreen extends StatefulWidget {
 
 class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
   Map<int, double> itemOffsets = {};
-
   final GetCategoryController _getCategoryController = Get.put(GetCategoryController(),);
   final GetProductController _getProductController = Get.put(GetProductController(),);
   final SelectedIndexController _selectedIndexController = Get.put(SelectedIndexController(),);
@@ -260,6 +260,7 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
       },
     );
   }
+
   void _launchURL(String url) async {
     final uri = Uri.parse(url);
     if (await canLaunchUrl(uri)) {
@@ -297,7 +298,6 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
       );
     });
   }
-
 
   Widget _noInternetWidget() {
     return Center(
@@ -422,6 +422,7 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
       ),
     );
   }
+
   Widget _buildGroupedProductSection(List<CategoryModel> categories) {
     if (categories.isEmpty || itemKeys.length != categories.length) {
       return const Center(child: CircularProgressIndicator());

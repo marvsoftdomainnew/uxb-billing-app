@@ -82,6 +82,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final buttonFont = screenWidth * 0.04;
     return Scaffold(
       appBar: CustomAppBar(title: 'Edit Profile',showBack: true,onBack: () => Navigator.of(context).pop(),),
       body: SafeArea(
@@ -112,7 +114,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   _buildTextField("GST", gstController),
                   _buildTextField("Address", addressController, maxLines: 3),
                   const SizedBox(height: 20),
-                  CustomButton(text: 'Save Changes', onTap: _saveProfile)
+                  CustomButton(text: 'Save Changes',radius: 100, textSize: buttonFont, onTap: _saveProfile)
                 ],),))
             ],
         ),

@@ -5,6 +5,7 @@ import 'package:billing_app/views/order/widgets/OrderProductCard.dart';
 import 'package:billing_app/widgets/custom_appBar.dart';
 import 'package:billing_app/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_tts/flutter_tts.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../constants/api_constants.dart';
@@ -23,6 +24,8 @@ class OrderSummaryScreen extends StatefulWidget {
 }
 
 class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
+  final FlutterTts flutterTts = FlutterTts();
+
   final FindOrderController _findOrderController = Get.put(FindOrderController());
   final CompleteOrderControllar _completeOrderControllar = Get.put(CompleteOrderControllar());
   final PaymentMethodController _paymentMethodController = Get.put(PaymentMethodController());
@@ -182,6 +185,7 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                           _showSubscriptionDialog(context);
                           return;
                         }
+                        await _speakAmount(_findOrderController.finalAmount);
                         final now = DateTime.now();
                         final formattedDate = "${now.day.toString().padLeft(2, '0')}-${now.month.toString().padLeft(2, '0')}-${now.year}";
                         final formattedTime = TimeOfDay.fromDateTime(now).format(context);
@@ -265,5 +269,16 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }
+  // Future<void> _speakAmount(double amount) async {
+  //   await flutterTts.setLanguage("en-IN");
+  //   await flutterTts.setPitch(1.0);
+  //   await flutterTts.speak("Total amount is ₹${amount.toStringAsFixed(2)}");
+  // }
+  Future<void> _speakAmount(double amount) async {
+    await flutterTts.setLanguage("hi-IN");
+    await flutterTts.setPitch(1.0);
+    await flutterTts.speak("कुल राशि ₹${amount.toStringAsFixed(2)}");
+  }
+
 
 }
