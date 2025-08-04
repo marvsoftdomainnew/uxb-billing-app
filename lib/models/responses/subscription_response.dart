@@ -24,30 +24,23 @@ class SubscriptionResponse {
   }
 }
 
-
 class SubscriptionModel {
   final String? id;
   final String? name;
   final String? duration;
-  final String? price;
+  final String? renewPrice;
   final String? discount;
   final String? gst;
   final String? description;
-  final String? status;
-  final String? createdAt;
-  final String? updatedAt;
 
   SubscriptionModel({
     this.id,
     this.name,
     this.duration,
-    this.price,
+    this.renewPrice,
     this.discount,
     this.gst,
     this.description,
-    this.status,
-    this.createdAt,
-    this.updatedAt,
   });
 
   factory SubscriptionModel.fromJson(Map<String, dynamic> json) {
@@ -55,13 +48,10 @@ class SubscriptionModel {
       id: json['id'],
       name: json['name'],
       duration: json['duration'],
-      price: json['price'],
+      renewPrice: json['renewPrice'],
       discount: json['discount'],
       gst: json['gst'],
       description: json['description'],
-      status: json['status'],
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
     );
   }
 }

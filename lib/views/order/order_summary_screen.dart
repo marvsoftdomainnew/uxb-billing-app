@@ -181,10 +181,10 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                     CustomButton(
                       text: "Print",
                       onTap: () async {
-                        if (_isAppActive == 0) {
-                          _showSubscriptionDialog(context);
-                          return;
-                        }
+                        // if (_isAppActive == 0) {
+                        //   _showSubscriptionDialog(context);
+                        //   return;
+                        // }
                         await _speakAmount(_findOrderController.finalAmount);
                         final now = DateTime.now();
                         final formattedDate = "${now.day.toString().padLeft(2, '0')}-${now.month.toString().padLeft(2, '0')}-${now.year}";
@@ -193,6 +193,7 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                         final prefs = await SharedPreferencesService.getInstance();
                         final logoPath = prefs.getString(AppKeys.logoKey);
                         final shopName = prefs.getString(AppKeys.shopnameKey) ?? "My Shop";
+                        final address = prefs.getString(AppKeys.address) ?? "";
                         final logoUrl = (logoPath != null && logoPath.isNotEmpty)
                             ? '${ApiConstants.ImageBaseUrl}/$logoPath'
                             : null;
@@ -207,10 +208,12 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                               ): item['quantity'].value,
                           };
                           final customerMobile = _findOrderController.orderData.value?.customerMobile ?? "N/A";
-                          await PrinterService.printBill(context, productCounts, formattedDate, formattedTime,_findOrderController,shopName: shopName,
+
+                          await PrinterService.printBill(context, productCounts, formattedDate, formattedTime,_findOrderController,shopName: shopName,address:address,
                             logoUrl: logoUrl,
                             customerMobile: customerMobile,);
                           await _completeOrderControllar.completeOrderCont(_paymentMethodController.selectedPaymentMethod.toLowerCase(), orderId);
+
                         } else {
                           final customerName = _findOrderController.orderData.value?.customerName ?? "N/A";
                           final customerMobile = _findOrderController.orderData.value?.customerMobile ?? "N/A";
@@ -224,6 +227,7 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                             time: formattedTime,
                             controller: _findOrderController,
                             shopName: shopName,
+                            address: address,
                             logoUrl: logoUrl,
                           );
                           await _completeOrderControllar.completeOrderCont(_paymentMethodController.selectedPaymentMethod.toLowerCase(), orderId);

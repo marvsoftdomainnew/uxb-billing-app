@@ -6,6 +6,7 @@ class AppStateController extends GetxController {
   final SharedPreferencesService _prefsService;
 
   AppStateController(this._prefsService);
+  SharedPreferencesService get prefsService => _prefsService;
 
   final Rx<ThemeMode> themeMode = ThemeMode.system.obs;
 

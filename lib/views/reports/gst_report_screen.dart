@@ -132,9 +132,10 @@ class _GSTReportScreenState extends State<GSTReportScreen> {
                 return SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: SizedBox(
-                    width: MediaQuery.of(context).size.width,
+                    width: 600,
                     child: Column(
                       children: [
+                        // Table Header
                         // Table Header
                         Container(
                           decoration: BoxDecoration(
@@ -143,47 +144,97 @@ class _GSTReportScreenState extends State<GSTReportScreen> {
                           ),
                           child: Row(
                             children: const [
-                              _TableCell("Invoice", flex: 1, isHeader: true),
+                              _TableCell("Invoice No", flex: 1, isHeader: true),
                               _TableCell("Date", flex: 1, isHeader: true),
-                              _TableCell("Taxable", flex: 1, isHeader: true),
-                              _TableCell("GST%", isHeader: true),
-                              _TableCell("GST Amt", flex: 1, isHeader: true),
-                              _TableCell("Total", flex: 1, isHeader: true),
+                              _TableCell("Name", flex: 1, isHeader: true),
+                              _TableCell("Mobile No", flex: 2, isHeader: true),
+                              _TableCell("Amount", flex: 1, isHeader: true),
+                              _TableCell("Service Charge", flex: 1, isHeader: true),
+                              _TableCell("CGST", flex: 1, isHeader: true),
+                              _TableCell("SGST", flex: 1, isHeader: true),
+                              _TableCell("Total Amount", flex: 1, isHeader: true),
+                              _TableCell("Mode of payment", flex: 1, isHeader: true),
                             ],
                           ),
                         ),
 
+
                         // Table Rows
                         Expanded(
-                          child: ListView.builder(
-                            itemCount: orders.length,
-                            itemBuilder: (context, index) {
-                              final order = orders[index];
-                              final gstAmt = (double.tryParse(order.sgst) ?? 0) + (double.tryParse(order.cgst) ?? 0);
-                              final gstPercent = (double.tryParse(order.sgst) ?? 0) + (double.tryParse(order.cgst) ?? 0);
+                          child: Column(
+                            children: [
+                              Expanded(
+                                child: ListView.builder(
+                                  itemCount: orders.length,
+                                  itemBuilder: (context, index) {
+                                    final order = orders[index];
 
-                              return Container(
-                                decoration: BoxDecoration(
-                                  border: Border(
-                                    left: BorderSide(color: Colors.black12),
-                                    right: BorderSide(color: Colors.black12),
-                                    bottom: BorderSide(color: Colors.black12),
-                                  ),
+                                    return Container(
+                                      decoration: const BoxDecoration(
+                                        border: Border(
+                                          left: BorderSide(color: Colors.black12),
+                                          right: BorderSide(color: Colors.black12),
+                                          bottom: BorderSide(color: Colors.black12),
+                                        ),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          _TableCell(order.orderNo, flex: 1),
+                                          _TableCell(_formatDate(order.createdAt), flex: 1),
+                                          _TableCell(order.customerName ?? '-', flex: 1),
+                                          _TableCell(order.customerMobile ?? '-', flex: 2),
+                                          _TableCell(order.amount, flex: 1),
+                                          _TableCell(order.serviceCharge, flex: 1),
+                                          _TableCell(order.cgst, flex: 1),
+                                          _TableCell(order.sgst, flex: 1),
+                                          _TableCell(order.totalAmount, flex: 1),
+                                          _TableCell(order.paymentMode, flex: 1),
+                                        ],
+                                      ),
+                                    );
+                                  },
                                 ),
+                              ),
+
+                              // ⬇️ TOTAL FOOTER ROW
+                              Container(
+                                color: Colors.grey.shade200,
                                 child: Row(
                                   children: [
-                                    _TableCell("${order.orderNo}", flex: 1),
-                                    _TableCell(_formatDate(order.createdAt), flex: 1),
-                                    _TableCell("${order.amount}", flex: 1),
-                                    _TableCell("$gstPercent%"),
-                                    _TableCell("${gstAmt.toStringAsFixed(1)}", flex: 1),
-                                    _TableCell("${order.totalAmount}", flex: 1),
+                                    const _TableCell("Total", flex: 5, isHeader: true),
+                                    _TableCell(
+                                      filteredOrders.fold<double>(0, (sum, o) => sum + double.tryParse(o.amount)!).toStringAsFixed(2),
+                                      flex: 1,
+                                      isHeader: true,
+                                    ),
+                                    _TableCell(
+                                      filteredOrders.fold<double>(0, (sum, o) => sum + double.tryParse(o.serviceCharge)!).toStringAsFixed(2),
+                                      flex: 1,
+                                      isHeader: true,
+                                    ),
+                                    _TableCell(
+                                      filteredOrders.fold<double>(0, (sum, o) => sum + double.tryParse(o.cgst)!).toStringAsFixed(2),
+                                      flex: 1,
+                                      isHeader: true,
+                                    ),
+                                    _TableCell(
+                                      filteredOrders.fold<double>(0, (sum, o) => sum + double.tryParse(o.sgst)!).toStringAsFixed(2),
+                                      flex: 1,
+                                      isHeader: true,
+                                    ),
+                                    _TableCell(
+                                      filteredOrders.fold<double>(0, (sum, o) => sum + double.tryParse(o.totalAmount)!).toStringAsFixed(2),
+                                      flex: 1,
+                                      isHeader: true,
+                                    ),
+                                    const _TableCell("", flex: 1), // Empty for Payment Mode
                                   ],
                                 ),
-                              );
-                            },
+                              ),
+                            ],
                           ),
                         ),
+
                       ],
                     ),
                   ),
@@ -278,25 +329,30 @@ class _GSTReportScreenState extends State<GSTReportScreen> {
               pw.Text("GST Report", style: pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold)),
               pw.SizedBox(height: 12),
               pw.Table.fromTextArray(
-                headers: ['Invoice', 'Date', 'Taxable', 'GST%', 'GST Amt', 'Total'],
+                headers: [
+                  'Invoice No', 'Date', 'Name', 'Mobile', 'Amount',
+                  'Service Charge', 'CGST', 'SGST', 'Total', 'Payment Mode'
+                ],
                 cellStyle: pw.TextStyle(fontSize: 9),
                 headerStyle: pw.TextStyle(fontSize: 10, fontWeight: pw.FontWeight.bold),
                 data: orders.map((order) {
-                  final gstRate = ((double.tryParse(order.sgst) ?? 0) + (double.tryParse(order.cgst) ?? 0)).toString();
-                  final gstAmount = (double.tryParse(order.sgst) ?? 0) + (double.tryParse(order.cgst) ?? 0);
                   return [
-                    "${order.orderNo}",
+                    order.orderNo,
                     DateFormat('dd/MM/yyyy').format(order.createdAt),
-                    "${order.amount}",
-                    "$gstRate%",
-                    "${gstAmount.toStringAsFixed(2)}",
-                    "${order.totalAmount}",
+                    order.customerName ?? '-',
+                    order.customerMobile ?? '-',
+                    order.amount,
+                    order.serviceCharge,
+                    order.cgst,
+                    order.sgst,
+                    order.totalAmount,
+                    order.paymentMode,
                   ];
                 }).toList(),
               ),
               pw.SizedBox(height: 16),
               pw.Text(
-                "Total GST: ₹ ${orders.fold<double>(0, (sum, order) => sum + (double.tryParse(order.sgst) ?? 0) + (double.tryParse(order.cgst) ?? 0)).toStringAsFixed(2)}",
+                "Total GST: ${orders.fold<double>(0, (sum, order) => sum + (double.tryParse(order.sgst) ?? 0) + (double.tryParse(order.cgst) ?? 0)).toStringAsFixed(2)}",
                 style: pw.TextStyle(fontSize: 12, fontWeight: pw.FontWeight.bold),
               ),
             ],

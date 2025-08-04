@@ -1,4 +1,6 @@
 import 'package:billing_app/constants/app_colors.dart';
+import 'package:billing_app/constants/app_keys.dart';
+import 'package:billing_app/services/sharedpreferences_service.dart';
 import 'package:billing_app/widgets/custom_appBar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -22,6 +24,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool isDarkMode = false;
   final appState = Get.find<AppStateController>();
 
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSettings();
+  }
+
+  Future<void> _loadSettings() async {
+    final gst = appState.prefsService.getBool(AppKeys.gstKey) ?? false;
+    final cgstVal = appState.prefsService.getString(AppKeys.cgstKey) ?? '';
+    final sgstVal = appState.prefsService.getString(AppKeys.sgstKey) ?? '';
+
+    setState(() {
+      isGstEnabled = gst;
+      appState.setCgst(cgstVal);
+      appState.setSgst(sgstVal);
+    });
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -46,50 +66,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     appState.setCgst(result['cgst']!);
                     appState.setSgst(result['sgst']!);
                   });
+                  // Save to preferences
+                  await appState.prefsService.setBool(AppKeys.gstKey, true);
+                  await appState.prefsService.setString(AppKeys.cgstKey, result['cgst']!);
+                  await appState.prefsService.setString(AppKeys.sgstKey, result['sgst']!);
                 }
               } else {
                 setState(() => isGstEnabled = false);
+                await appState.prefsService.setBool(AppKeys.gstKey, false);
+                // Optionally clear CGST/SGST if needed
               }
             },
 
+
           ),
-          // _buildSettingTile(
-          //   title: 'KOT',
-          //   description: 'Enable Kitchen Order Ticket (KOT) printing.',
-          //   icon: Icons.kitchen,
-          //   value: isKotEnabled,
-          //   onChanged: (val) => setState(() => isKotEnabled = val),
-          // ),
-          // _buildSettingTile(
-          //   title: 'Customer Details',
-          //   description: 'Show customer name and phone on the bill.',
-          //   icon: Icons.person_outline,
-          //   value: isPrintCustomerDetails,
-          //   onChanged: (val) => setState(() => isPrintCustomerDetails = val),
-          // ),
-          // _buildSettingTile(
-          //   title: 'Show Logo',
-          //   description: 'Print business logo on the receipt.',
-          //   icon: Icons.image_outlined,
-          //   value: isShowLogoOnBill,
-          //   onChanged: (val) => setState(() => isShowLogoOnBill = val),
-          // ),
-          // _buildSettingTile(
-          //   title: 'Auto Print',
-          //   description: 'Auto print receipt after order is placed.',
-          //   icon: Icons.print,
-          //   value: isAutoPrintOnOrder,
-          //   onChanged: (val) => setState(() => isAutoPrintOnOrder = val),
-          // ),
-          // Obx(() => _buildSettingTile(
-          //   title: 'Dark Mode',
-          //   description: 'Enable dark theme for better visibility.',
-          //   icon: Icons.dark_mode,
-          //   value: appState.themeMode.value == ThemeMode.dark,
-          //   onChanged: (val) {
-          //     appState.toggleTheme(val);
-          //   },
-          // )),
         ],
       ),
     );

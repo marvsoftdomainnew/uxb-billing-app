@@ -8,31 +8,19 @@ class SocialMediaScreen extends StatelessWidget {
   final List<_SocialMediaLink> socialLinks = const [
     _SocialMediaLink(
       name: 'Facebook',
-      url: 'https://facebook.com/yourpage',
+      url: 'https://www.facebook.com/uxbilling/?rdid=QjskQufIz9DYnxWc',
       icon: FontAwesomeIcons.facebook,
       color: Color(0xFF1877F2),
     ),
     _SocialMediaLink(
       name: 'Instagram',
-      url: 'https://instagram.com/yourprofile',
+      url: 'https://www.instagram.com/ux_billing/',
       icon: FontAwesomeIcons.instagram,
       color: Color(0xFFC13584),
     ),
     _SocialMediaLink(
-      name: 'WhatsApp',
-      url: 'https://wa.me/1234567890',
-      icon: FontAwesomeIcons.whatsapp,
-      color: Color(0xFF25D366),
-    ),
-    _SocialMediaLink(
-      name: 'Twitter / X',
-      url: 'https://twitter.com/yourhandle',
-      icon: FontAwesomeIcons.xTwitter,
-      color: Colors.black,
-    ),
-    _SocialMediaLink(
       name: 'YouTube',
-      url: 'https://youtube.com/yourchannel',
+      url: 'https://www.youtube.com/@Utkarshexpressbill',
       icon: FontAwesomeIcons.youtube,
       color: Color(0xFFFF0000),
     ),

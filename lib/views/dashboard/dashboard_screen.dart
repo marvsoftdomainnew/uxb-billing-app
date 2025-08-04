@@ -15,6 +15,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../constants/api_constants.dart';
 import '../../constants/app_colors.dart';
 import '../../constants/app_keys.dart';
@@ -93,76 +94,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return true;
   }
 
-  // @override
-  // Widget build(BuildContext context) {
-  //   return WillPopScope(
-  //     onWillPop: _onWillPop,
-  //     child: Obx(() {
-  //       final index = _selectedIndexController.selectedIndex.value;
-  //       return Scaffold(
-  //         key: _scaffoldKey,
-  //         drawer: index == 0 ? _buildDrawer() : null,
-  //         appBar: CustomAppBar(
-  //           title: _titles[index],
-  //           showMenu: index == 0,
-  //           onMenuTap: () {
-  //             _scaffoldKey.currentState?.openDrawer();
-  //           },
-  //         ),
-  //         body: Stack(
-  //           children: [
-  //             _pages[index],
-  //             if (index == 0)
-  //               Positioned(
-  //                 bottom: 20,
-  //                 left: 0,
-  //                 right: 0,
-  //                 child: Center(
-  //                   child: CustomFloatingButton(
-  //                     label: "Sale | Invoice",
-  //                     onTap: () {
-  //                       Get.toNamed(AppRoutes.saleInvoice);
-  //                     },
-  //                   ),
-  //                 ),
-  //               ),
-  //           ],
-  //         ),
-  //         bottomNavigationBar: BottomNavigationBar(
-  //           currentIndex: index,
-  //           backgroundColor: AppColors.lightestPrimary,
-  //           onTap: _selectedIndexController.changeTab,
-  //           type: BottomNavigationBarType.fixed,
-  //           selectedItemColor: AppColors.primary,
-  //           unselectedItemColor: AppColors.black,
-  //           items: const [
-  //             BottomNavigationBarItem(
-  //               icon: Icon(LucideIcons.home),
-  //               label: "Home",
-  //             ),
-  //             BottomNavigationBarItem(
-  //               icon: Icon(LucideIcons.shoppingCart),
-  //               label: "Orders",
-  //             ),
-  //             BottomNavigationBarItem(
-  //               icon: Icon(LucideIcons.box),
-  //               label: "Product",
-  //             ),
-  //             BottomNavigationBarItem(
-  //               icon: Icon(Icons.subscriptions_outlined),
-  //               label: "Social media",
-  //             ),
-  //             BottomNavigationBarItem(
-  //               icon: Icon(LucideIcons.settings),
-  //               label: "Setting",
-  //             ),
-  //           ],
-  //         ),
-  //       );
-  //     }),
-  //   );
-  // }
-
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -206,12 +137,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   right: 0,
                   child: Center(
                     child:
-                    // CustomFloatingButton(
-                    //   label: "Sale | Invoice",
-                    //   onTap: () {
-                    //     Get.toNamed(AppRoutes.saleInvoice);
-                    //   },
-                    // ),
                     CustomFloatingButton(
                       label: "Sale | Invoice",
                       iconSize: MediaQuery.of(context).size.width * 0.05,
@@ -384,141 +309,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
     if (userJson == null) return null;
 
     final Map<String, dynamic> jsonMap = jsonDecode(userJson);
-    // print("Loaded User Data from SharedPreferences:");
-    // jsonMap.forEach((key, value) {
-    //   print("$key: $value");
-    // });
-
     return UserData.fromJson(jsonMap);
   }
 
-  // Widget _buildDrawer() {
-  //   return Drawer(
-  //     child: Column(
-  //       children: [
-  //         // Header
-  //         FutureBuilder<UserData?>(
-  //           future: loadUserFromPrefs(),
-  //           builder: (context, snapshot) {
-  //             if (snapshot.connectionState == ConnectionState.waiting) {
-  //               return const DrawerHeader(
-  //                 decoration: BoxDecoration(color: AppColors.primary),
-  //                 child: Center(
-  //                   child: CircularProgressIndicator(color: Colors.white),
-  //                 ),
-  //               );
-  //             }
-  //             final user = snapshot.data;
-  //             return DrawerHeader(
-  //               decoration: BoxDecoration(color: AppColors.primary),
-  //               child: Column(
-  //                 crossAxisAlignment: CrossAxisAlignment.start,
-  //                 children: [
-  //                   Row(
-  //                     children: [
-  //                       CircleAvatar(
-  //                         radius: 35,
-  //                         backgroundColor: Colors.white,
-  //                         backgroundImage: user?.logo != null
-  //                             ? NetworkImage('${ApiConstants.ImageBaseUrl}/${user?.logo}')
-  //                             : null,
-  //                         child: user?.logo == null
-  //                             ? Icon(Icons.store, color: AppColors.primary)
-  //                             : null,
-  //                       ),
-  //                       SizedBox(width: 20,),
-  //                       Expanded(
-  //                         child: Column(
-  //                           crossAxisAlignment: CrossAxisAlignment.start,
-  //                           children: [
-  //                           Text(
-  //                             user?.name ?? '',
-  //                             style: const TextStyle(color: Colors.white, fontSize: 16),
-  //                           ),
-  //                           Text(
-  //                             user?.mobile != null ? "+91 ${user?.mobile}" : '',
-  //                             style: const TextStyle(color: Colors.white70, fontSize: 12),
-  //                           ),
-  //                           Text(
-  //                             user?.email ?? '',
-  //                             style: const TextStyle(color: Colors.white70, fontSize: 12),
-  //                           ),
-  //                         ],)
-  //                       ),
-  //                     ],
-  //                   ),
-  //                   SizedBox(height: 10,),
-  //                   Text(
-  //                     user?.businessName ?? "My Store",
-  //                     style: const TextStyle(
-  //                       fontSize: 18,
-  //                       color: Colors.white,
-  //                       fontWeight: FontWeight.bold,
-  //                     ),
-  //                     maxLines: 1,
-  //                     overflow: TextOverflow.ellipsis,
-  //                   ),
-  //                 ],
-  //               ),
-  //             );
-  //           },
-  //         ),
-  //
-  //         // Main List (Scrollable)
-  //         Expanded(
-  //           child: ListView(
-  //             padding: EdgeInsets.zero,
-  //             children: [
-  //               const Padding(
-  //                 padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-  //                 child: Text(
-  //                   "Reports",
-  //                   style: TextStyle(
-  //                     fontWeight: FontWeight.bold,
-  //                     fontSize: 16,
-  //                     color: AppColors.primary,
-  //                   ),
-  //                 ),
-  //               ),
-  //               _drawerTile(Icons.insert_chart, "Sales Report", () {
-  //                 // Get.back();
-  //                 Get.toNamed(AppRoutes.salesReport);
-  //               }),
-  //               _drawerTile(Icons.account_balance_wallet, "Cash Report", () {
-  //                 Get.toNamed(AppRoutes.cashReport);
-  //               }),
-  //               _drawerTile(Icons.book_online, "Online Report", () {
-  //                 Get.toNamed(AppRoutes.onlineReport);
-  //               }),
-  //               _drawerTile(Icons.receipt_long, "GST Report", () {
-  //                 Get.toNamed(AppRoutes.gstReport);
-  //               }),
-  //               _drawerTile(Icons.subscriptions_rounded, "Subscription", () {
-  //                 Get.toNamed(AppRoutes.subscribe);
-  //               }),
-  //             ],
-  //           ),
-  //         ),
-  //
-  //         // Divider and Logout Button (Always at Bottom)
-  //         SafeArea(
-  //           child: Column(
-  //             children: [
-  //               const Divider(color: AppColors.borderGrey,),
-  //               ListTile(
-  //                 leading: const Icon(Icons.logout, color: Colors.red),
-  //                 title: const Text("Logout", style: TextStyle(color: Colors.red)),
-  //                 onTap: () {
-  //                   _showLogoutDialog(context);
-  //                 },
-  //               ),
-  //             ],
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
+
   Widget _buildDrawer({
     required double drawerWidth,
     required double fontSize,
@@ -639,6 +433,31 @@ class _DashboardScreenState extends State<DashboardScreen> {
             SafeArea(
               child: Column(
                 children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      _buildSocialIcon(
+                        icon: LucideIcons.facebook,
+                        color: Colors.blueAccent,
+                        url: "https://www.facebook.com/uxbilling/?rdid=QjskQufIz9DYnxWc",
+                        iconSize: iconSize,
+                      ),
+                      SizedBox(width: spacing),
+                      _buildSocialIcon(
+                        icon: LucideIcons.youtube,
+                        color: Colors.red,
+                        url: "https://www.youtube.com/@Utkarshexpressbill",
+                        iconSize: iconSize,
+                      ),
+                      SizedBox(width: spacing),
+                      _buildSocialIcon(
+                        icon: LucideIcons.instagram,
+                        color: Colors.purple,
+                        url: "https://www.instagram.com/ux_billing/",
+                        iconSize: iconSize,
+                      ),
+                    ],
+                  ),
                   const Divider(color: AppColors.borderGrey),
                   ListTile(
                     leading: Icon(Icons.logout, color: Colors.red, size: iconSize),
@@ -647,11 +466,39 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       _showLogoutDialog(context);
                     },
                   ),
+
+
                 ],
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+  void _launchURL(String url) async {
+    final uri = Uri.parse(url);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+  Widget _buildSocialIcon({
+    required IconData icon,
+    required Color color,
+    required String url,
+    required double iconSize,
+  }) {
+    return GestureDetector(
+      onTap: () => _launchURL(url),
+      child: Container(
+        margin: EdgeInsets.symmetric(horizontal: 4),
+        padding: EdgeInsets.all(iconSize * 0.4), // adjust for spacing
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(color: AppColors.lightPrimary, width: 1.2),
+          color: AppColors.primary.withOpacity(0.1),
+        ),
+        child: Icon(icon, color: color, size: iconSize),
       ),
     );
   }
@@ -703,15 +550,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
       );
     }
   }
-
-
-  // Widget _drawerTile(IconData icon, String title, VoidCallback onTap) {
-  //   return ListTile(
-  //     leading: Icon(icon, color: AppColors.primary),
-  //     title: Text(title),
-  //     onTap: onTap,
-  //   );
-  // }
 
   Widget _drawerTile(
       IconData icon, String title, VoidCallback onTap, double iconSize, double fontSize) {

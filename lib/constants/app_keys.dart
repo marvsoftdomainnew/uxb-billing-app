@@ -8,4 +8,8 @@ class AppKeys {
   static const String isAppActiveKey = 'isAppActive';
   static const String logoKey = 'logoKey';
   static const String shopnameKey = 'shopnameKey';
+  static const String address = 'address';
+  static const String gstKey = 'gst_enabled';
+  static const String cgstKey = 'cgst';
+  static const String sgstKey = 'sgst';
 }

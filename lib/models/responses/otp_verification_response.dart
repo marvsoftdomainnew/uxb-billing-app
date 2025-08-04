@@ -67,6 +67,8 @@ class UserModel {
   final String? logo;
   final String? emailVerifiedAt;
   final int? isProfileComplete;
+  final int freeTrial;
+  final String freeTrialExpiry;
   final String? status;
   final String? createdAt;
   final String? updatedAt;
@@ -85,6 +87,8 @@ class UserModel {
     this.logo,
     this.emailVerifiedAt,
     this.isProfileComplete,
+    required this.freeTrial,
+    required this.freeTrialExpiry,
     this.status,
     this.createdAt,
     this.updatedAt,
@@ -105,6 +109,8 @@ class UserModel {
       logo: json['logo'],
       emailVerifiedAt: json['email_verified_at'],
       isProfileComplete: json['isProfileComplete'],
+      freeTrial: json['freeTrial'] ?? 0,
+      freeTrialExpiry: json['freeTrialExpiry'] ?? '',
       status: json['status'],
       createdAt: json['created_at'],
       updatedAt: json['updated_at'],
@@ -126,6 +132,8 @@ class UserModel {
       'logo': logo,
       'email_verified_at': emailVerifiedAt,
       'isProfileComplete': isProfileComplete,
+      'freeTrial': freeTrial,
+      'freeTrialExpiry': freeTrialExpiry,
       'status': status,
       'created_at': createdAt,
       'updated_at': updatedAt,

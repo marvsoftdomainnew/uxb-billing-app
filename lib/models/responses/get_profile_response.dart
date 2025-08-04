@@ -35,6 +35,8 @@ class UserProfileData {
   final String? emailVerifiedAt;
   final int isProfileComplete;
   final int isAppActive;
+  final int freeTrial;
+  final String freeTrialExpiry;
   final String status;
   final DateTime? createdAt;
   final DateTime? updatedAt;
@@ -54,6 +56,8 @@ class UserProfileData {
     this.emailVerifiedAt,
     required this.isProfileComplete,
     required this.isAppActive,
+    required this.freeTrial,
+    required this.freeTrialExpiry,
     required this.status,
     this.createdAt,
     this.updatedAt,
@@ -75,6 +79,8 @@ class UserProfileData {
       emailVerifiedAt: json['email_verified_at'],
       isProfileComplete: json['isProfileComplete'] ?? 0,
       isAppActive: json['isAppActive'] ?? 0,
+      freeTrial: json['freeTrial'] ?? 0,
+      freeTrialExpiry: json['freeTrialExpiry'] ?? '',
       status: json['status'] ?? '',
       createdAt: json['created_at'] != null ? DateTime.tryParse(json['created_at']) : null,
       updatedAt: json['updated_at'] != null ? DateTime.tryParse(json['updated_at']) : null,

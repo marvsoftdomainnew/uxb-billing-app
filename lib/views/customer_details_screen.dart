@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import '../constants/app_colors.dart';
+import '../constants/app_keys.dart';
 import '../viewmodels/app_state_controller.dart';
 import '../viewmodels/create_order_controller.dart';
 
@@ -37,8 +38,13 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
     final appState = Get.find<AppStateController>();
     selectedProductData = Get.arguments;
 
-    _sgstController.text = appState.sgst.value;
-    _cgstController.text = appState.cgst.value;
+    final gstEnabled = appState.prefsService.getBool(AppKeys.gstKey) ?? false;
+
+    if (gstEnabled) {
+      _sgstController.text = appState.prefsService.getString(AppKeys.sgstKey) ?? '';
+      _cgstController.text = appState.prefsService.getString(AppKeys.cgstKey) ?? '';
+    }
+
   }
 
 
@@ -109,7 +115,7 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
     );
   }
 
-  Widget _buildTextField(
+  Widget _buildTextField (
       String label,
       String hint,
       TextEditingController controller,

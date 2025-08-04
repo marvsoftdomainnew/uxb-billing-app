@@ -78,8 +78,8 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
       final String? email = userMap['email'];
 
       var options = {
-        'key': 'rzp_test_odeZJiPaBNcGQX', // replace with your actual key in prod
-        'amount': (double.tryParse(sub.price ?? '0') ?? 0 * 100).toInt(),
+        'key': 'rzp_live_ufCdMyrokyKuiq',
+        'amount': (double.tryParse(sub.renewPrice ?? '0') ?? 0 * 100).toInt(),
         'name': sub.name ?? '',
         'description': sub.description ?? '',
         'prefill': {
@@ -166,112 +166,110 @@ class SubscriptionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color bgColor = randomBgColor;
-    final bool isActive = (sub.status ?? "").toLowerCase() == "active";
+    // final bool isActive = (sub.status ?? "").toLowerCase() == "active";
 
-    return AnimatedOpacity(
-      duration: const Duration(milliseconds: 500),
-      opacity: isActive ? 1.0 : 0.5,
-      child: Container(
-        width: double.infinity,
-        margin: const EdgeInsets.only(bottom: 10),
-        decoration: BoxDecoration(
-          color: bgColor,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Header row
-            Row(
-              children: [
-                Expanded(
-                  flex: 8,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: BoxDecoration(
+        color: bgColor,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Header row
+          Row(
+            children: [
+              Expanded(
+                flex: 8,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      sub.name ?? 'Subscription',
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 5),
+                    Text(
+                      sub.description ?? 'No description',
+                      style: const TextStyle(
+                        color: Colors.white70,
+                      ),
+                      maxLines: 2,
+                    ),
+                    const SizedBox(height: 10),
+                    if ((double.tryParse(sub.discount ?? '0') ?? 0) > 0)
                       Text(
-                        sub.name ?? 'Subscription',
+                        "${formatAmount(sub.discount)}% OFF",
                         style: const TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
+                          color: Colors.yellow,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
-                      const SizedBox(height: 5),
+                  ],
+                ),
+              ),
+              Expanded(
+                flex: 4,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    if ((double.tryParse(sub.discount ?? '0') ?? 0) > 0)
                       Text(
-                        sub.description ?? 'No description',
-                        style: const TextStyle(
-                          color: Colors.white70,
-                        ),
-                        maxLines: 2,
-                      ),
-                      const SizedBox(height: 10),
-                      if ((double.tryParse(sub.discount ?? '0') ?? 0) > 0)
-                      Text(
-                        "Discount: ₹${formatAmount(sub.discount)}",
+                        "Over ₹${formatAmount(sub.renewPrice)}",
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 14,
+                          decoration: TextDecoration.lineThrough,
+                          decorationColor: Colors.white,
                         ),
                       ),
-                    ],
-                  ),
-                ),
-                Expanded(
-                  flex: 4,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      if ((double.tryParse(sub.discount ?? '0') ?? 0) > 0)
-                        Text(
-                          "Over ₹${formatAmount(sub.price)}",
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 14,
-                            decoration: TextDecoration.lineThrough,
-                            decorationColor: Colors.white,
-                          ),
-                        ),
-                      Text(
-                        "₹${formatcalculate(_calculateFinalAmount(sub.price, sub.discount))}",
-                        style: const TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
+
+                    Text(
+                      "₹${formatcalculate(_calculateFinalAmount(sub.renewPrice, sub.discount))}",
+                      style: const TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
+              ),
 
-              ],
-            ),
-            const SizedBox(height: 10),
+            ],
+          ),
+          const SizedBox(height: 10),
 
-            // Validity and Button
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  "Validity period: ${sub.duration ?? 'N/A'} Days",
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 14,
-                  ),
+          // Validity and Button
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "Validity period: ${sub.duration ?? 'N/A'} Months",
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 14,
                 ),
-                CustomButton(
-                  text: "Buy",
-                  onTap: isActive ? onBuy : null,
-                  width: 80,
-                  height: 35,
-                  backgroundColor: Colors.white,
-                  textColor: bgColor,
-                ),
-              ],
-            ),
-          ],
-        ),
+              ),
+              CustomButton(
+                text: "Renew",
+                onTap: onBuy ,
+                width: 80,
+                height: 35,
+                backgroundColor: Colors.white,
+                textColor: bgColor,
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
@@ -279,14 +277,12 @@ class SubscriptionCard extends StatelessWidget {
 
 double _calculateFinalAmount(String? priceStr, String? discountStr) {
   double price = double.tryParse(priceStr ?? '0') ?? 0.0;
-  double discount = double.tryParse(discountStr ?? '0') ?? 0.0;
-  double finalAmount = price;
-
-  if (discount > 0) {
-    finalAmount = price - discount;
-  }
-
-  return finalAmount;
+  double discountPercent = double.tryParse(discountStr ?? '0') ?? 0.0;
+  // Apply % discount
+  double discountAmount = price * discountPercent / 100;
+  double finalAmount = price - discountAmount;
+  // Never return a negative value
+  return finalAmount < 0 ? 0 : finalAmount;
 }
 
 

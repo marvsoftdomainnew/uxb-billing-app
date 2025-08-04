@@ -47,6 +47,7 @@ class UpdateProfileController extends GetxController {
           await prefs.setString(AppKeys.userData, userJson);
           await prefs.setString(AppKeys.logoKey, data.logo ?? "");
           await prefs.setString(AppKeys.shopnameKey, data.businessName ?? "");
+          await prefs.setString(AppKeys.address, data.address ?? "");
           return true;
         } else {
           final String userJson = jsonEncode(data.toJson());

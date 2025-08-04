@@ -22,7 +22,6 @@ class CompleteProfileScreen extends StatefulWidget {
 class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   final UpdateProfileController _updateProfileController = Get.put(UpdateProfileController());
   final _formKey = GlobalKey<FormState>();
-
   final picker = ImagePicker();
   File? _shopImage;
   File? _logoImage;
@@ -36,47 +35,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   final TextEditingController _addressController = TextEditingController();
 
 
-  // Widget _buildImagePicker(String label, File? imageFile, VoidCallback onTap) {
-  //   return GestureDetector(
-  //     onTap: onTap,
-  //     child: Container(
-  //       height: 150,
-  //       width: double.infinity,
-  //       margin: const EdgeInsets.only(bottom: 12),
-  //       decoration: BoxDecoration(
-  //         border: Border.all(color: AppColors.lightGrey),
-  //         borderRadius: BorderRadius.circular(8),
-  //       ),
-  //       child: imageFile == null
-  //           ? Column(
-  //         mainAxisAlignment: MainAxisAlignment.center,
-  //         children: [
-  //           Icon(Icons.cloud_upload, color: AppColors.primary, size: 28),
-  //           SizedBox(height: 6),
-  //           Text("Upload ${label}", style: TextStyle(color: AppColors.primary)),
-  //           SizedBox(height: 4),
-  //           Padding(
-  //             padding: EdgeInsets.all(5),
-  //             child: Text(
-  //               "Please avoid images larger than 2MB",
-  //               textAlign: TextAlign.center,
-  //               style: TextStyle(fontSize: 10, color: Colors.redAccent),
-  //             ),
-  //           ),
-  //
-  //         ],
-  //       )
-  //           : ClipRRect(
-  //         borderRadius: BorderRadius.circular(8),
-  //         child: Image.file(
-  //           imageFile,
-  //           fit: BoxFit.cover,
-  //           width: double.infinity,
-  //         ),
-  //       ),
-  //     ),
-  //   );
-  // }
   Widget _buildImagePicker(String label, File? imageFile, VoidCallback onTap, {double? height}) {
     return GestureDetector(
       onTap: onTap,
@@ -214,100 +172,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     return result;
   }
 
-  // @override
-  // Widget build(BuildContext context) {
-  //   return Scaffold(
-  //     appBar: CustomAppBar(title: "Complete your profile"),
-  //     body: SafeArea(
-  //       child: Column(
-  //         children: [
-  //           Expanded(
-  //             child: SingleChildScrollView(
-  //               padding: const EdgeInsets.all(16.0),
-  //               child: Form(
-  //                 key: _formKey,
-  //                 child: Column(
-  //                   children: [
-  //                     Row(
-  //                       children: [
-  //                         Expanded(
-  //                           child: _buildImagePicker("Shop Image", _shopImage, () => _pickImage(isShopImage: true)),
-  //                         ),
-  //                         SizedBox(width: 10,),
-  //                         Expanded(
-  //                           child: _buildImagePicker("Business Logo", _logoImage, () => _pickImage(isShopImage: false)),
-  //                         ),
-  //                       ],
-  //                     ),
-  //                     _buildTextField(
-  //                       "Name",
-  //                       _nameController,
-  //                       validator: _requiredValidator,
-  //                       icon: Icons.person,
-  //                     ),
-  //                     _buildTextField(
-  //                       "Business Name",
-  //                       _businessNameController,
-  //                       validator: _bussinesValidator,
-  //                       icon: Icons.store,
-  //                     ),
-  //                     _buildTextField(
-  //                       "Email",
-  //                       _emailController,
-  //                       keyboardType: TextInputType.emailAddress,
-  //                       icon: Icons.email,
-  //                       // validator: _emailValidator,
-  //                     ),
-  //                     _buildTextField(
-  //                       "GST Number",
-  //                       _gstController,
-  //                       icon: Icons.numbers,
-  //                       maxLength: 15,
-  //                       // validator: _gstValidator,
-  //                     ),
-  //                     _buildTextField(
-  //                       "City",
-  //                       _cityController,
-  //                       validator: _requiredValidator,
-  //                       icon: Icons.location_city,
-  //                     ),
-  //                     _buildTextField(
-  //                       "Pincode",
-  //                       _pincodeController,
-  //                       keyboardType: TextInputType.number,
-  //                       maxLength: 6,
-  //                       icon: Icons.pin_drop,
-  //                       validator: _pincodeValidator,
-  //                     ),
-  //                     _buildTextField(
-  //                       "Address",
-  //                       _addressController,
-  //                       maxLines: 5,
-  //                       validator: _requiredValidator,
-  //                       fixedHeight: 100,
-  //                       icon: Icons.home,
-  //                     ),
-  //                     const SizedBox(height: 20),
-  //                   ],
-  //                 ),
-  //               ),
-  //             ),
-  //           ),
-  //           Obx(
-  //             () => Padding(
-  //               padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
-  //               child: CustomButton(
-  //                 text: "Submit",
-  //                 isLoading: _updateProfileController.isLoading.value,
-  //                 onTap: _submit,
-  //               ),
-  //             ),
-  //           ),
-  //         ],
-  //       ),
-  //     ),
-  //   );
-  // }
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -360,17 +224,18 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                       _buildTextField("Business Name", _businessNameController,
                           icon: Icons.store,
                           fontSize: fieldFontSize,
+                          validator: _bussinesValidator,
                           iconSize: iconSize),
                       _buildTextField("Email", _emailController,
                           keyboardType: TextInputType.emailAddress,
                           icon: Icons.email,
-                          validator: _emailValidator,
+                          // validator: _emailValidator,
                           fontSize: fieldFontSize,
                           iconSize: iconSize),
                       _buildTextField("GST Number", _gstController,
                           icon: Icons.numbers,
                           maxLength: 15,
-                          validator: _gstValidator,
+                          // validator: _gstValidator,
                           fontSize: fieldFontSize,
                           iconSize: iconSize),
                       _buildTextField("City", _cityController,
@@ -415,39 +280,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     );
   }
 
-
-  // Widget _buildTextField(
-  //   String label,
-  //   TextEditingController controller, {
-  //   TextInputType keyboardType = TextInputType.text,
-  //   int maxLines = 1,
-  //   double? fixedHeight,
-  //   String? Function(String?)? validator,
-  //   IconData? icon,
-  //   int? maxLength,
-  // }) {
-  //   return Padding(
-  //     padding: const EdgeInsets.symmetric(vertical: 8.0),
-  //     child: SizedBox(
-  //       height: fixedHeight,
-  //       child: TextFormField(
-  //         controller: controller,
-  //         keyboardType: keyboardType,
-  //         maxLines: maxLines,
-  //         maxLength: maxLength,
-  //         decoration: InputDecoration(
-  //           labelText: label,
-  //           labelStyle: TextStyle(color: AppColors.hintTextGrey),
-  //           prefixIcon:
-  //               icon != null ? Icon(icon, color: AppColors.primary) : null,
-  //           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-  //           alignLabelWithHint: true,
-  //         ),
-  //         validator: validator,
-  //       ),
-  //     ),
-  //   );
-  // }
 
   Widget _buildTextField(
       String label,

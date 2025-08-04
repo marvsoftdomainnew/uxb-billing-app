@@ -43,7 +43,7 @@ class PrinterService {
       String billDate,
       String billTime,
       FindOrderController controller,
-      {required String shopName, String? logoUrl, required String customerMobile}
+      {required String shopName, String? logoUrl, required String customerMobile, required String address}
       ) async {
     final isReady = await BluetoothUtils.preparePrinterConnection(context);
     if (!isReady) return;
@@ -55,9 +55,9 @@ class PrinterService {
         backgroundColor: Colors.transparent,
         child: SizedBox.expand(
           child: Receipt(
-            builder: (context) => _buildBillReceipt(productCounts, billDate, billTime,controller,shopName,logoUrl,customerMobile),
+            builder: (context) => _buildBillReceipt(productCounts, billDate, billTime,controller,shopName,address,logoUrl,customerMobile),
             onInitialized: (controller) async {
-              // await _handlePrintInit(controller, context, addFeeds: 5);
+              await _handlePrintInit(controller, context, addFeeds: 5);
             },
           ),
         ),
@@ -76,6 +76,7 @@ class PrinterService {
     required String time,
     required FindOrderController controller,
     required String shopName,
+    required String address,
     String? logoUrl,
   }) async {
     final isReady = await BluetoothUtils.preparePrinterConnection(context);
@@ -88,9 +89,9 @@ class PrinterService {
         backgroundColor: Colors.transparent,
         child: SizedBox.expand(
           child: Receipt(
-            builder: (context) => _buildTextInvoiceReceipt(products, orderId, customerName, customerMobile, date, time, controller,shopName,logoUrl),
+            builder: (context) => _buildTextInvoiceReceipt(products, orderId, customerName, customerMobile, date, time, controller,shopName,address,logoUrl),
             onInitialized: (controller) async {
-              // await _handlePrintInit(controller, context, addFeeds: 5);
+              await _handlePrintInit(controller, context, addFeeds: 5);
             },
           ),
         ),
@@ -200,7 +201,7 @@ class PrinterService {
     );
   }
 
-  static Widget _buildBillReceipt(Map<Product, int> productCounts, String billDate, String billTime,  FindOrderController controller, String shopName,
+  static Widget _buildBillReceipt(Map<Product, int> productCounts, String billDate, String billTime,  FindOrderController controller, String shopName,String address,
       String? logoUrl,
       String customerMobile,) {
     final orderData = controller.orderData.value!;
@@ -221,18 +222,23 @@ class PrinterService {
           child: ClipOval(
             child: Image.network(
               logoUrl,
-              height: 100,
-              width: 100,
+              height: 210,
+              width: 210,
               fit: BoxFit.cover,
               errorBuilder: (_, __, ___) => const Icon(Icons.image_not_supported, size: 50),
             ),
           ),
         ),
-
       const SizedBox(height: 20),
       Center(
         child: Text(
           shopName, style: const TextStyle(fontSize: headerFontSize, fontWeight: FontWeight.bold),
+        ),
+      ),
+      const SizedBox(height: 10),
+      Center(
+        child: Text(
+          address, style: const TextStyle(fontSize: labelFontSize, fontWeight: FontWeight.bold),
         ),
       ),
       const SizedBox(height: 20),
@@ -313,7 +319,7 @@ class PrinterService {
         children: [
           Text(
             ' Thank you \nvisit again',
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30),
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 40),
           ),
         ],
       )
@@ -335,6 +341,7 @@ class PrinterService {
       String time,
       FindOrderController controller,
       String shopName,
+      String address,
       String? logoUrl,
       ) {
     final orderData = controller.orderData.value!;
@@ -362,8 +369,8 @@ class PrinterService {
           child: ClipOval(
             child: Image.network(
               logoUrl,
-              height: 100,
-              width: 100,
+              height: 210,
+              width: 210,
               fit: BoxFit.cover,
               errorBuilder: (_, __, ___) => const Icon(Icons.image_not_supported, size: 50),
             ),
@@ -378,6 +385,12 @@ class PrinterService {
         ),
       ),
       const SizedBox(height: 10),
+      Center(
+        child: Text(
+          address, style: const TextStyle(fontSize: labelFontSize, fontWeight: FontWeight.bold),
+        ),
+      ),
+      const SizedBox(height: 20),
       // Header details
       Row(
         children: [
@@ -455,12 +468,13 @@ class PrinterService {
       Divider(thickness: 1),
       _buildAmountRow("Sub Total", originalPrice, color: Colors.black, isBold: true),
       SizedBox(height: 10),
-      _buildAmountRow("Discount @${discount.toStringAsFixed(0)}%", -discountAmount, color: Colors.red),
+
       // _buildAmountRow("Subtotal After Discount", subtotalAfterDiscount),
       _buildAmountRow("Service Charge", serviceCharge),
       // _buildAmountRow("Taxable Value", taxableValue),
       _buildAmountRow("SGST @${sgstPercent.toStringAsFixed(0)}%", sgstAmount),
       _buildAmountRow("CGST @${cgstPercent.toStringAsFixed(0)}%", cgstAmount),
+      _buildAmountRow("Discount @${discount.toStringAsFixed(0)}%", -discountAmount),
       Divider(thickness: 1),
       _buildAmountRow("Total", finalAmount, isBold: true, color: Colors.green[800]),
       SizedBox(height: 40),
@@ -469,7 +483,7 @@ class PrinterService {
         children: [
           Text(
             ' Thank you \nvisit again',
-            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 30),
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 40),
           ),
         ],
       )

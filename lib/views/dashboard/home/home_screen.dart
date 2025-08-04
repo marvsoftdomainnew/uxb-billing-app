@@ -1,5 +1,8 @@
+import 'package:billing_app/roots/routes.dart';
+import 'package:billing_app/viewmodels/logout_controller.dart';
 import 'package:billing_app/views/dashboard/home/widget/dashboard_item_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons/lucide_icons.dart';
@@ -20,18 +23,104 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final GetProfileControllar _profileControllar = Get.put(GetProfileControllar());
   final GetOrderController getOrderController = Get.put(GetOrderController());
   late GetDashboardControllar _getDashboardControllar = Get.put(GetDashboardControllar());
-  final GetProfileControllar _profileControllar = Get.put(GetProfileControllar());
+  late LogoutController _logout = Get.put(LogoutController());
 
   UserModel? user;
   @override
   void initState() {
     super.initState();
-    _profileControllar.getProfileData();
+    _loadData();
+  }
+  void _loadData() async {
+    await _profileControllar.getProfileData();
+    final profile = _profileControllar.userProfile.value;
+    if (profile != null && profile.freeTrial == 0) {
+      _showTrialEndedDialog();
+      return;
+    }
     getOrderController.getOrders();
     _getDashboardControllar.getDashboardCont();
   }
+  // void _logoutAndNavigateToLogin() async {
+  //   await Future.delayed(const Duration(milliseconds: 500));
+  //   _logout.logoutUser();
+  // }
+  void _showTrialEndedDialog() {
+    showGeneralDialog(
+      context: context,
+      barrierDismissible: false, // Prevent back and outside tap
+      barrierColor: Colors.black.withOpacity(0.6),
+      transitionDuration: const Duration(milliseconds: 300),
+      pageBuilder: (context, animation, secondaryAnimation) {
+        final screenWidth = MediaQuery.of(context).size.width;
+        final titleFontSize = screenWidth * 0.05;
+        final bodyFontSize = screenWidth * 0.035;
+
+        return WillPopScope(
+          onWillPop: () async {
+            SystemNavigator.pop();
+            return false;
+          },
+          child: Scaffold(
+            backgroundColor: Colors.transparent,
+            body: Center(
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 24),
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.lock_clock, size: 60, color: Colors.redAccent),
+                    const SizedBox(height: 16),
+                    Text(
+                      "Free Trial Ended",
+                      style: TextStyle(
+                        fontSize: titleFontSize,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black87,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      "Your free trial has ended. To continue using the app, please subscribe.",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: bodyFontSize, color: Colors.grey[700]),
+                    ),
+                    const SizedBox(height: 20),
+                    ElevatedButton(
+                      onPressed: () {
+                        _launchURL("https://uxbill.com/");
+                        _logout.logoutUser();
+                      },
+                      style: ElevatedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
+                        backgroundColor: Colors.deepPurple,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                      ),
+                      child: const Text(
+                        "Subscribe Now",
+                        style: TextStyle(fontSize: 16, color: Colors.white),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -90,11 +179,9 @@ class _HomeScreenState extends State<HomeScreen> {
       body: SafeArea(
         child: Obx(() {
           final profile = _profileControllar.userProfile.value;
-          final isAppActive = profile?.isAppActive ?? 1;
-
           return Column(
             children: [
-              if (isAppActive == 0) _buildSubscriptionCard(),
+              if (profile?.isAppActive == 0) _buildSubscriptionCard(),
               const SizedBox(height: 16),
               Expanded(
                 child: Padding(
@@ -125,156 +212,206 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
-  // Widget _buildSubscriptionCard() {
-  //   return Padding(
-  //     padding: const EdgeInsets.symmetric(horizontal: 16.0),
-  //     child: Container(
-  //       height: 150,
-  //       margin: const EdgeInsets.only(top: 16),
-  //       padding: const EdgeInsets.all(16),
-  //       decoration: BoxDecoration(
-  //         gradient: LinearGradient(
-  //           colors: [Colors.indigo, Colors.purple],
-  //           begin: Alignment.topLeft,
-  //           end: Alignment.bottomRight,
-  //         ),
-  //         borderRadius: BorderRadius.circular(16),
-  //         boxShadow: [
-  //           BoxShadow(
-  //             color: Colors.black12,
-  //             blurRadius: 10,
-  //             offset: Offset(0, 4),
-  //           )
-  //         ],
-  //       ),
-  //       child: Row(
-  //         children: [
-  //           const Icon(Icons.warning_amber_rounded, color: Colors.white, size: 40),
-  //           const SizedBox(width: 16),
-  //           Expanded(
-  //             child: Column(
-  //               crossAxisAlignment: CrossAxisAlignment.start,
-  //               children: const [
-  //                 Text(
-  //                   "Subscription",
-  //                   style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
-  //                 ),
-  //                 SizedBox(height: 4),
-  //                 Text(
-  //                   "Your subscription plan has pending. Please subscribe to continue using premium features.",
-  //                   style: TextStyle(color: Colors.white70, fontSize: 14),
-  //                 ),
-  //               ],
-  //             ),
-  //           ),
-  //           ElevatedButton(
-  //             onPressed: () {
-  //               _launchURL("https://uxbill.com/");
-  //             },
-  //             style: ElevatedButton.styleFrom(
-  //               backgroundColor: Colors.white,
-  //               foregroundColor: Colors.purple,
-  //               shape: RoundedRectangleBorder(
-  //                 borderRadius: BorderRadius.circular(12),
-  //               ),
-  //             ),
-  //             child: const Text("Subscribe"),
-  //           )
-  //         ],
-  //       ),
-  //     ),
-  //   );
-  // }
+
   Widget _buildSubscriptionCard() {
+    final profile = _profileControllar.userProfile.value;
     final screenWidth = MediaQuery.of(context).size.width;
     final titleFontSize = screenWidth * 0.045;
     final bodyFontSize = screenWidth * 0.031;
     final iconSize = screenWidth * 0.060;
     final buttonFontSize = screenWidth * 0.031;
     final buttonHeight = screenWidth * 0.085;
-
+    final expiryDateStr = profile?.freeTrialExpiry != null
+        ? DateFormat('dd MMM yyyy').format(DateTime.tryParse(profile!.freeTrialExpiry) ?? DateTime.now())
+        : '';
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
-      child: Container(
-        margin: const EdgeInsets.only(top: 16),
-        padding: EdgeInsets.all(screenWidth * 0.04),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [Colors.indigo, Colors.purple],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: const [
-            BoxShadow(
-              color: Colors.black12,
-              blurRadius: 10,
-              offset: Offset(0, 4),
-            )
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            /// Row: Icon + Title
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
+      child: Stack(
+        children: [
+          Container(
+            margin: const EdgeInsets.only(top: 16),
+            padding: EdgeInsets.all(screenWidth * 0.04),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                colors: [Colors.indigo, Colors.purple],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: const [
+                BoxShadow(
+                  color: Colors.black12,
+                  blurRadius: 10,
+                  offset: Offset(0, 4),
+                )
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.warning_amber_rounded, color: Colors.white, size: iconSize),
-                const SizedBox(width: 12),
+                // Row: Icon + Title
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Icon(Icons.warning_amber_rounded, color: Colors.white, size: iconSize),
+                    const SizedBox(width: 12),
+                    Text(
+                      "Subscription",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: titleFontSize,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+
+                // Description
                 Text(
-                  "Subscription",
+                  "Your subscription plan is pending. Please subscribe to continue using premium features.",
                   style: TextStyle(
-                    color: Colors.white,
-                    fontSize: titleFontSize,
-                    fontWeight: FontWeight.bold,
+                    color: Colors.white70,
+                    fontSize: bodyFontSize,
+                  ),
+                  maxLines: 4,
+                ),
+                const SizedBox(height: 8),
+
+                // Subscribe Button
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: SizedBox(
+                    height: buttonHeight,
+                    child: ElevatedButton(
+                      onPressed: () => _launchURL("https://uxbill.com/"),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: Colors.purple,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      ),
+                      child: Text(
+                        "Subscribe",
+                        style: TextStyle(fontSize: buttonFontSize),
+                      ),
+                    ),
                   ),
                 ),
               ],
             ),
+          ),
 
-            const SizedBox(height: 8),
-
-            /// Description
-            Text(
-              "Your subscription plan has pending. Please subscribe to continue using premium features.",
-              style: TextStyle(
-                color: Colors.white70,
-                fontSize: bodyFontSize,
+          // 🎉 Free Trial Banner
+          Positioned(
+            top: 8,
+            right: 8,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppColors.accentGreen,
+                borderRadius: BorderRadius.circular(12),
               ),
-              maxLines: 4,
-            ),
-            const SizedBox(height: 8),
-
-            /// Subscribe Button aligned to right
-            Align(
-              alignment: Alignment.centerRight,
-              child: SizedBox(
-                height: buttonHeight,
-                child: ElevatedButton(
-                  onPressed: () {
-                    _launchURL("https://uxbill.com/");
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: Colors.purple,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  ),
-                  child: Text(
-                    "Subscribe",
-                    style: TextStyle(fontSize: buttonFontSize),
-                    textAlign: TextAlign.center,
-                  ),
+              child: Text(
+                "Free Trial until $expiryDateStr",
+                style: const TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
+
+
+    // return Padding(
+    //   padding: const EdgeInsets.symmetric(horizontal: 16.0),
+    //   child: Container(
+    //     margin: const EdgeInsets.only(top: 16),
+    //     padding: EdgeInsets.all(screenWidth * 0.04),
+    //     decoration: BoxDecoration(
+    //       gradient: const LinearGradient(
+    //         colors: [Colors.indigo, Colors.purple],
+    //         begin: Alignment.topLeft,
+    //         end: Alignment.bottomRight,
+    //       ),
+    //       borderRadius: BorderRadius.circular(16),
+    //       boxShadow: const [
+    //         BoxShadow(
+    //           color: Colors.black12,
+    //           blurRadius: 10,
+    //           offset: Offset(0, 4),
+    //         )
+    //       ],
+    //     ),
+    //     child: Column(
+    //       crossAxisAlignment: CrossAxisAlignment.start,
+    //       children: [
+    //         /// Row: Icon + Title
+    //         Row(
+    //           crossAxisAlignment: CrossAxisAlignment.center,
+    //           children: [
+    //             Icon(Icons.warning_amber_rounded, color: Colors.white, size: iconSize),
+    //             const SizedBox(width: 12),
+    //             Text(
+    //               "Subscription",
+    //               style: TextStyle(
+    //                 color: Colors.white,
+    //                 fontSize: titleFontSize,
+    //                 fontWeight: FontWeight.bold,
+    //               ),
+    //             ),
+    //           ],
+    //         ),
+    //
+    //         const SizedBox(height: 8),
+    //
+    //         /// Description
+    //         Text(
+    //           "Your subscription plan has pending. Please subscribe to continue using premium features.",
+    //           style: TextStyle(
+    //             color: Colors.white70,
+    //             fontSize: bodyFontSize,
+    //           ),
+    //           maxLines: 4,
+    //         ),
+    //         const SizedBox(height: 8),
+    //
+    //         /// Subscribe Button aligned to right
+    //         Align(
+    //           alignment: Alignment.centerLeft,
+    //           child: SizedBox(
+    //             height: buttonHeight,
+    //             child: ElevatedButton(
+    //               onPressed: () {
+    //                 _launchURL("https://uxbill.com/");
+    //               },
+    //               style: ElevatedButton.styleFrom(
+    //                 backgroundColor: Colors.white,
+    //                 foregroundColor: Colors.purple,
+    //                 shape: RoundedRectangleBorder(
+    //                   borderRadius: BorderRadius.circular(12),
+    //                 ),
+    //                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+    //               ),
+    //               child: Text(
+    //                 "Subscribe",
+    //                 style: TextStyle(fontSize: buttonFontSize),
+    //                 textAlign: TextAlign.center,
+    //               ),
+    //             ),
+    //           ),
+    //         ),
+    //       ],
+    //     ),
+    //   ),
+    // );
+
   }
 
 
