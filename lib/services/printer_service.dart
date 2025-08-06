@@ -47,7 +47,6 @@ class PrinterService {
       ) async {
     final isReady = await BluetoothUtils.preparePrinterConnection(context);
     if (!isReady) return;
-
     await showDialog(
       context: context,
       builder: (context) => Dialog(

@@ -24,5 +24,7 @@ class ApiConstants {
   static String updateQuantityUrl(String itemId) => "$baseUrl/user/order-items/update-quantity/$itemId";
   static String updateProductUrl(String itemId) => "$baseUrl/user/product/$itemId";
   static String CompleteOrderUrl(String orderId) => "$baseUrl/user/order/complete/$orderId";
+  static String createOrderPaymentUrl(String subscriptionId) => "$baseUrl/user/subscribe/create-order/$subscriptionId";
+  static String verifyPaymentUrl(String orderId) => "$baseUrl/user/subscribe/verify-transaction/$orderId";
   static String kotUrl(String orderId) => "$baseUrl/user/order/mark-kot/$orderId";
 }

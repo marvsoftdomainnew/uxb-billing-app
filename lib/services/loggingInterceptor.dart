@@ -1,6 +1,11 @@
+import 'package:billing_app/roots/routes.dart';
+import 'package:billing_app/services/sharedpreferences_service.dart';
 import 'package:dio/dio.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:get/get.dart' hide FormData, Response;
 import '../utils/logger.dart';
 import '../utils/snackbar_util.dart';
+import '../viewmodels/logout_controller.dart';
 
 class LoggingInterceptor extends Interceptor {
   @override
@@ -27,7 +32,7 @@ class LoggingInterceptor extends Interceptor {
   }
 
   @override
-  void onError(DioError err, ErrorInterceptorHandler handler) {
+  Future<void> onError(DioError err, ErrorInterceptorHandler handler) async {
     appLog("❌ ERROR ← ${err.response?.statusCode} ${err.requestOptions.uri}");
     appLog("💥 Error Message: ${err.message}");
 
@@ -49,6 +54,13 @@ class LoggingInterceptor extends Interceptor {
       final message = data?['message'] ?? 'Unauthorized access';
       appLog("🚫 401 Error Message: $message");
       SnackbarUtil.showError("Unauthorized", message);
+      try {
+        final prefs = await SharedPreferencesService.getInstance();
+        await prefs.clear();
+        Get.offAllNamed(AppRoutes.login);
+      } catch (e) {
+        appLog("⚠️ LogoutController not found: $e");
+      }
     } else if (statusCode == 403) {
       final message = data?['message'] ?? 'Forbidden access';
       SnackbarUtil.showError("Forbidden", message);

@@ -25,7 +25,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final GetProfileControllar _profileControllar = Get.put(GetProfileControllar());
   final GetOrderController getOrderController = Get.put(GetOrderController());
-  late GetDashboardControllar _getDashboardControllar = Get.put(GetDashboardControllar());
+  final GetDashboardControllar _getDashboardControllar = Get.put(GetDashboardControllar());
   late LogoutController _logout = Get.put(LogoutController());
 
   UserModel? user;
@@ -41,8 +41,8 @@ class _HomeScreenState extends State<HomeScreen> {
       _showTrialEndedDialog();
       return;
     }
+    await _getDashboardControllar.getDashboardCont();
     getOrderController.getOrders();
-    _getDashboardControllar.getDashboardCont();
   }
   // void _logoutAndNavigateToLogin() async {
   //   await Future.delayed(const Duration(milliseconds: 500));
@@ -311,7 +311,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: AppColors.accentGreen,
+                color: Colors.orangeAccent,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(

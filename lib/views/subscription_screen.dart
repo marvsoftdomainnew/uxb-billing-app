@@ -6,9 +6,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import '../constants/app_keys.dart';
+import '../models/requests/verify_payment_request.dart';
 import '../models/responses/subscription_response.dart';
 import '../services/sharedpreferences_service.dart';
+import '../utils/snackbar_util.dart';
+import '../viewmodels/create_order_for_payment_controller.dart';
 import '../viewmodels/subscription_controller.dart';
+import '../viewmodels/verify_payment_controller.dart';
 import '../widgets/custom_appBar.dart';
 
 class SubscriptionScreen extends StatefulWidget {
@@ -21,6 +25,8 @@ class SubscriptionScreen extends StatefulWidget {
 class _SubscriptionScreenState extends State<SubscriptionScreen> {
   late Razorpay _razorpay;
   final SubscriptionController _subscriptionController = Get.put(SubscriptionController());
+  final CreateOrderForPaymentController _createOrderForPaymentController = Get.put(CreateOrderForPaymentController());
+  final VerifyPaymentController _verifyPaymentController = Get.put(VerifyPaymentController());
 
 
   @override
@@ -35,14 +41,29 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 
   Future<void> _handlePaymentSuccess(PaymentSuccessResponse response) async {
     debugPrint("✅ Payment Success Full Response: ${response.toString()}");
-    debugPrint("✅ Payment ID: ${response.paymentId}");
-    final prefs = await SharedPreferencesService.getInstance();
-    await prefs.setBool(AppKeys.isPayment, true);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text("Payment Successful: ${response.paymentId}")),
+    final internalOrderId = _createOrderForPaymentController.orderId.value;
+    if (internalOrderId == null) {
+      return;
+    }
+    final verifyRequest = VerifyPaymentRequest(
+      orderId: response.orderId,
+      paymentId: response.paymentId,
+      signatureId: response.signature,
     );
-    Get.offAllNamed(AppRoutes.dashboard);
+
+    final verified = await _verifyPaymentController.verifyPaymentCont(verifyRequest, internalOrderId);
+
+    if (verified) {
+      SnackbarUtil.showSuccess("Payment", "Your subscription is now active.");
+      Get.offAllNamed(AppRoutes.dashboard);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("⚠️ Payment verification failed")),
+      );
+    }
   }
+
+
 
   void _handlePaymentError(PaymentFailureResponse response) {
     debugPrint("❌ Payment Failure Full Response: ${response.toString()}");
@@ -77,9 +98,14 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
       final String? mobile = userMap['mobile'];
       final String? email = userMap['email'];
 
+      final orderData = await _createOrderForPaymentController.createOrderPaymentCont(sub.id ?? '');
+      if (orderData == null) return;
+
       var options = {
-        'key': 'rzp_live_ufCdMyrokyKuiq',
-        'amount': (double.tryParse(sub.renewPrice ?? '0') ?? 0 * 100).toInt(),
+        // 'key': 'rzp_live_ufCdMyrokyKuiq',
+        'key': 'rzp_test_odeZJiPaBNcGQX',
+        'amount': (orderData.pricingTotalAmount ?? 0) * 100, // in paisa
+        'order_id': orderData.rzpOrderId,
         'name': sub.name ?? '',
         'description': sub.description ?? '',
         'prefill': {
@@ -87,7 +113,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
           'email': email ?? '',
         },
       };
-
+      debugPrint("🧾 Razorpay Payment Options:\n${jsonEncode(options)}");
       _razorpay.open(options);
     } catch (e) {
       debugPrint('Payment error: $e');
