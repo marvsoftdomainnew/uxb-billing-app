@@ -36,7 +36,7 @@ class _SettingScreenState extends State<SettingScreen> {
   final List<_SettingItem> settingsOptions = const [
     _SettingItem(icon: Icons.person_2_outlined, label: "Profile"),
     _SettingItem(icon: Icons.settings_outlined, label: "Settings"),
-    _SettingItem(icon: Icons.settings_outlined, label: "Settings"),
+    _SettingItem(icon: Icons.subscriptions_outlined, label: "Subscription History"),
   ];
 
   final List<_SettingItem> infoOptions = const [
@@ -51,6 +51,9 @@ class _SettingScreenState extends State<SettingScreen> {
     switch (label) {
       case "Profile":
         Get.toNamed(AppRoutes.profile);
+        break;
+      case "Subscription History":
+        Get.toNamed(AppRoutes.subscriptionHistory);
         break;
       case "Settings":
         Get.toNamed(AppRoutes.settings);

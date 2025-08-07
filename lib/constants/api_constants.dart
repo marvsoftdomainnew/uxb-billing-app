@@ -17,6 +17,7 @@ class ApiConstants {
   static String updateProfileUrl = "$baseUrl/user/profile/edit-profile";
   static const String getProfileUrl = "$baseUrl/user/profile";
   static const String getDashboardUrl = "$baseUrl/user/dashboard";
+  static const String subscriptionHistoryUrl = "$baseUrl/user/subscribe/get-subscription/";
   static String updateCategoryUrl(String categoryId) => "$baseUrl/user/category/$categoryId";
   static String deleteProductUrl(String productId) => "$baseUrl/user/product/$productId";
   static String deleteCategoryUrl(String categoryId) => "$baseUrl/user/category/$categoryId";

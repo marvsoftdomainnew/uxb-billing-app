@@ -181,10 +181,10 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                     CustomButton(
                       text: "Print",
                       onTap: () async {
-                        // if (_isAppActive == 0) {
-                        //   _showSubscriptionDialog(context);
-                        //   return;
-                        // }
+                        if (_isAppActive == 0) {
+                          _showSubscriptionDialog(context);
+                          return;
+                        }
                         await _speakAmount(_findOrderController.finalAmount);
                         final now = DateTime.now();
                         final formattedDate = "${now.day.toString().padLeft(2, '0')}-${now.month.toString().padLeft(2, '0')}-${now.year}";

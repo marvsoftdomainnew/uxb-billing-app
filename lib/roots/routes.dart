@@ -4,6 +4,7 @@ import 'package:billing_app/views/customer_details_screen.dart';
 import 'package:billing_app/views/order/order_details_screen.dart';
 import 'package:billing_app/views/setting/settings_screen.dart';
 import 'package:billing_app/views/splashscreen.dart';
+import 'package:billing_app/views/subscription_history_screen.dart';
 import 'package:billing_app/views/subscription_screen.dart';
 import 'package:billing_app/views/product/add_product_screen.dart';
 import 'package:billing_app/views/auth/login_screen.dart';
@@ -48,6 +49,7 @@ class AppRoutes {
   static const profile = '/profile';
   static const orderDetail = '/orderDetail';
   static const settings = '/settings';
+  static const subscriptionHistory = '/subscriptionHistory';
 
 
   static const _defaultTransition = Transition.cupertino;
@@ -90,6 +92,7 @@ class AppRoutes {
       _buildPage(name: profile, page: () => ProfileScreen()),
       _buildPage(name: orderDetail, page: () => OrderDetailsScreen()),
       _buildPage(name: settings, page: () => SettingsScreen()),
+      _buildPage(name: subscriptionHistory, page: () => SubscriptionHistoryScreen()),
     ];
   }
 }
