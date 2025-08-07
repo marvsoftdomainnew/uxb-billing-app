@@ -1,9 +1,9 @@
+import 'dart:async';
+import 'dart:core';
 import 'package:billing_app/roots/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bluetooth_printer/flutter_bluetooth_printer_library.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import '../models/responses/get_product_response.dart';
 import '../utils/bluetooth_utils.dart';
 import '../viewmodels/find_order_controller.dart';
@@ -42,11 +42,41 @@ class PrinterService {
       Map<Product, int> productCounts,
       String billDate,
       String billTime,
-      FindOrderController controller,
-      {required String shopName, String? logoUrl, required String customerMobile, required String address}
-      ) async {
+      FindOrderController controller, {
+        required String shopName,
+        String? logoUrl,
+        required String customerMobile,
+        required String address,
+      }) async {
     final isReady = await BluetoothUtils.preparePrinterConnection(context);
     if (!isReady) return;
+
+    ImageProvider? logoImageProvider;
+
+    // ✅ Load and assign image only once
+    if (logoUrl != null) {
+      final completer = Completer<void>();
+      final image = NetworkImage(logoUrl);
+
+      final stream = image.resolve(const ImageConfiguration());
+      final listener = ImageStreamListener(
+            (ImageInfo imageInfo, bool syncCall) {
+          logoImageProvider = image; // ✅ assign correctly here
+          completer.complete();
+        },
+        onError: (dynamic error, StackTrace? stackTrace) {
+          print("❌ Logo image failed to load: $error");
+          logoImageProvider = null;
+          completer.complete(); // continue even if image fails
+        },
+      );
+
+      stream.addListener(listener);
+      await completer.future;
+      stream.removeListener(listener);
+    }
+
+    // ✅ Pass the image provider instead of logoUrl
     await showDialog(
       context: context,
       builder: (context) => Dialog(
@@ -54,8 +84,18 @@ class PrinterService {
         backgroundColor: Colors.transparent,
         child: SizedBox.expand(
           child: Receipt(
-            builder: (context) => _buildBillReceipt(productCounts, billDate, billTime,controller,shopName,address,logoUrl,customerMobile),
+            builder: (context) => _buildBillReceipt(
+              productCounts,
+              billDate,
+              billTime,
+              controller,
+              shopName,
+              address,
+              logoImageProvider, // ✅ use ImageProvider, not logoUrl
+              customerMobile,
+            ),
             onInitialized: (controller) async {
+              await Future.delayed(Duration(milliseconds: 500));
               await _handlePrintInit(controller, context, addFeeds: 5);
             },
           ),
@@ -80,7 +120,30 @@ class PrinterService {
   }) async {
     final isReady = await BluetoothUtils.preparePrinterConnection(context);
     if (!isReady) return;
+    ImageProvider? logoImageProvider;
+    if (logoUrl != null) {
+      final completer = Completer<void>();
+      final image = NetworkImage(logoUrl);  // ✅ create once
 
+      final stream = image.resolve(const ImageConfiguration());
+      final listener = ImageStreamListener(
+            (ImageInfo imageInfo, bool syncCall) {
+          logoImageProvider = image; // ✅ assign here!
+          completer.complete();
+        },
+        onError: (dynamic error, StackTrace? stackTrace) {
+          print("❌ Logo image failed to load: $error");
+          logoImageProvider = null; // optional, already null
+          completer.complete();     // proceed even if failed
+        },
+      );
+
+      stream.addListener(listener);
+      await completer.future;
+      stream.removeListener(listener);
+    }
+
+    // ✅ Now show dialog and render the receipt
     await showDialog(
       context: context,
       builder: (context) => Dialog(
@@ -88,8 +151,20 @@ class PrinterService {
         backgroundColor: Colors.transparent,
         child: SizedBox.expand(
           child: Receipt(
-            builder: (context) => _buildTextInvoiceReceipt(products, orderId, customerName, customerMobile, date, time, controller,shopName,address,logoUrl),
+            builder: (context) => _buildTextInvoiceReceipt(
+              products,
+              orderId,
+              customerName,
+              customerMobile,
+              date,
+              time,
+              controller,
+              shopName,
+              address,
+              logoImageProvider,
+            ),
             onInitialized: (controller) async {
+              await Future.delayed(Duration(milliseconds: 500));
               await _handlePrintInit(controller, context, addFeeds: 5);
             },
           ),
@@ -98,14 +173,13 @@ class PrinterService {
     );
   }
 
+
   static Future<void> _handlePrintInit(ReceiptController controller, BuildContext context, {int addFeeds = 2}) async {
     await controller.print(
       address: BluetoothUtils.printerAddress!,
       keepConnected: true,
       addFeeds: addFeeds,
     );
-
-    // Navigator.of(context).pop();
     Get.offAllNamed(AppRoutes.dashboard) ;
   }
 
@@ -201,10 +275,24 @@ class PrinterService {
   }
 
   static Widget _buildBillReceipt(Map<Product, int> productCounts, String billDate, String billTime,  FindOrderController controller, String shopName,String address,
-      String? logoUrl,
+      ImageProvider? logoImageProvider,
       String customerMobile,) {
     final orderData = controller.orderData.value!;
     final orderNo = orderData.orderNo ?? 'N/A';
+    // 🔍 LOGGING START
+    // print("📦 Receipt Build Log:");
+    // print("Shop Name: $shopName");
+    // print("Address: $address");
+    // print("Logo URL: $logoImageProvider");
+    // print("Customer Mobile: $customerMobile");
+    // print("Order No: $orderNo");
+    // print("Bill Date: $billDate");
+    // print("Bill Time: $billTime");
+    // print("Product Count: ${productCounts.length}");
+    // productCounts.forEach((product, count) {
+    //   print(" - Product: ${product.name}, Qty: $count, Rate: ${product.price}");
+    // });
+    // 🔍 LOGGING END
     double total = 0.0;
     const double headerFontSize = 26;
     const double labelFontSize = 18;
@@ -216,11 +304,11 @@ class PrinterService {
     }
 
     final rows = <Widget>[
-      if (logoUrl != null)
+      if (logoImageProvider != null)
         Center(
           child: ClipOval(
-            child: Image.network(
-              logoUrl,
+            child: Image(
+              image: logoImageProvider,
               height: 210,
               width: 210,
               fit: BoxFit.cover,
@@ -341,10 +429,16 @@ class PrinterService {
       FindOrderController controller,
       String shopName,
       String address,
-      String? logoUrl,
+      ImageProvider? logoImageProvider,
       ) {
     final orderData = controller.orderData.value!;
     final orderNo = orderData.orderNo ?? 'N/A';
+    // print("📦 Receipt Build Log:");
+    // print("Shop Name: $shopName");
+    // print("Address: $address");
+    // print("Logo URL: $logoImageProvider");
+    // print("Customer Mobile: $customerMobile");
+    // print("Order No: $orderNo");
     final serviceCharge = double.tryParse(orderData.serviceCharge ?? '0') ?? 0.0;
     final discount = double.tryParse(orderData.discount ?? '0') ?? 0.0;
     final sgstPercent = double.tryParse(orderData.sgst ?? '0') ?? 0.0;
@@ -363,15 +457,16 @@ class PrinterService {
     }
 
     final rows = <Widget>[
-      if (logoUrl != null)
+      if (logoImageProvider  != null)
         Center(
           child: ClipOval(
-            child: Image.network(
-              logoUrl,
+            child: Image(
+              image: logoImageProvider,
               height: 210,
               width: 210,
               fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const Icon(Icons.image_not_supported, size: 50),
+              errorBuilder: (_, __, ___) =>
+              const Icon(Icons.image_not_supported, size: 50),
             ),
           ),
         ),

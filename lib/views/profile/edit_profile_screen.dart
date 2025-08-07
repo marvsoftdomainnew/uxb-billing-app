@@ -67,7 +67,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       address: addressController.text.trim(),
       imageFile: _imageFile,
       logoFile: _logoFile,
-      fromProfile: true
+        fromEditProfile: true
     );
 
     if (isSuccess && context.mounted) {
@@ -91,6 +91,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             children: [
               Expanded(child: SingleChildScrollView( padding: const EdgeInsets.all(16.0),
                 child: Column(children: [
+                  Align(alignment:Alignment.centerLeft, child: Text("Shop Image")),
+                  const SizedBox(height: 4),
                   _buildImagePicker(
                     label: 'Upload Shop Image',
                     file: _imageFile,
@@ -98,6 +100,8 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                     onPicked: (file) => setState(() => _imageFile = file),
                   ),
                   const SizedBox(height: 8),
+                  Align(alignment:Alignment.centerLeft, child: Text("Logo Image")),
+                  const SizedBox(height: 4),
                   _buildImagePicker(
                     label: 'Upload Logo Image',
                     file: _logoFile,
@@ -114,7 +118,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   _buildTextField("GST", gstController),
                   _buildTextField("Address", addressController, maxLines: 3),
                   const SizedBox(height: 20),
-                  CustomButton(text: 'Save Changes',radius: 100, textSize: buttonFont, onTap: _saveProfile)
+                  Obx(()=>CustomButton(text: 'Save Changes',isLoading:_updateProfileController.isLoading.value,radius: 100, textSize: buttonFont, onTap: _saveProfile))
                 ],),))
             ],
         ),

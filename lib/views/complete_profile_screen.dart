@@ -387,6 +387,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
         address: _addressController.text.trim(),
         imageFile: _shopImage,
         logoFile: _logoImage,
+        fromEditProfile: false
       );
     }
   }

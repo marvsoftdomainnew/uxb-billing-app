@@ -76,13 +76,19 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
               confirmColor: AppColors.confirmGreen,
             );
             if (shouldLeave == true) {
-              Get.back();
+              Navigator.of(context).pop();
             }
           },
         ),
         body: Obx(() {
-          final products = _findOrderController.productDetails;
+          if(_findOrderController.isLoading.value){
+            return const Center(child: CircularProgressIndicator(),);
+          }
 
+          final products = _findOrderController.productDetails;
+          if (products.isEmpty) {
+            return const Center(child: Text("No product found.", style: TextStyle(fontSize: 12),));
+          }
           return Column(
             children: [
               Expanded(
@@ -208,7 +214,18 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                               ): item['quantity'].value,
                           };
                           final customerMobile = _findOrderController.orderData.value?.customerMobile ?? "N/A";
-
+                          // print("🧾 Calling PrinterService.printBill with:");
+                          // print("Shop Name: $shopName");
+                          // print("Address: $address");
+                          // print("Logo Path: $logoPath");
+                          // print("Logo URL: $logoUrl");
+                          // print("Order ID: $orderId");
+                          // print("Date: $formattedDate");
+                          // print("Time: $formattedTime");
+                          // print("Customer Mobile: $customerMobile");
+                          // productCounts.forEach((product, quantity) {
+                          //   print(" - Product: ${product.name}, Qty: $quantity, Rate: ${product.price}");
+                          // });
                           await PrinterService.printBill(context, productCounts, formattedDate, formattedTime,_findOrderController,shopName: shopName,address:address,
                             logoUrl: logoUrl,
                             customerMobile: customerMobile,);
@@ -217,6 +234,16 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                         } else {
                           final customerName = _findOrderController.orderData.value?.customerName ?? "N/A";
                           final customerMobile = _findOrderController.orderData.value?.customerMobile ?? "N/A";
+                          // print("🧾 Calling PrinterService.printBill with:");
+                          // print("Shop Name: $shopName");
+                          // print("Address: $address");
+                          // print("Logo Path: $logoPath");
+                          // print("Logo URL: $logoUrl");
+                          // print("Order ID: $orderId");
+                          // print("Date: $formattedDate");
+                          // print("Time: $formattedTime");
+                          // print("Customer Mobile: $customerMobile");
+
                           await PrinterService.printTextInvoice(
                             context: context,
                             products: products,

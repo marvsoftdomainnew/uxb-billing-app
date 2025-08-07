@@ -21,7 +21,7 @@ class UpdateProfileController extends GetxController {
     required String address,
     File? imageFile,
     File? logoFile,
-    bool fromProfile = false,
+    bool fromEditProfile = false,
   }) async {
     isLoading.value = true;
     try {
@@ -42,7 +42,7 @@ class UpdateProfileController extends GetxController {
         final prefs = await SharedPreferencesService.getInstance();
         await prefs.setBool(AppKeys.isProfile, true);
         SnackbarUtil.showSuccess("Success",response.message ?? "Profile updated successfully",);
-        if (fromProfile) {
+        if (fromEditProfile) {
           final String userJson = jsonEncode(data.toJson());
           await prefs.setString(AppKeys.userData, userJson);
           await prefs.setString(AppKeys.logoKey, data.logo ?? "");
@@ -50,10 +50,12 @@ class UpdateProfileController extends GetxController {
           await prefs.setString(AppKeys.address, data.address ?? "");
           return true;
         } else {
+          print("📦 Rkldsjfkl sdogjskl:");
           final String userJson = jsonEncode(data.toJson());
           await prefs.setString(AppKeys.userData, userJson);
           await prefs.setString(AppKeys.logoKey, data.logo ?? "");
           await prefs.setString(AppKeys.shopnameKey, data.businessName ?? "");
+          await prefs.setString(AppKeys.address, data.address ?? "");
           Get.offAllNamed(AppRoutes.dashboard);
           return false;
         }
