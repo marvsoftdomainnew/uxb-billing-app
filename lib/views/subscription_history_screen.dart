@@ -122,21 +122,21 @@ class _SubscriptionHistoryScreenState extends State<SubscriptionHistoryScreen> {
                       ],
                     ),
 
-                    if (sub.transactionId != null) ...[
-                      const SizedBox(height: 6),
-                      Row(
-                        children: [
-                          const Icon(Icons.receipt_long, size: 18),
-                          const SizedBox(width: 6),
-                          Expanded(
-                            child: Text(
-                              "Txn ID: ${sub.transactionId}",
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                    // if (sub.transactionId != null) ...[
+                    //   const SizedBox(height: 6),
+                    //   Row(
+                    //     children: [
+                    //       const Icon(Icons.receipt_long, size: 18),
+                    //       const SizedBox(width: 6),
+                    //       Expanded(
+                    //         child: Text(
+                    //           "Txn ID: ${sub.transactionId}",
+                    //           overflow: TextOverflow.ellipsis,
+                    //         ),
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ],
                   ],
                 ),
               );

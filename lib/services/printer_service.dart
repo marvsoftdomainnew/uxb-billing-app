@@ -186,7 +186,7 @@ class PrinterService {
   static Widget _buildKotReceipt(Map<Product, int> productCounts, String kotDate,
       String kotTime,) {
     double total = 0.0;
-    const double headerFontSize = 26;
+    const double headerFontSize = 32;
     const double labelFontSize = 18;
     const double rowFontSize = 20;
     const double columnTitleFontSize = 22;
@@ -205,19 +205,19 @@ class PrinterService {
       ),
       SizedBox(height: 20),
       Divider(thickness: 1),
-      Row(
-        children: [
-          Expanded(flex: 1, child: Text('Name: ',style: TextStyle(fontSize: labelFontSize),),
-          ),
-        ],
-      ),
-      SizedBox(height: 5),
-      Row(
-        children: [Expanded(flex: 1, child: Text('Table no:',style: TextStyle(fontSize: labelFontSize)),
-          ),
-        ],
-      ),
-      Divider(thickness: 1),
+      // Row(
+      //   children: [
+      //     Expanded(flex: 1, child: Text('Name: ',style: TextStyle(fontSize: labelFontSize),),
+      //     ),
+      //   ],
+      // ),
+      // SizedBox(height: 5),
+      // Row(
+      //   children: [Expanded(flex: 1, child: Text('Table no:',style: TextStyle(fontSize: labelFontSize)),
+      //     ),
+      //   ],
+      // ),
+      // Divider(thickness: 1),
       Row(
         children: [
           Expanded(child: Text('SL', style: TextStyle(fontWeight: FontWeight.bold,fontSize: columnTitleFontSize))),
@@ -294,7 +294,7 @@ class PrinterService {
     // });
     // 🔍 LOGGING END
     double total = 0.0;
-    const double headerFontSize = 26;
+    const double headerFontSize = 30;
     const double labelFontSize = 18;
     const double rowFontSize = 22;
     const double totalFontSize = 24;
@@ -319,13 +319,13 @@ class PrinterService {
       const SizedBox(height: 20),
       Center(
         child: Text(
-          shopName, style: const TextStyle(fontSize: headerFontSize, fontWeight: FontWeight.bold),
+          shopName, style: const TextStyle( fontWeight: FontWeight.bold),
         ),
       ),
       const SizedBox(height: 10),
       Center(
         child: Text(
-          address, style: const TextStyle(fontSize: labelFontSize, fontWeight: FontWeight.bold),
+          address, style: const TextStyle( fontWeight: FontWeight.bold),
         ),
       ),
       const SizedBox(height: 20),
@@ -445,7 +445,7 @@ class PrinterService {
     final cgstPercent = double.tryParse(orderData.cgst ?? '0') ?? 0.0;
 
 
-      const double headerFontSize = 26;
+      const double headerFontSize = 30;
       const double labelFontSize = 18;
       const double rowFontSize = 20;
       const double columnTitleFontSize = 22;
@@ -475,13 +475,13 @@ class PrinterService {
       Center(
         child: Text(
           shopName,
-          style: const TextStyle(fontSize: headerFontSize, fontWeight: FontWeight.bold),
+          style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
         ),
       ),
       const SizedBox(height: 10),
       Center(
         child: Text(
-          address, style: const TextStyle(fontSize: labelFontSize, fontWeight: FontWeight.bold),
+          address, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
         ),
       ),
       const SizedBox(height: 20),

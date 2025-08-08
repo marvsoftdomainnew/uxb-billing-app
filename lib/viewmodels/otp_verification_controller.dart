@@ -32,6 +32,9 @@ class OtpVerificationController extends GetxController {
         if (user != null) {
           final String userJson = jsonEncode(user.toJson());
           await prefs.setString(AppKeys.userData, userJson);
+          await prefs.setString(AppKeys.logoKey, user.logo ?? "");
+          await prefs.setString(AppKeys.shopnameKey, user.businessName ?? "");
+          await prefs.setString(AppKeys.address, user.address ?? "");
         }
         if (isProfileComplete == 0) {
           Get.offAllNamed(AppRoutes.completeProfile);

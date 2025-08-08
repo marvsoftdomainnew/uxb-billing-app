@@ -1,4 +1,3 @@
-import 'package:billing_app/roots/routes.dart';
 import 'package:billing_app/viewmodels/logout_controller.dart';
 import 'package:billing_app/views/dashboard/home/widget/dashboard_item_widget.dart';
 import 'package:flutter/material.dart';
@@ -158,13 +157,13 @@ class _HomeScreenState extends State<HomeScreen> {
         value: Obx(() => Text("${_getDashboardControllar.upi.value}")),
         summary: 'Total number of orders placed today.',
       ),
-      DashboardItem(
-        icon: LucideIcons.receipt,
-        label: 'KOT Report',
-        color: Colors.indigo,
-        value: Obx(() => Text("${_getDashboardControllar.kot.value}")),
-        summary: 'Total number of orders placed today.',
-      ),
+      // DashboardItem(
+      //   icon: LucideIcons.receipt,
+      //   label: 'KOT Report',
+      //   color: Colors.indigo,
+      //   value: Obx(() => Text("${_getDashboardControllar.kot.value}")),
+      //   summary: 'Total number of orders placed today.',
+      // ),
       DashboardItem(
         icon: LucideIcons.creditCard,
         label: 'Card Amount',
@@ -173,7 +172,8 @@ class _HomeScreenState extends State<HomeScreen> {
         summary: 'Total number of orders placed today.',
       ),
     ];
-
+    final DashboardItem todayOrderItem = items.first;
+    final List<DashboardItem> remainingItems = items.sublist(1);
 
     return Scaffold(
       body: SafeArea(
@@ -183,12 +183,22 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               if (profile?.isAppActive == 0) _buildSubscriptionCard(),
               const SizedBox(height: 16),
+              // Full width Today Orders Card
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: DashboardCard(
+                  item: todayOrderItem,
+                  width: double.infinity,
+                  height: cardHeight,
+                ),
+              ),
+              // Remaining cards in grid
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: GridView.builder(
                     physics: const BouncingScrollPhysics(),
-                    itemCount: items.length,
+                    itemCount: remainingItems.length,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
                       childAspectRatio: cardWidth / cardHeight,
@@ -196,7 +206,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       mainAxisSpacing: 12,
                     ),
                     itemBuilder: (context, index) {
-                      final item = items[index];
+                      final item = remainingItems[index];
                       return DashboardCard(
                         item: item,
                         width: cardWidth,
