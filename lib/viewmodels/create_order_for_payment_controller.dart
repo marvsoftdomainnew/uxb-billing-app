@@ -1,6 +1,6 @@
 
-import 'package:billing_app/repositorys/create_order_payment_repository.dart';
-import 'package:billing_app/utils/snackbar_util.dart';
+import 'package:uxb/repositorys/create_order_payment_repository.dart';
+import 'package:uxb/utils/snackbar_util.dart';
 import 'package:get/get.dart';
 
 import '../models/responses/create_order_paymetn_response.dart';

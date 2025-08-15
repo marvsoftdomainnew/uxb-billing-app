@@ -1,7 +1,7 @@
-import 'package:billing_app/models/requests/complete_order_request.dart';
-import 'package:billing_app/models/requests/create_order_request.dart';
-import 'package:billing_app/models/responses/common_response.dart';
-import 'package:billing_app/models/responses/create_order_response.dart';
+import 'package:uxb/models/requests/complete_order_request.dart';
+import 'package:uxb/models/requests/create_order_request.dart';
+import 'package:uxb/models/responses/common_response.dart';
+import 'package:uxb/models/responses/create_order_response.dart';
 
 import '../constants/api_constants.dart';
 import '../constants/app_keys.dart';

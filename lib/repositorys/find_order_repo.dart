@@ -1,6 +1,6 @@
-import 'package:billing_app/constants/api_constants.dart';
-import 'package:billing_app/models/responses/find_order_response.dart';
-import 'package:billing_app/services/sharedpreferences_service.dart';
+import 'package:uxb/constants/api_constants.dart';
+import 'package:uxb/models/responses/find_order_response.dart';
+import 'package:uxb/services/sharedpreferences_service.dart';
 import '../constants/app_keys.dart';
 import '../services/api_services.dart';
 

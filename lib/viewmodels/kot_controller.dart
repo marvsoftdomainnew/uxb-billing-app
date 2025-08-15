@@ -1,8 +1,8 @@
-import 'package:billing_app/models/requests/complete_order_request.dart';
-import 'package:billing_app/models/requests/kot_request.dart';
-import 'package:billing_app/repositorys/complete_order_repository.dart';
-import 'package:billing_app/repositorys/kot_repository.dart';
-import 'package:billing_app/utils/snackbar_util.dart';
+import 'package:uxb/models/requests/complete_order_request.dart';
+import 'package:uxb/models/requests/kot_request.dart';
+import 'package:uxb/repositorys/complete_order_repository.dart';
+import 'package:uxb/repositorys/kot_repository.dart';
+import 'package:uxb/utils/snackbar_util.dart';
 import 'package:get/get.dart';
 
 class KotController extends GetxController {

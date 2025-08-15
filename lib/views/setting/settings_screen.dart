@@ -1,7 +1,7 @@
-import 'package:billing_app/constants/app_colors.dart';
-import 'package:billing_app/constants/app_keys.dart';
-import 'package:billing_app/services/sharedpreferences_service.dart';
-import 'package:billing_app/widgets/custom_appBar.dart';
+import 'package:uxb/constants/app_colors.dart';
+import 'package:uxb/constants/app_keys.dart';
+import 'package:uxb/services/sharedpreferences_service.dart';
+import 'package:uxb/widgets/custom_appBar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';

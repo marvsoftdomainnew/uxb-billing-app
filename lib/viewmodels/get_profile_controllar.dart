@@ -1,4 +1,4 @@
-import 'package:billing_app/repositorys/get_profile_repository.dart';
+import 'package:uxb/repositorys/get_profile_repository.dart';
 import 'package:get/get.dart';
 import '../constants/app_keys.dart';
 import '../models/responses/get_profile_response.dart';

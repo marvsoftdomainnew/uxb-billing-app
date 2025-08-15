@@ -1,4 +1,4 @@
-import 'package:billing_app/constants/api_constants.dart';
+import 'package:uxb/constants/api_constants.dart';
 import 'package:dio/dio.dart';
 import 'loggingInterceptor.dart';
 
@@ -91,7 +91,7 @@ class ApiService {
   }
 }
 
-// import 'package:billing_app/constants/api_constants.dart';
+// import 'package:uxb/constants/api_constants.dart';
 // import 'package:dio/dio.dart';
 // import 'loggingInterceptor.dart';
 //

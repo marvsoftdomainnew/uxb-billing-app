@@ -1,8 +1,8 @@
-import 'package:billing_app/constants/app_keys.dart';
-import 'package:billing_app/repositorys/otp_verification_repo.dart';
-import 'package:billing_app/roots/routes.dart';
+import 'package:uxb/constants/app_keys.dart';
+import 'package:uxb/repositorys/otp_verification_repo.dart';
+import 'package:uxb/roots/routes.dart';
 import 'package:get/get.dart';
-import 'package:billing_app/models/requests/otp_verification_request.dart';
+import 'package:uxb/models/requests/otp_verification_request.dart';
 import 'dart:convert';
 import '../services/sharedpreferences_service.dart';
 import '../utils/snackbar_util.dart';

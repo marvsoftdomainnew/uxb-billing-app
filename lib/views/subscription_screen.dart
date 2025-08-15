@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
-import 'package:billing_app/roots/routes.dart';
-import 'package:billing_app/widgets/custom_button.dart';
+import 'package:uxb/roots/routes.dart';
+import 'package:uxb/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';

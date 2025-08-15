@@ -1,4 +1,4 @@
-import 'package:billing_app/constants/app_colors.dart';
+import 'package:uxb/constants/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart'; // Assuming Get is used for RxString/RxnString
 

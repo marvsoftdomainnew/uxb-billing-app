@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:billing_app/widgets/custom_image_picker.dart';
+import 'package:uxb/widgets/custom_image_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';

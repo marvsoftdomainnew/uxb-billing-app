@@ -1,5 +1,5 @@
-import 'package:billing_app/roots/routes.dart';
-import 'package:billing_app/services/sharedpreferences_service.dart';
+import 'package:uxb/roots/routes.dart';
+import 'package:uxb/services/sharedpreferences_service.dart';
 import 'package:dio/dio.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart' hide FormData, Response;

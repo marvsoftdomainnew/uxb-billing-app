@@ -1,6 +1,6 @@
-import 'package:billing_app/constants/api_constants.dart';
-import 'package:billing_app/models/requests/otp_verification_request.dart';
-import 'package:billing_app/models/responses/otp_verification_response.dart';
+import 'package:uxb/constants/api_constants.dart';
+import 'package:uxb/models/requests/otp_verification_request.dart';
+import 'package:uxb/models/responses/otp_verification_response.dart';
 import '../services/api_services.dart';
 
 class OtpVerificationRepo {

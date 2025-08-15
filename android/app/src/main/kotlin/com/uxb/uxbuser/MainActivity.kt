@@ -1,4 +1,4 @@
-package com.marv.uxbuser
+package com.uxb.uxbuser
 
 import io.flutter.embedding.android.FlutterActivity
 import android.content.Intent

@@ -1,9 +1,9 @@
-import 'package:billing_app/constants/api_constants.dart';
-import 'package:billing_app/models/requests/add_category_request.dart';
-import 'package:billing_app/models/requests/update_item_quantity_request.dart';
-import 'package:billing_app/models/responses/add_category_response.dart';
-import 'package:billing_app/models/responses/update_item_quntity_response.dart';
-import 'package:billing_app/services/sharedpreferences_service.dart';
+import 'package:uxb/constants/api_constants.dart';
+import 'package:uxb/models/requests/add_category_request.dart';
+import 'package:uxb/models/requests/update_item_quantity_request.dart';
+import 'package:uxb/models/responses/add_category_response.dart';
+import 'package:uxb/models/responses/update_item_quntity_response.dart';
+import 'package:uxb/services/sharedpreferences_service.dart';
 import '../constants/app_keys.dart';
 import '../services/api_services.dart';
 

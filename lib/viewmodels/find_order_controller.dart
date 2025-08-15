@@ -1,5 +1,5 @@
-import 'package:billing_app/repositorys/find_order_repo.dart';
-import 'package:billing_app/utils/snackbar_util.dart';
+import 'package:uxb/repositorys/find_order_repo.dart';
+import 'package:uxb/utils/snackbar_util.dart';
 import 'package:get/get.dart';
 import '../models/responses/find_order_response.dart';
 
@@ -55,15 +55,15 @@ class FindOrderController extends GetxController {
         }).toList();
 
         /// 🔍 Print detailed breakdown
-        // print("🧾 Order Summary for Order ID: ${currentOrderId.value}");
-        // print("Original Price: ₹${originalPrice.toStringAsFixed(2)}");
-        // print("Discount (${discount.value}%): -₹${discountAmount.toStringAsFixed(2)}");
-        // print("Subtotal After Discount: ₹${subtotalAfterDiscount.toStringAsFixed(2)}");
-        // print("Service Charge: +₹${serviceCharge.value.toStringAsFixed(2)}");
-        // print("Taxable Value: ₹${taxableValue.toStringAsFixed(2)}");
-        // print("SGST (${sgst.value}%): +₹${sgstAmount.toStringAsFixed(2)}");
-        // print("CGST (${cgst.value}%): +₹${cgstAmount.toStringAsFixed(2)}");
-        // print("🟢 Final Amount to be Paid: ₹${finalAmount.toStringAsFixed(2)}");
+        print("🧾 Order Summary for Order ID: ${currentOrderId.value}");
+        print("Original Price: ₹${originalPrice.toStringAsFixed(2)}");
+        print("Discount (${discount.value}%): -₹${discountAmount.toStringAsFixed(2)}");
+        print("Subtotal After Discount: ₹${subtotalAfterDiscount.toStringAsFixed(2)}");
+        print("Service Charge: +₹${serviceCharge.value.toStringAsFixed(2)}");
+        print("Taxable Value: ₹${taxableValue.toStringAsFixed(2)}");
+        print("SGST (${sgst.value}%): +₹${sgstAmount.toStringAsFixed(2)}");
+        print("CGST (${cgst.value}%): +₹${cgstAmount.toStringAsFixed(2)}");
+        print("🟢 Final Amount to be Paid: ₹${finalAmount.toStringAsFixed(2)}");
       } else {
         SnackbarUtil.showError("Fetch Failed", response.message ?? "Unknown error");
       }

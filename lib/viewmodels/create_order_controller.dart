@@ -1,5 +1,5 @@
-import 'package:billing_app/models/requests/create_order_request.dart';
-import 'package:billing_app/roots/routes.dart';
+import 'package:uxb/models/requests/create_order_request.dart';
+import 'package:uxb/roots/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../models/requests/kot_request.dart';

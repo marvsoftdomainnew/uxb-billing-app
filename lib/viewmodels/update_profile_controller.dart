@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:billing_app/repositorys/update_profile_repository.dart';
-import 'package:billing_app/utils/snackbar_util.dart';
+import 'package:uxb/repositorys/update_profile_repository.dart';
+import 'package:uxb/utils/snackbar_util.dart';
 import 'package:get/get.dart';
 import '../constants/app_keys.dart';
 import '../roots/routes.dart';

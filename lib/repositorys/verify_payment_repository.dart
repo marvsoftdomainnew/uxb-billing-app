@@ -1,4 +1,4 @@
-import 'package:billing_app/models/requests/verify_payment_request.dart';
+import 'package:uxb/models/requests/verify_payment_request.dart';
 import '../constants/api_constants.dart';
 import '../constants/app_keys.dart';
 import '../models/responses/verify_payment_response.dart';

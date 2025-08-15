@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:billing_app/roots/routes.dart';
+import 'package:uxb/roots/routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -35,7 +35,7 @@ class _SettingScreenState extends State<SettingScreen> {
   final LogoutController _logoutController = Get.put(LogoutController());
   final List<_SettingItem> settingsOptions = const [
     _SettingItem(icon: Icons.person_2_outlined, label: "Profile"),
-    _SettingItem(icon: Icons.settings_outlined, label: "Settings"),
+    // _SettingItem(icon: Icons.settings_outlined, label: "Settings"),
     _SettingItem(icon: Icons.subscriptions_outlined, label: "Subscription History"),
   ];
 
@@ -55,9 +55,9 @@ class _SettingScreenState extends State<SettingScreen> {
       case "Subscription History":
         Get.toNamed(AppRoutes.subscriptionHistory);
         break;
-      case "Settings":
-        Get.toNamed(AppRoutes.settings);
-        break;
+      // case "Settings":
+      //   Get.toNamed(AppRoutes.settings);
+      //   break;
       case "Logout":
         _showLogoutDialog(context);
         break;

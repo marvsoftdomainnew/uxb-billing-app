@@ -400,7 +400,7 @@ class _OnlineReportScreenState extends State<OnlineReportScreen> {
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: SizedBox(
-                  width: 600,
+                  width: 400,
                   child: Column(
                     children: [
                       Container(

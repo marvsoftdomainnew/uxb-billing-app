@@ -1,12 +1,12 @@
 import 'dart:io';
 
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:billing_app/constants/api_constants.dart';
-import 'package:billing_app/constants/app_colors.dart';
-import 'package:billing_app/models/responses/get_product_response.dart';
-import 'package:billing_app/viewmodels/delete_category_controllar.dart';
-import 'package:billing_app/viewmodels/delete_product_controllar.dart';
-import 'package:billing_app/views/product/update_product_screen.dart';
+import 'package:uxb/constants/api_constants.dart';
+import 'package:uxb/constants/app_colors.dart';
+import 'package:uxb/models/responses/get_product_response.dart';
+import 'package:uxb/viewmodels/delete_category_controllar.dart';
+import 'package:uxb/viewmodels/delete_product_controllar.dart';
+import 'package:uxb/views/product/update_product_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';

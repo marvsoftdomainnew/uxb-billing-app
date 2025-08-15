@@ -1,4 +1,4 @@
-import 'package:billing_app/repositorys/subscription_history_repo.dart';
+import 'package:uxb/repositorys/subscription_history_repo.dart';
 import 'package:get/get.dart';
 import '../models/responses/subscription_history_response.dart';
 import '../utils/snackbar_util.dart';

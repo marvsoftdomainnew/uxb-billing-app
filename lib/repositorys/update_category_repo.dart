@@ -1,7 +1,7 @@
 import 'dart:io';
-import 'package:billing_app/constants/api_constants.dart';
-import 'package:billing_app/models/responses/update_category_response.dart';
-import 'package:billing_app/services/sharedpreferences_service.dart';
+import 'package:uxb/constants/api_constants.dart';
+import 'package:uxb/models/responses/update_category_response.dart';
+import 'package:uxb/services/sharedpreferences_service.dart';
 import 'package:dio/dio.dart';
 import '../constants/app_keys.dart';
 import '../services/api_services.dart';

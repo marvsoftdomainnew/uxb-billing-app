@@ -1,5 +1,5 @@
-import 'package:billing_app/viewmodels/logout_controller.dart';
-import 'package:billing_app/views/dashboard/home/widget/dashboard_item_widget.dart';
+import 'package:uxb/viewmodels/logout_controller.dart';
+import 'package:uxb/views/dashboard/home/widget/dashboard_item_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';

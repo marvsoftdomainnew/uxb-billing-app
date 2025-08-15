@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:core';
-import 'package:billing_app/roots/routes.dart';
+import 'package:uxb/roots/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bluetooth_printer/flutter_bluetooth_printer_library.dart';
 import 'package:get/get.dart';
@@ -29,7 +29,7 @@ class PrinterService {
           child: Receipt(
             builder: (context) => _buildKotReceipt(productCounts, kotDate, kotTime),
             onInitialized: (controller) async {
-              await _handlePrintInit(controller, context, addFeeds: 5);
+              // await _handlePrintInit(controller, context, addFeeds: 5);
             },
           ),
         ),
@@ -95,8 +95,8 @@ class PrinterService {
               customerMobile,
             ),
             onInitialized: (controller) async {
-              await Future.delayed(Duration(milliseconds: 500));
-              await _handlePrintInit(controller, context, addFeeds: 5);
+              // await Future.delayed(Duration(milliseconds: 500));
+              // await _handlePrintInit(controller, context, addFeeds: 5);
             },
           ),
         ),
@@ -164,8 +164,8 @@ class PrinterService {
               logoImageProvider,
             ),
             onInitialized: (controller) async {
-              await Future.delayed(Duration(milliseconds: 500));
-              await _handlePrintInit(controller, context, addFeeds: 5);
+              // await Future.delayed(Duration(milliseconds: 500));
+              // await _handlePrintInit(controller, context, addFeeds: 5);
             },
           ),
         ),
@@ -280,18 +280,18 @@ class PrinterService {
     final orderData = controller.orderData.value!;
     final orderNo = orderData.orderNo ?? 'N/A';
     // 🔍 LOGGING START
-    // print("📦 Receipt Build Log:");
-    // print("Shop Name: $shopName");
-    // print("Address: $address");
-    // print("Logo URL: $logoImageProvider");
-    // print("Customer Mobile: $customerMobile");
-    // print("Order No: $orderNo");
-    // print("Bill Date: $billDate");
-    // print("Bill Time: $billTime");
-    // print("Product Count: ${productCounts.length}");
-    // productCounts.forEach((product, count) {
-    //   print(" - Product: ${product.name}, Qty: $count, Rate: ${product.price}");
-    // });
+    print("📦 Receipt Build Log:");
+    print("Shop Name: $shopName");
+    print("Address: $address");
+    print("Logo URL: $logoImageProvider");
+    print("Customer Mobile: $customerMobile");
+    print("Order No: $orderNo");
+    print("Bill Date: $billDate");
+    print("Bill Time: $billTime");
+    print("Product Count: ${productCounts.length}");
+    productCounts.forEach((product, count) {
+      print(" - Product: ${product.name}, Qty: $count, Rate: ${product.price}");
+    });
     // 🔍 LOGGING END
     double total = 0.0;
     const double headerFontSize = 30;
@@ -433,12 +433,12 @@ class PrinterService {
       ) {
     final orderData = controller.orderData.value!;
     final orderNo = orderData.orderNo ?? 'N/A';
-    // print("📦 Receipt Build Log:");
-    // print("Shop Name: $shopName");
-    // print("Address: $address");
-    // print("Logo URL: $logoImageProvider");
-    // print("Customer Mobile: $customerMobile");
-    // print("Order No: $orderNo");
+    print("📦 Receipt Build Log:");
+    print("Shop Name: $shopName");
+    print("Address: $address");
+    print("Logo URL: $logoImageProvider");
+    print("Customer Mobile: $customerMobile");
+    print("Order No: $orderNo");
     final serviceCharge = double.tryParse(orderData.serviceCharge ?? '0') ?? 0.0;
     final discount = double.tryParse(orderData.discount ?? '0') ?? 0.0;
     final sgstPercent = double.tryParse(orderData.sgst ?? '0') ?? 0.0;
@@ -547,15 +547,15 @@ class PrinterService {
     final double finalAmount = taxableValue + sgstAmount + cgstAmount;
 
     // Debug log (optional)
-    // debugPrint("🧾 Order Summary for Order ID: $orderId");
-    // debugPrint("Original Price: ₹${formatAmount(originalPrice)}");
-    // debugPrint("Discount (${discount.toStringAsFixed(1)}%): -₹${formatAmount(discountAmount)}");
-    // debugPrint("Subtotal After Discount: ₹${formatAmount(subtotalAfterDiscount)}");
-    // debugPrint("Service Charge: +₹${formatAmount(serviceCharge)}");
-    // debugPrint("Taxable Value: ₹${formatAmount(taxableValue)}");
-    // debugPrint("SGST (${sgstPercent.toStringAsFixed(1)}%): +₹${formatAmount(sgstAmount)}");
-    // debugPrint("CGST (${cgstPercent.toStringAsFixed(1)}%): +₹${formatAmount(cgstAmount)}");
-    // debugPrint("🟢 Final Amount to be Paid: ₹${formatAmount(finalAmount)}");
+    debugPrint("🧾 Order Summary for Order ID: $orderId");
+    debugPrint("Original Price: ₹${formatAmount(originalPrice)}");
+    debugPrint("Discount (${discount.toStringAsFixed(1)}%): -₹${formatAmount(discountAmount)}");
+    debugPrint("Subtotal After Discount: ₹${formatAmount(subtotalAfterDiscount)}");
+    debugPrint("Service Charge: +₹${formatAmount(serviceCharge)}");
+    debugPrint("Taxable Value: ₹${formatAmount(taxableValue)}");
+    debugPrint("SGST (${sgstPercent.toStringAsFixed(1)}%): +₹${formatAmount(sgstAmount)}");
+    debugPrint("CGST (${cgstPercent.toStringAsFixed(1)}%): +₹${formatAmount(cgstAmount)}");
+    debugPrint("🟢 Final Amount to be Paid: ₹${formatAmount(finalAmount)}");
 
     rows.addAll([
       SizedBox(height: 10),
@@ -566,8 +566,8 @@ class PrinterService {
       // _buildAmountRow("Subtotal After Discount", subtotalAfterDiscount),
       _buildAmountRow("Service Charge", serviceCharge),
       // _buildAmountRow("Taxable Value", taxableValue),
-      _buildAmountRow("SGST @${sgstPercent.toStringAsFixed(0)}%", sgstAmount),
-      _buildAmountRow("CGST @${cgstPercent.toStringAsFixed(0)}%", cgstAmount),
+      // _buildAmountRow("SGST @${sgstPercent.toStringAsFixed(0)}%", sgstAmount),
+      // _buildAmountRow("CGST @${cgstPercent.toStringAsFixed(0)}%", cgstAmount),
       _buildAmountRow("Discount @${discount.toStringAsFixed(0)}%", -discountAmount),
       Divider(thickness: 1),
       _buildAmountRow("Total", finalAmount, isBold: true, color: Colors.green[800]),

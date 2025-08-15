@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.marv" "\0"
-            VALUE "FileDescription", "billing_app" "\0"
+            VALUE "CompanyName", "com.uxb" "\0"
+            VALUE "FileDescription", "uxb" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "billing_app" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2025 com.marv. All rights reserved." "\0"
-            VALUE "OriginalFilename", "billing_app.exe" "\0"
-            VALUE "ProductName", "billing_app" "\0"
+            VALUE "InternalName", "uxb" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2025 com.uxb. All rights reserved." "\0"
+            VALUE "OriginalFilename", "uxb.exe" "\0"
+            VALUE "ProductName", "uxb" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

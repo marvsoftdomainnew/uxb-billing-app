@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'package:billing_app/roots/routes.dart';
-import 'package:billing_app/views/dashboard/home/home_screen.dart';
-import 'package:billing_app/views/dashboard/social_media_screen.dart';
-import 'package:billing_app/views/order/order_screen.dart';
-import 'package:billing_app/views/product/product_screen.dart';
-import 'package:billing_app/views/dashboard/setting_screen.dart';
+import 'package:uxb/roots/routes.dart';
+import 'package:uxb/views/dashboard/home/home_screen.dart';
+import 'package:uxb/views/dashboard/social_media_screen.dart';
+import 'package:uxb/views/order/order_screen.dart';
+import 'package:uxb/views/product/product_screen.dart';
+import 'package:uxb/views/dashboard/setting_screen.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -419,8 +419,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   _drawerTile(Icons.book_online, "Online Report", () {
                     Get.toNamed(AppRoutes.onlineReport);
                   }, iconSize, fontSize),
-                  _drawerTile(Icons.receipt_long, "GST Report", () {
-                    Get.toNamed(AppRoutes.gstReport);
+                  // _drawerTile(Icons.receipt_long, "GST Report", () {
+                  //   Get.toNamed(AppRoutes.gstReport);
+                  // }, iconSize, fontSize),
+                  _drawerTile(Icons.receipt_long, "Item Report", () {
+                    Get.toNamed(AppRoutes.itemReport);
                   }, iconSize, fontSize),
                   _drawerTile(Icons.subscriptions_rounded, "Subscription", () {
                     Get.toNamed(AppRoutes.subscribe);

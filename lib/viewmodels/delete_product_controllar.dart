@@ -1,4 +1,4 @@
-import 'package:billing_app/repositorys/delete_product_repository.dart';
+import 'package:uxb/repositorys/delete_product_repository.dart';
 import 'package:get/get.dart';
 import '../utils/snackbar_util.dart';
 

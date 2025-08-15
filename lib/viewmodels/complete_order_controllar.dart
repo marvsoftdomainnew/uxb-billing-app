@@ -1,6 +1,6 @@
-import 'package:billing_app/models/requests/complete_order_request.dart';
-import 'package:billing_app/repositorys/complete_order_repository.dart';
-import 'package:billing_app/utils/snackbar_util.dart';
+import 'package:uxb/models/requests/complete_order_request.dart';
+import 'package:uxb/repositorys/complete_order_repository.dart';
+import 'package:uxb/utils/snackbar_util.dart';
 import 'package:get/get.dart';
 
 class CompleteOrderControllar extends GetxController {

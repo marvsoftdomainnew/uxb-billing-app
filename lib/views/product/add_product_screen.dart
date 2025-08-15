@@ -1,7 +1,7 @@
 import 'dart:io';
-import 'package:billing_app/utils/helpers/pick_image_util.dart';
-import 'package:billing_app/viewmodels/get_category_controller.dart';
-import 'package:billing_app/widgets/custom_appBar.dart';
+import 'package:uxb/utils/helpers/pick_image_util.dart';
+import 'package:uxb/viewmodels/get_category_controller.dart';
+import 'package:uxb/widgets/custom_appBar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:get/get.dart';

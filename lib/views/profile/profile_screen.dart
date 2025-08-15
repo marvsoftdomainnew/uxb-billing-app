@@ -1,6 +1,6 @@
-import 'package:billing_app/constants/app_colors.dart';
-import 'package:billing_app/roots/routes.dart';
-import 'package:billing_app/widgets/custom_appBar.dart';
+import 'package:uxb/constants/app_colors.dart';
+import 'package:uxb/roots/routes.dart';
+import 'package:uxb/widgets/custom_appBar.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

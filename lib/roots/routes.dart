@@ -1,25 +1,26 @@
-import 'package:billing_app/views/category/add_category_screen.dart';
-import 'package:billing_app/views/complete_profile_screen.dart';
-import 'package:billing_app/views/customer_details_screen.dart';
-import 'package:billing_app/views/order/order_details_screen.dart';
-import 'package:billing_app/views/setting/settings_screen.dart';
-import 'package:billing_app/views/splashscreen.dart';
-import 'package:billing_app/views/subscription_history_screen.dart';
-import 'package:billing_app/views/subscription_screen.dart';
-import 'package:billing_app/views/product/add_product_screen.dart';
-import 'package:billing_app/views/auth/login_screen.dart';
-import 'package:billing_app/views/auth/otp_verification_screen.dart';
-import 'package:billing_app/views/dashboard/dashboard_screen.dart';
-import 'package:billing_app/views/dashboard/home/home_screen.dart';
-import 'package:billing_app/views/order/order_summary_screen.dart';
-import 'package:billing_app/views/product/product_screen.dart';
-import 'package:billing_app/views/dashboard/reports_screen.dart';
-import 'package:billing_app/views/profile/profile_screen.dart';
-import 'package:billing_app/views/reports/cash_report_screen.dart';
-import 'package:billing_app/views/reports/gst_report_screen.dart';
-import 'package:billing_app/views/reports/kot_report_screen.dart';
-import 'package:billing_app/views/reports/online_report_screen.dart';
-import 'package:billing_app/views/sale%20and%20invoice/sale_invoice_screen.dart';
+import 'package:uxb/views/category/add_category_screen.dart';
+import 'package:uxb/views/complete_profile_screen.dart';
+import 'package:uxb/views/customer_details_screen.dart';
+import 'package:uxb/views/order/order_details_screen.dart';
+import 'package:uxb/views/reports/item_report_screen.dart';
+import 'package:uxb/views/setting/settings_screen.dart';
+import 'package:uxb/views/splashscreen.dart';
+import 'package:uxb/views/subscription_history_screen.dart';
+import 'package:uxb/views/subscription_screen.dart';
+import 'package:uxb/views/product/add_product_screen.dart';
+import 'package:uxb/views/auth/login_screen.dart';
+import 'package:uxb/views/auth/otp_verification_screen.dart';
+import 'package:uxb/views/dashboard/dashboard_screen.dart';
+import 'package:uxb/views/dashboard/home/home_screen.dart';
+import 'package:uxb/views/order/order_summary_screen.dart';
+import 'package:uxb/views/product/product_screen.dart';
+import 'package:uxb/views/dashboard/reports_screen.dart';
+import 'package:uxb/views/profile/profile_screen.dart';
+import 'package:uxb/views/reports/cash_report_screen.dart';
+import 'package:uxb/views/reports/gst_report_screen.dart';
+import 'package:uxb/views/reports/kot_report_screen.dart';
+import 'package:uxb/views/reports/online_report_screen.dart';
+import 'package:uxb/views/sale%20and%20invoice/sale_invoice_screen.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import 'package:get/get_navigation/src/routes/transitions_type.dart';
 import '../views/order/order_screen.dart';
@@ -44,11 +45,12 @@ class AppRoutes {
   static const cashReport = '/cashReport';
   static const onlineReport = '/onlineReport';
   static const kotReport = '/kotReport';
-  static const gstReport = '/gstReport';
+  // static const gstReport = '/gstReport';
+  static const itemReport = '/itemReport';
   static const subscribe = '/subscribe';
   static const profile = '/profile';
   static const orderDetail = '/orderDetail';
-  static const settings = '/settings';
+  // static const settings = '/settings';
   static const subscriptionHistory = '/subscriptionHistory';
 
 
@@ -87,11 +89,12 @@ class AppRoutes {
       _buildPage(name: cashReport, page: () => CashReportScreen()),
       _buildPage(name: onlineReport, page: () => OnlineReportScreen()),
       _buildPage(name: kotReport, page: () => KOTReportScreen()),
-      _buildPage(name: gstReport, page: () => GSTReportScreen()),
+      // _buildPage(name: gstReport, page: () => GSTReportScreen()),
+      _buildPage(name: itemReport, page: () => ItemReportScreen()),
       _buildPage(name: subscribe, page: () => SubscriptionScreen()),
       _buildPage(name: profile, page: () => ProfileScreen()),
       _buildPage(name: orderDetail, page: () => OrderDetailsScreen()),
-      _buildPage(name: settings, page: () => SettingsScreen()),
+      // _buildPage(name: settings, page: () => SettingsScreen()),
       _buildPage(name: subscriptionHistory, page: () => SubscriptionHistoryScreen()),
     ];
   }

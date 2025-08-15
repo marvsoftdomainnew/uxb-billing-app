@@ -1,6 +1,6 @@
 import 'dart:io';
-import 'package:billing_app/repositorys/update_category_repo.dart';
-import 'package:billing_app/utils/snackbar_util.dart';
+import 'package:uxb/repositorys/update_category_repo.dart';
+import 'package:uxb/utils/snackbar_util.dart';
 import 'package:get/get.dart';
 
 

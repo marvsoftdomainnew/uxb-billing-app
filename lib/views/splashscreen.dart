@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:billing_app/constants/app_keys.dart';
-import 'package:billing_app/services/sharedpreferences_service.dart';
+import 'package:uxb/constants/app_keys.dart';
+import 'package:uxb/services/sharedpreferences_service.dart';
 import '../roots/routes.dart';
 
 class SplashScreen extends StatefulWidget {

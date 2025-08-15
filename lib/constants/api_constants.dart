@@ -12,6 +12,7 @@ class ApiConstants {
   static const String getProductUrl = "$baseUrl/user/product";
   static const String addProductUrl = "$baseUrl/user/product";
   static const String createOrderUrl = "$baseUrl/user/order";
+  static const String itemReportUrl = "$baseUrl/user/report/sale-report";
   static const String getOrderUrl = "$baseUrl/user/orders";
   static const String getPricingUrl = "$baseUrl/user/pricing";
   static String updateProfileUrl = "$baseUrl/user/profile/edit-profile";

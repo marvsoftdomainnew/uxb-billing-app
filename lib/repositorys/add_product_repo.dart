@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
-import 'package:billing_app/constants/api_constants.dart';
+import 'package:uxb/constants/api_constants.dart';
 import '../constants/app_keys.dart';
 import '../models/responses/add_product_response.dart';
 import '../services/api_services.dart';

@@ -1,5 +1,5 @@
-import 'package:billing_app/repositorys/get_category_repo.dart';
-import 'package:billing_app/utils/snackbar_util.dart';
+import 'package:uxb/repositorys/get_category_repo.dart';
+import 'package:uxb/utils/snackbar_util.dart';
 import 'package:get/get.dart';
 
 import '../models/responses/get_category_response.dart';

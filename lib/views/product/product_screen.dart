@@ -1,5 +1,5 @@
-import 'package:billing_app/roots/routes.dart';
-import 'package:billing_app/viewmodels/delete_category_controllar.dart';
+import 'package:uxb/roots/routes.dart';
+import 'package:uxb/viewmodels/delete_category_controllar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../constants/app_colors.dart';

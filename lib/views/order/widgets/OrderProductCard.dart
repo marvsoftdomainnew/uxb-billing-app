@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:billing_app/widgets/custom_button.dart';
+import 'package:uxb/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_rx/src/rx_workers/rx_workers.dart';
 import '../../../constants/api_constants.dart';

@@ -1,8 +1,8 @@
-import 'package:billing_app/roots/routes.dart';
-import 'package:billing_app/services/sharedpreferences_service.dart';
-import 'package:billing_app/utils/thems/app_theme.dart';
-import 'package:billing_app/viewmodels/app_state_controller.dart';
-import 'package:billing_app/viewmodels/logout_controller.dart';
+import 'package:uxb/roots/routes.dart';
+import 'package:uxb/services/sharedpreferences_service.dart';
+import 'package:uxb/utils/thems/app_theme.dart';
+import 'package:uxb/viewmodels/app_state_controller.dart';
+import 'package:uxb/viewmodels/logout_controller.dart';
 // import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

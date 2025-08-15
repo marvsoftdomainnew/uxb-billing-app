@@ -1,5 +1,5 @@
-import 'package:billing_app/widgets/custom_appBar.dart';
-import 'package:billing_app/widgets/custom_button.dart';
+import 'package:uxb/widgets/custom_appBar.dart';
+import 'package:uxb/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -95,10 +95,10 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
                     const SizedBox(height: 16),
                     _buildTextField("Service charge", "Service charge", _servicechargeController, servicechargeError, isNumber: true),
                     const SizedBox(height: 16),
-                    _buildTextField("SGST (%)", "Enter SGST", _sgstController, sgstError, isNumber: true),
-                    const SizedBox(height: 16),
-                    _buildTextField("CGST (%)", "Enter CGST", _cgstController, cgstError, isNumber: true),
-                    const SizedBox(height: 16),
+                    // _buildTextField("SGST (%)", "Enter SGST", _sgstController, sgstError, isNumber: true),
+                    // const SizedBox(height: 16),
+                    // _buildTextField("CGST (%)", "Enter CGST", _cgstController, cgstError, isNumber: true),
+                    // const SizedBox(height: 16),
                     _buildTextField("Discount (%)", "Enter discount", _discountController, discountError, isNumber: true),
                     const SizedBox(height: 100),
                   ],

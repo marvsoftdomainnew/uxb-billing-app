@@ -1,4 +1,4 @@
-import 'package:billing_app/widgets/custom_appBar.dart';
+import 'package:uxb/widgets/custom_appBar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

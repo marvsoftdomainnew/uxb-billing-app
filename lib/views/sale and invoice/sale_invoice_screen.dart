@@ -1,10 +1,10 @@
 import 'package:audioplayers/audioplayers.dart';
-import 'package:billing_app/roots/routes.dart';
-import 'package:billing_app/viewmodels/get_product_controller.dart';
-import 'package:billing_app/services/printer_service.dart';
-import 'package:billing_app/views/sale%20and%20invoice/widgets/product_card.dart';
-import 'package:billing_app/widgets/custom_appBar.dart';
-import 'package:billing_app/widgets/custom_button.dart';
+import 'package:uxb/roots/routes.dart';
+import 'package:uxb/viewmodels/get_product_controller.dart';
+import 'package:uxb/services/printer_service.dart';
+import 'package:uxb/views/sale%20and%20invoice/widgets/product_card.dart';
+import 'package:uxb/widgets/custom_appBar.dart';
+import 'package:uxb/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -160,7 +160,6 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
   }) async {
 
     final selectedProductData = productCounts.entries.map((entry) => {'id': entry.key.id, 'count': entry.value},).toList();
-
     await _createOrderController.createOrderCont(
       context: context,
       selectedItems: selectedProductData,
@@ -604,12 +603,12 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
                       ),
                     ),
                     Text(
-                      'Tax Invoice',
+                      'Detail Invoice',
                       style: TextStyle(
                         color: totalPrice < 1
                                 ? AppColors.darkGrey
                                 : AppColors.white,
-                        fontSize: 12,
+                        fontSize: 11,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

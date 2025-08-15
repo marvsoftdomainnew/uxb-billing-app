@@ -1,6 +1,6 @@
-import 'package:billing_app/repositorys/logout_repository.dart';
-import 'package:billing_app/roots/routes.dart';
-import 'package:billing_app/utils/snackbar_util.dart';
+import 'package:uxb/repositorys/logout_repository.dart';
+import 'package:uxb/roots/routes.dart';
+import 'package:uxb/utils/snackbar_util.dart';
 import 'package:get/get.dart';
 import '../constants/app_keys.dart';
 import '../services/sharedpreferences_service.dart';

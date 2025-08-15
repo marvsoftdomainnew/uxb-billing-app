@@ -1,5 +1,5 @@
-import 'package:billing_app/models/requests/update_item_quantity_request.dart';
-import 'package:billing_app/utils/snackbar_util.dart';
+import 'package:uxb/models/requests/update_item_quantity_request.dart';
+import 'package:uxb/utils/snackbar_util.dart';
 import 'package:get/get.dart';
 import '../repositorys/update_Item_quantity_repo.dart';
 

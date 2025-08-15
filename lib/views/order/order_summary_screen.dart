@@ -1,9 +1,9 @@
-import 'package:billing_app/utils/dialog_util.dart';
-import 'package:billing_app/viewmodels/complete_order_controllar.dart';
-import 'package:billing_app/viewmodels/find_order_controller.dart';
-import 'package:billing_app/views/order/widgets/OrderProductCard.dart';
-import 'package:billing_app/widgets/custom_appBar.dart';
-import 'package:billing_app/widgets/custom_button.dart';
+import 'package:uxb/utils/dialog_util.dart';
+import 'package:uxb/viewmodels/complete_order_controllar.dart';
+import 'package:uxb/viewmodels/find_order_controller.dart';
+import 'package:uxb/views/order/widgets/OrderProductCard.dart';
+import 'package:uxb/widgets/custom_appBar.dart';
+import 'package:uxb/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -277,85 +277,6 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                 },
                 width: 180,
               )
-
-              // CustomButton(
-                    //   text: "Print",
-                    //   onTap: () async {
-                    //     if (_isAppActive == 0) {
-                    //       _showSubscriptionDialog(context);
-                    //       return;
-                    //     }
-                    //     await _speakAmount(_findOrderController.finalAmount);
-                    //     final now = DateTime.now();
-                    //     final formattedDate = "${now.day.toString().padLeft(2, '0')}-${now.month.toString().padLeft(2, '0')}-${now.year}";
-                    //     final formattedTime = TimeOfDay.fromDateTime(now).format(context);
-                    //     final orderId = _findOrderController.currentOrderId.value;
-                    //     final prefs = await SharedPreferencesService.getInstance();
-                    //     final logoPath = prefs.getString(AppKeys.logoKey);
-                    //     final shopName = prefs.getString(AppKeys.shopnameKey) ?? "My Shop";
-                    //     final address = prefs.getString(AppKeys.address) ?? "";
-                    //     final logoUrl = (logoPath != null && logoPath.isNotEmpty)
-                    //         ? '${ApiConstants.ImageBaseUrl}/$logoPath'
-                    //         : null;
-                    //
-                    //     if (fromBillButton) {
-                    //       Map<Product, int> productCounts = {
-                    //         for (var item in _findOrderController.productDetails)
-                    //           Product(
-                    //             id: item['itemId'],
-                    //             name: item['name'],
-                    //             price: item['amount'].toString(),
-                    //           ): item['quantity'].value,
-                    //       };
-                    //       final customerMobile = _findOrderController.orderData.value?.customerMobile ?? "N/A";
-                    //       // print("🧾 Calling PrinterService.printBill with:");
-                    //       // print("Shop Name: $shopName");
-                    //       // print("Address: $address");
-                    //       // print("Logo Path: $logoPath");
-                    //       // print("Logo URL: $logoUrl");
-                    //       // print("Order ID: $orderId");
-                    //       // print("Date: $formattedDate");
-                    //       // print("Time: $formattedTime");
-                    //       // print("Customer Mobile: $customerMobile");
-                    //       // productCounts.forEach((product, quantity) {
-                    //       //   print(" - Product: ${product.name}, Qty: $quantity, Rate: ${product.price}");
-                    //       // });
-                    //       await PrinterService.printBill(context, productCounts, formattedDate, formattedTime,_findOrderController,shopName: shopName,address:address,
-                    //         logoUrl: logoUrl,
-                    //         customerMobile: customerMobile,);
-                    //       await _completeOrderControllar.completeOrderCont(_paymentMethodController.selectedPaymentMethod.toLowerCase(), orderId);
-                    //
-                    //     } else {
-                    //       final customerName = _findOrderController.orderData.value?.customerName ?? "N/A";
-                    //       final customerMobile = _findOrderController.orderData.value?.customerMobile ?? "N/A";
-                    //       // print("🧾 Calling PrinterService.printBill with:");
-                    //       // print("Shop Name: $shopName");
-                    //       // print("Address: $address");
-                    //       // print("Logo Path: $logoPath");
-                    //       // print("Logo URL: $logoUrl");
-                    //       // print("Order ID: $orderId");
-                    //       // print("Date: $formattedDate");
-                    //       // print("Time: $formattedTime");
-                    //       // print("Customer Mobile: $customerMobile");
-                    //
-                    //       await PrinterService.printTextInvoice(
-                    //         context: context,
-                    //         products: products,
-                    //         orderId: orderId,
-                    //         customerName: customerName,
-                    //         customerMobile: customerMobile,
-                    //         date: formattedDate,
-                    //         time: formattedTime,
-                    //         controller: _findOrderController,
-                    //         shopName: shopName,
-                    //         address: address,
-                    //         logoUrl: logoUrl,
-                    //       );
-                    //       await _completeOrderControllar.completeOrderCont(_paymentMethodController.selectedPaymentMethod.toLowerCase(), orderId);
-                    //     }
-                    //   },
-                    //   width: 180,
-                    // ),
                   ],
                 ),
               ),
@@ -394,11 +315,6 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }
-  // Future<void> _speakAmount(double amount) async {
-  //   await flutterTts.setLanguage("en-IN");
-  //   await flutterTts.setPitch(1.0);
-  //   await flutterTts.speak("Total amount is ₹${amount.toStringAsFixed(2)}");
-  // }
   Future<void> _speakAmount(double amount) async {
     await flutterTts.setLanguage("hi-IN");
     await flutterTts.setPitch(1.0);

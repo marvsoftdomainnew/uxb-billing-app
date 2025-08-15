@@ -1,6 +1,6 @@
 import 'dart:io';
-import 'package:billing_app/repositorys/add_category_repo.dart';
-import 'package:billing_app/utils/snackbar_util.dart';
+import 'package:uxb/repositorys/add_category_repo.dart';
+import 'package:uxb/utils/snackbar_util.dart';
 import 'package:get/get.dart';
 
 class AddCategoryController extends GetxController {

@@ -1,5 +1,5 @@
-import 'package:billing_app/constants/api_constants.dart';
-import 'package:billing_app/constants/app_keys.dart';
+import 'package:uxb/constants/api_constants.dart';
+import 'package:uxb/constants/app_keys.dart';
 import '../models/responses/logout_response.dart';
 import '../services/api_services.dart';
 import '../services/sharedpreferences_service.dart';

@@ -1,5 +1,5 @@
 import 'dart:io';
-import 'package:billing_app/utils/helpers/pick_image_util.dart';
+import 'package:uxb/utils/helpers/pick_image_util.dart';
 import 'package:flutter/material.dart';
 import '../constants/api_constants.dart';
 import '../constants/app_colors.dart';

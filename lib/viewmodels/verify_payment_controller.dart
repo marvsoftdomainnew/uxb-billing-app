@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
-import 'package:billing_app/models/requests/verify_payment_request.dart';
-import 'package:billing_app/models/responses/verify_payment_response.dart';
-import 'package:billing_app/repositorys/verify_payment_repository.dart';
-import 'package:billing_app/utils/snackbar_util.dart';
+import 'package:uxb/models/requests/verify_payment_request.dart';
+import 'package:uxb/models/responses/verify_payment_response.dart';
+import 'package:uxb/repositorys/verify_payment_repository.dart';
+import 'package:uxb/utils/snackbar_util.dart';
 
 class VerifyPaymentController extends GetxController {
   final isLoading = false.obs;

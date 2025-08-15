@@ -1,4 +1,4 @@
-import 'package:billing_app/models/responses/get_product_response.dart';
+import 'package:uxb/models/responses/get_product_response.dart';
 import '../constants/api_constants.dart';
 import '../constants/app_keys.dart';
 import '../services/api_services.dart';
