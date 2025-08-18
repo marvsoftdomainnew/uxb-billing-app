@@ -6,6 +6,7 @@ import 'package:flutter_bluetooth_printer/flutter_bluetooth_printer_library.dart
 import 'package:get/get.dart';
 import '../models/responses/get_product_response.dart';
 import '../utils/bluetooth_utils.dart';
+import '../utils/logger.dart';
 import '../viewmodels/find_order_controller.dart';
 
 class PrinterService {
@@ -29,7 +30,7 @@ class PrinterService {
           child: Receipt(
             builder: (context) => _buildKotReceipt(productCounts, kotDate, kotTime),
             onInitialized: (controller) async {
-              // await _handlePrintInit(controller, context, addFeeds: 5);
+              await _handlePrintInit(controller, context, addFeeds: 5);
             },
           ),
         ),
@@ -65,7 +66,7 @@ class PrinterService {
           completer.complete();
         },
         onError: (dynamic error, StackTrace? stackTrace) {
-          print("❌ Logo image failed to load: $error");
+          appLog("❌ Logo image failed to load: $error");
           logoImageProvider = null;
           completer.complete(); // continue even if image fails
         },
@@ -95,8 +96,8 @@ class PrinterService {
               customerMobile,
             ),
             onInitialized: (controller) async {
-              // await Future.delayed(Duration(milliseconds: 500));
-              // await _handlePrintInit(controller, context, addFeeds: 5);
+              await Future.delayed(Duration(milliseconds: 500));
+              await _handlePrintInit(controller, context, addFeeds: 5);
             },
           ),
         ),
@@ -132,7 +133,7 @@ class PrinterService {
           completer.complete();
         },
         onError: (dynamic error, StackTrace? stackTrace) {
-          print("❌ Logo image failed to load: $error");
+          appLog("❌ Logo image failed to load: $error");
           logoImageProvider = null; // optional, already null
           completer.complete();     // proceed even if failed
         },
@@ -164,8 +165,8 @@ class PrinterService {
               logoImageProvider,
             ),
             onInitialized: (controller) async {
-              // await Future.delayed(Duration(milliseconds: 500));
-              // await _handlePrintInit(controller, context, addFeeds: 5);
+              await Future.delayed(Duration(milliseconds: 500));
+              await _handlePrintInit(controller, context, addFeeds: 5);
             },
           ),
         ),
@@ -280,17 +281,17 @@ class PrinterService {
     final orderData = controller.orderData.value!;
     final orderNo = orderData.orderNo ?? 'N/A';
     // 🔍 LOGGING START
-    print("📦 Receipt Build Log:");
-    print("Shop Name: $shopName");
-    print("Address: $address");
-    print("Logo URL: $logoImageProvider");
-    print("Customer Mobile: $customerMobile");
-    print("Order No: $orderNo");
-    print("Bill Date: $billDate");
-    print("Bill Time: $billTime");
-    print("Product Count: ${productCounts.length}");
+    appLog("📦 Receipt Build Log:");
+    appLog("Shop Name: $shopName");
+    appLog("Address: $address");
+    appLog("Logo URL: $logoImageProvider");
+    appLog("Customer Mobile: $customerMobile");
+    appLog("Order No: $orderNo");
+    appLog("Bill Date: $billDate");
+    appLog("Bill Time: $billTime");
+    appLog("Product Count: ${productCounts.length}");
     productCounts.forEach((product, count) {
-      print(" - Product: ${product.name}, Qty: $count, Rate: ${product.price}");
+      appLog(" - Product: ${product.name}, Qty: $count, Rate: ${product.price}");
     });
     // 🔍 LOGGING END
     double total = 0.0;
@@ -433,12 +434,12 @@ class PrinterService {
       ) {
     final orderData = controller.orderData.value!;
     final orderNo = orderData.orderNo ?? 'N/A';
-    print("📦 Receipt Build Log:");
-    print("Shop Name: $shopName");
-    print("Address: $address");
-    print("Logo URL: $logoImageProvider");
-    print("Customer Mobile: $customerMobile");
-    print("Order No: $orderNo");
+    appLog("📦 Receipt Build Log:");
+    appLog("Shop Name: $shopName");
+    appLog("Address: $address");
+    appLog("Logo URL: $logoImageProvider");
+    appLog("Customer Mobile: $customerMobile");
+    appLog("Order No: $orderNo");
     final serviceCharge = double.tryParse(orderData.serviceCharge ?? '0') ?? 0.0;
     final discount = double.tryParse(orderData.discount ?? '0') ?? 0.0;
     final sgstPercent = double.tryParse(orderData.sgst ?? '0') ?? 0.0;
@@ -547,15 +548,15 @@ class PrinterService {
     final double finalAmount = taxableValue + sgstAmount + cgstAmount;
 
     // Debug log (optional)
-    debugPrint("🧾 Order Summary for Order ID: $orderId");
-    debugPrint("Original Price: ₹${formatAmount(originalPrice)}");
-    debugPrint("Discount (${discount.toStringAsFixed(1)}%): -₹${formatAmount(discountAmount)}");
-    debugPrint("Subtotal After Discount: ₹${formatAmount(subtotalAfterDiscount)}");
-    debugPrint("Service Charge: +₹${formatAmount(serviceCharge)}");
-    debugPrint("Taxable Value: ₹${formatAmount(taxableValue)}");
-    debugPrint("SGST (${sgstPercent.toStringAsFixed(1)}%): +₹${formatAmount(sgstAmount)}");
-    debugPrint("CGST (${cgstPercent.toStringAsFixed(1)}%): +₹${formatAmount(cgstAmount)}");
-    debugPrint("🟢 Final Amount to be Paid: ₹${formatAmount(finalAmount)}");
+    appLog("🧾 Order Summary for Order ID: $orderId");
+    appLog("Original Price: ₹${formatAmount(originalPrice)}");
+    appLog("Discount (${discount.toStringAsFixed(1)}%): -₹${formatAmount(discountAmount)}");
+    appLog("Subtotal After Discount: ₹${formatAmount(subtotalAfterDiscount)}");
+    appLog("Service Charge: +₹${formatAmount(serviceCharge)}");
+    appLog("Taxable Value: ₹${formatAmount(taxableValue)}");
+    appLog("SGST (${sgstPercent.toStringAsFixed(1)}%): +₹${formatAmount(sgstAmount)}");
+    appLog("CGST (${cgstPercent.toStringAsFixed(1)}%): +₹${formatAmount(cgstAmount)}");
+    appLog("🟢 Final Amount to be Paid: ₹${formatAmount(finalAmount)}");
 
     rows.addAll([
       SizedBox(height: 10),

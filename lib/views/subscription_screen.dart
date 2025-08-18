@@ -102,8 +102,8 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
       if (orderData == null) return;
 
       var options = {
-        // 'key': 'rzp_live_ufCdMyrokyKuiq',
-        'key': 'rzp_test_odeZJiPaBNcGQX',
+        'key': 'rzp_live_ufCdMyrokyKuiq',
+        // 'key': 'rzp_test_odeZJiPaBNcGQX',
         'amount': (orderData.pricingTotalAmount ?? 0) * 100, // in paisa
         'order_id': orderData.rzpOrderId,
         'name': sub.name ?? '',

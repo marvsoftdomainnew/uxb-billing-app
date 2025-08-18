@@ -1,4 +1,3 @@
-import 'package:audioplayers/audioplayers.dart';
 import 'package:uxb/roots/routes.dart';
 import 'package:uxb/viewmodels/get_product_controller.dart';
 import 'package:uxb/services/printer_service.dart';
@@ -353,9 +352,85 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
     );
   }
 
+  // Widget _buildCategoryPanel(List<CategoryModel> categories) {
+  //   return SizedBox(
+  //     height: 90,
+  //     child: ListView.builder(
+  //       scrollDirection: Axis.horizontal,
+  //       itemCount: categories.length,
+  //       padding: const EdgeInsets.symmetric(horizontal: 4),
+  //       itemBuilder: (context, index) {
+  //         final category = categories[index];
+  //         final isSelected = selectedIndex == index;
+  //         return GestureDetector(
+  //           onTap: () {
+  //             scrollToCategory(index);
+  //           },
+  //           child: Container(
+  //             width: 80,
+  //             margin: const EdgeInsets.only(right: 5),
+  //             decoration: BoxDecoration(
+  //               borderRadius: BorderRadius.circular(8),
+  //               color:
+  //               isSelected
+  //                   ? AppColors.primary.withOpacity(0.1)
+  //                   : Colors.transparent,
+  //               border: Border.all(
+  //                 color: isSelected ? AppColors.primary : Colors.grey.shade300,
+  //                 width: 1.5,
+  //               ),
+  //             ),
+  //             padding: const EdgeInsets.all(3),
+  //             child: Column(
+  //               mainAxisAlignment: MainAxisAlignment.center,
+  //               children: [
+  //                 CircleAvatar(
+  //                   radius: 24,
+  //                   backgroundColor: Colors.grey.shade200,
+  //                   backgroundImage: category.image != null && category.image!.isNotEmpty
+  //                       ? NetworkImage(
+  //                     '${ApiConstants.ImageBaseUrl}/${category.image}',
+  //                   )
+  //                       : const AssetImage(
+  //                     "assets/images/placeholder.png",
+  //                   ) as ImageProvider,
+  //                 ),
+  //                 const SizedBox(height: 6),
+  //                 SizedBox(
+  //                   width: 68,
+  //                   child: FittedBox(
+  //                     fit: BoxFit.scaleDown,
+  //                     child: Text(
+  //                       "${category.name ?? ''} (${category.productCount ?? 0})",
+  //                       textAlign: TextAlign.center,
+  //                       maxLines: 2,
+  //                       style: TextStyle(
+  //                         fontSize: 12,
+  //                         fontWeight: FontWeight.w500,
+  //                         color: isSelected ? AppColors.primary : Colors.black,
+  //                       ),
+  //                     ),
+  //                   ),
+  //                 ),
+  //               ],
+  //             ),
+  //           ),
+  //         );
+  //       },
+  //     ),
+  //   );
+  // }
   Widget _buildCategoryPanel(List<CategoryModel> categories) {
+    final screenWidth = MediaQuery.of(context).size.width;
+
+    // Dynamic sizes
+    final itemWidth = screenWidth * 0.20; // ~22% of screen width
+    final itemHeight = itemWidth * 1.2;   // height relative to width
+    final avatarRadius = itemHeight * 0.25; // avatar scales with height
+    final textBoxWidth = itemWidth * 0.85;
+
     return SizedBox(
-      height: 90,
+      height: itemHeight,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: categories.length,
@@ -363,17 +438,18 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
         itemBuilder: (context, index) {
           final category = categories[index];
           final isSelected = selectedIndex == index;
+
           return GestureDetector(
             onTap: () {
               scrollToCategory(index);
             },
             child: Container(
-              width: 80,
+              width: itemWidth,
+              height: itemHeight,
               margin: const EdgeInsets.only(right: 5),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8),
-                color:
-                isSelected
+                color: isSelected
                     ? AppColors.primary.withOpacity(0.1)
                     : Colors.transparent,
                 border: Border.all(
@@ -381,12 +457,12 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
                   width: 1.5,
                 ),
               ),
-              padding: const EdgeInsets.all(3),
+              padding: const EdgeInsets.all(4),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CircleAvatar(
-                    radius: 24,
+                    radius: avatarRadius,
                     backgroundColor: Colors.grey.shade200,
                     backgroundImage: category.image != null && category.image!.isNotEmpty
                         ? NetworkImage(
@@ -398,7 +474,7 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
                   ),
                   const SizedBox(height: 6),
                   SizedBox(
-                    width: 68,
+                    width: textBoxWidth,
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
@@ -406,7 +482,7 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
                         textAlign: TextAlign.center,
                         maxLines: 2,
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: itemHeight * 0.10, // ✅ font scales with height
                           fontWeight: FontWeight.w500,
                           color: isSelected ? AppColors.primary : Colors.black,
                         ),
@@ -421,6 +497,7 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
       ),
     );
   }
+
 
   Widget _buildGroupedProductSection(List<CategoryModel> categories) {
     if (categories.isEmpty || itemKeys.length != categories.length) {
@@ -482,21 +559,22 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
                           mainAxisSpacing: 10,
                           childAspectRatio: 0.5,
                         ),
-                    itemBuilder: (context, idx) {
-                      final product = products[idx];
+                    itemBuilder: (context, prodIndex) {
+                      final product = products[prodIndex];
+                      final currentCount = productCounts[product] ?? 0;
+
                       return ProductCard(
                         product: product,
-                        onPriceChanged: (double value) {
-                          final price =
-                              double.tryParse(product.price ?? '0') ?? 0;
-                          final count =
-                              (price == 0) ? 0 : (value / price).round();
-                          if (count == 0) {
+                        count: currentCount, // ✅ synced with parent
+                        onCountChanged: (newCount) {
+                          if (newCount == 0) {
                             productCounts.remove(product);
                           } else {
-                            productCounts[product] = count;
+                            productCounts[product] = newCount;
                           }
+
                           _updateTotalPrice();
+                          setState(() {}); // rebuild UI
                         },
                       );
                     },

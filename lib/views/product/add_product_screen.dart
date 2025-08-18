@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/services.dart';
 import 'package:uxb/utils/helpers/pick_image_util.dart';
 import 'package:uxb/viewmodels/get_category_controller.dart';
 import 'package:uxb/widgets/custom_appBar.dart';
@@ -166,52 +167,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
       ),
     );
   }
-
-  // Widget _buildImagePicker() {
-  //   return GestureDetector(
-  //     onTap: _pickImage,
-  //     child: Container(
-  //       height: 150,
-  //       width: double.infinity,
-  //       decoration: BoxDecoration(
-  //         border: Border.all(color: AppColors.lightGrey),
-  //         borderRadius: BorderRadius.circular(8),
-  //       ),
-  //       child:
-  //           _imageFile == null
-  //               ? Column(
-  //                 mainAxisAlignment: MainAxisAlignment.center,
-  //                 children: const [
-  //                   Icon(
-  //                     Icons.cloud_upload,
-  //                     color: AppColors.primary,
-  //                     size: 28,
-  //                   ),
-  //                   SizedBox(height: 6),
-  //                   Text(
-  //                     "Upload Product Image",
-  //                     style: TextStyle(color: AppColors.primary),
-  //                   ),
-  //               const SizedBox(height: 4),
-  //               const Text(
-  //                 "Please avoid uploading images larger than 2MB",
-  //                 style: TextStyle(
-  //                   fontSize: 12,
-  //                   color: Colors.redAccent,
-  //                 ),)
-  //                 ],
-  //               )
-  //               : ClipRRect(
-  //                 borderRadius: BorderRadius.circular(8),
-  //                 child: Image.file(
-  //                   _imageFile!,
-  //                   fit: BoxFit.cover,
-  //                   width: double.infinity,
-  //                 ),
-  //               ),
-  //     ),
-  //   );
-  // }
   Widget _buildImagePicker() {
     return CustomImagePicker(
       label: 'Upload Product Image',
@@ -262,7 +217,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
       ),
     );
   }
-
   Widget _buildUnitField() {
     return Obx(() {
       return Column(
@@ -274,7 +228,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
             hintText: itemUnits.isEmpty ? "No items available" : "Select Unit",
             selectedValue: selectedUnit,
             items: itemUnits.toList(),
-            errorText: unitError,
+            errorText: unitError, // ✅ pass error only here
             onChanged: (value) {
               selectedUnit.value = value;
               isCustomUnit.value = value == "Add Unit";
@@ -284,8 +238,9 @@ class _AddProductScreenState extends State<AddProductScreen> {
             const SizedBox(height: 8),
             TextField(
               controller: customUnitController,
+              inputFormatters: [LengthLimitingTextInputFormatter(5)],
               decoration: InputDecoration(
-                hintText: "Enter custom unit",
+                hintText: "Enter custom unit (max 5 chars)",
                 hintStyle: const TextStyle(color: AppColors.hintTextGrey),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 12),
                 border: OutlineInputBorder(
@@ -295,14 +250,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
               ),
             )
           ],
-          if (unitError.value.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 4, left: 8),
-              child: Text(
-                unitError.value,
-                style: const TextStyle(color: AppColors.alertRed, fontSize: 12),
-              ),
-            ),
         ],
       );
     });
@@ -316,25 +263,17 @@ class _AddProductScreenState extends State<AddProductScreen> {
           Text(label, style: const TextStyle(fontSize: 16)),
           const SizedBox(height: 5),
           CustomDropdownField(
-            hintText:
-                categoryController.categoryList.isEmpty
-                    ? "First add category"
-                    : hint,
+            hintText: categoryController.categoryList.isEmpty
+                ? "First add category"
+                : hint,
             selectedValue: selectedCategoryName,
             items: categoryMap.keys.toList(),
-            errorText: categoryError,
+            errorText: categoryError, // ✅ only here
             onChanged: (value) => selectedCategoryName.value = value,
           ),
-          if (categoryError.value.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 4, left: 8),
-              child: Text(
-                categoryError.value,
-                style: const TextStyle(color: AppColors.alertRed, fontSize: 12),
-              ),
-            ),
         ],
       );
     });
   }
+
 }
