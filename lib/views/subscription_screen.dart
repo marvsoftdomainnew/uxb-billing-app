@@ -279,7 +279,7 @@ class SubscriptionCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Validity period: ${sub.duration ?? 'N/A'} Months",
+                "Validity period: ${sub.duration ?? 'N/A'} Years",
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 14,

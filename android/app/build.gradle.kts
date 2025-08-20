@@ -31,8 +31,8 @@ android {
         applicationId = "com.uxb.uxbuser"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
-        versionCode = 3
-        versionName = "1.0.1"
+        versionCode = flutter.versionCode.toInt()
+        versionName = flutter.versionName
     }
 
     signingConfigs {

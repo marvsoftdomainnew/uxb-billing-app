@@ -1,3 +1,5 @@
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:in_app_update/in_app_update.dart';
 import 'package:uxb/viewmodels/logout_controller.dart';
 import 'package:uxb/views/dashboard/home/widget/dashboard_item_widget.dart';
 import 'package:flutter/material.dart';
@@ -26,7 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final GetOrderController getOrderController = Get.put(GetOrderController());
   final GetDashboardControllar _getDashboardControllar = Get.put(GetDashboardControllar());
   late LogoutController _logout = Get.put(LogoutController());
-
+  GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey();
   UserModel? user;
   @override
   void initState() {
@@ -41,12 +43,62 @@ class _HomeScreenState extends State<HomeScreen> {
       return;
     }
     await _getDashboardControllar.getDashboardCont();
-    getOrderController.getOrders();
+    await getOrderController.getOrders();
+    await checkForUpdate();
   }
-  // void _logoutAndNavigateToLogin() async {
-  //   await Future.delayed(const Duration(milliseconds: 500));
-  //   _logout.logoutUser();
-  // }
+
+  Future<void> checkForUpdate() async {
+    try {
+      final info = await InAppUpdate.checkForUpdate();
+
+      if (info.updateAvailability == UpdateAvailability.updateAvailable) {
+        if (info.flexibleUpdateAllowed) {
+          await startFlexibleUpdate();
+        } else if (info.immediateUpdateAllowed) {
+          await startImmediateUpdate();
+        }
+      }
+    } catch (e, st) {
+      debugPrint('Update check failed: $e\n$st');
+      _showToast('Unable to check for updates. Please try again later.');
+    }
+  }
+
+  Future<void> startFlexibleUpdate() async {
+    try {
+      final result = await InAppUpdate.startFlexibleUpdate();
+
+      if (result == AppUpdateResult.success) {
+        await InAppUpdate.completeFlexibleUpdate();
+        _showToast('Update downloaded. Restart the app to apply changes.');
+      } else {
+        _showToast('Update cancelled or failed.');
+      }
+    } catch (e, st) {
+      _showToast('Flexible update failed. Please try again later.');
+    }
+  }
+
+  Future<void> startImmediateUpdate() async {
+    try {
+      final result = await InAppUpdate.performImmediateUpdate();
+      if (result != AppUpdateResult.success) {
+        _showToast('Immediate update was not successful.');
+      }
+    } catch (e, st) {
+      _showToast('Immediate update failed. Please try again later.');
+    }
+  }
+
+  void _showToast(String message) {
+    Fluttertoast.showToast(
+      msg: message,
+      toastLength: Toast.LENGTH_SHORT,
+      gravity: ToastGravity.BOTTOM,
+    );
+  }
+
+
   void _showTrialEndedDialog() {
     showGeneralDialog(
       context: context,
@@ -176,6 +228,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final List<DashboardItem> remainingItems = items.sublist(1);
 
     return Scaffold(
+      key: _scaffoldKey,
       body: SafeArea(
         child: Obx(() {
           final profile = _profileControllar.userProfile.value;
@@ -337,91 +390,6 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
     );
-
-
-    // return Padding(
-    //   padding: const EdgeInsets.symmetric(horizontal: 16.0),
-    //   child: Container(
-    //     margin: const EdgeInsets.only(top: 16),
-    //     padding: EdgeInsets.all(screenWidth * 0.04),
-    //     decoration: BoxDecoration(
-    //       gradient: const LinearGradient(
-    //         colors: [Colors.indigo, Colors.purple],
-    //         begin: Alignment.topLeft,
-    //         end: Alignment.bottomRight,
-    //       ),
-    //       borderRadius: BorderRadius.circular(16),
-    //       boxShadow: const [
-    //         BoxShadow(
-    //           color: Colors.black12,
-    //           blurRadius: 10,
-    //           offset: Offset(0, 4),
-    //         )
-    //       ],
-    //     ),
-    //     child: Column(
-    //       crossAxisAlignment: CrossAxisAlignment.start,
-    //       children: [
-    //         /// Row: Icon + Title
-    //         Row(
-    //           crossAxisAlignment: CrossAxisAlignment.center,
-    //           children: [
-    //             Icon(Icons.warning_amber_rounded, color: Colors.white, size: iconSize),
-    //             const SizedBox(width: 12),
-    //             Text(
-    //               "Subscription",
-    //               style: TextStyle(
-    //                 color: Colors.white,
-    //                 fontSize: titleFontSize,
-    //                 fontWeight: FontWeight.bold,
-    //               ),
-    //             ),
-    //           ],
-    //         ),
-    //
-    //         const SizedBox(height: 8),
-    //
-    //         /// Description
-    //         Text(
-    //           "Your subscription plan has pending. Please subscribe to continue using premium features.",
-    //           style: TextStyle(
-    //             color: Colors.white70,
-    //             fontSize: bodyFontSize,
-    //           ),
-    //           maxLines: 4,
-    //         ),
-    //         const SizedBox(height: 8),
-    //
-    //         /// Subscribe Button aligned to right
-    //         Align(
-    //           alignment: Alignment.centerLeft,
-    //           child: SizedBox(
-    //             height: buttonHeight,
-    //             child: ElevatedButton(
-    //               onPressed: () {
-    //                 _launchURL("https://uxbill.com/");
-    //               },
-    //               style: ElevatedButton.styleFrom(
-    //                 backgroundColor: Colors.white,
-    //                 foregroundColor: Colors.purple,
-    //                 shape: RoundedRectangleBorder(
-    //                   borderRadius: BorderRadius.circular(12),
-    //                 ),
-    //                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-    //               ),
-    //               child: Text(
-    //                 "Subscribe",
-    //                 style: TextStyle(fontSize: buttonFontSize),
-    //                 textAlign: TextAlign.center,
-    //               ),
-    //             ),
-    //           ),
-    //         ),
-    //       ],
-    //     ),
-    //   ),
-    // );
-
   }
 
 
