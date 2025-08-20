@@ -8,15 +8,14 @@ import '../utils/snackbar_util.dart';
 import '../viewmodels/logout_controller.dart';
 
 class LoggingInterceptor extends Interceptor {
+  static bool isLoggingOut = false;
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     appLog("📤 REQUEST → ${options.method} ${options.uri}");
     appLog("🔸 Headers: ${options.headers}");
     if (options.data is FormData) {
       final formData = options.data as FormData;
-
       final fields = formData.fields.map((e) => "${e.key}: ${e.value}").join(', ');
-
       appLog("🔸 Form Fields: {$fields}");
     } else {
       appLog("🔸 Data: ${options.data}");
@@ -51,16 +50,22 @@ class LoggingInterceptor extends Interceptor {
         SnackbarUtil.showError("Validation Error", message);
       }
     } else if (statusCode == 401) {
-      final message = data?['message'] ?? 'Unauthorized access';
-      appLog("🚫 401 Error Message: $message");
-      SnackbarUtil.showError("Unauthorized", message);
-      try {
-        final prefs = await SharedPreferencesService.getInstance();
-        await prefs.clear();
-        Get.offAllNamed(AppRoutes.login);
-      } catch (e) {
-        appLog("⚠️ LogoutController not found: $e");
+      if (!isLoggingOut) {
+        isLoggingOut = true;
+        final message = data?['message'] ?? 'Unauthorized access';
+        appLog("🚫 401 Error Message: $message");
+        SnackbarUtil.showError("Unauthorized", message);
+        try {
+          final prefs = await SharedPreferencesService.getInstance();
+          await prefs.clear();
+          await Get.offAllNamed(AppRoutes.login);
+        } catch (e) {
+          appLog("⚠️ Logout failed: $e");
+        } finally {
+          isLoggingOut = false;
+        }
       }
+      return;
     } else if (statusCode == 403) {
       final message = data?['message'] ?? 'Forbidden access';
       SnackbarUtil.showError("Forbidden", message);
@@ -71,7 +76,6 @@ class LoggingInterceptor extends Interceptor {
       final message = data?['message'] ?? 'Server error. Please try again later.';
       SnackbarUtil.showError("Server Error", message);
     } else {
-      // Fallback for other unhandled errors
       final message = data?['message'] ?? err.message ?? 'Something went wrong';
       SnackbarUtil.showError("Error", message);
     }
@@ -79,7 +83,4 @@ class LoggingInterceptor extends Interceptor {
     appLog("📦 Error Response: ${response?.data}");
     super.onError(err, handler);
   }
-
-
-
 }

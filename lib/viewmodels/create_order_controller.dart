@@ -1,3 +1,4 @@
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:uxb/models/requests/create_order_request.dart';
 import 'package:uxb/roots/routes.dart';
 import 'package:flutter/material.dart';
@@ -53,7 +54,7 @@ class CreateOrderController extends GetxController {
             final kotRequest = KotRequest(isKot: true);
             final success = await kotController.kotStatusCont(kotRequest, orderId);
             if (success) {
-              SnackbarUtil.showSuccess("Success", "KOT generated successfully.");
+              Fluttertoast.showToast(msg: "KOT generated successfully");
             }
           }else if (fromButton == 'BillButton') {
             Get.toNamed(AppRoutes.orderSummaryScreen, arguments: {'orderId': orderId, 'fromButton': fromButton},);

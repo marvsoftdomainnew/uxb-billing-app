@@ -10,6 +10,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as path;
+import '../utils/snackbar_util.dart';
 import '../viewmodels/update_profile_controller.dart';
 
 class CompleteProfileScreen extends StatefulWidget {
@@ -124,9 +125,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
           }
         });
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Failed to compress image.")),
-        );
+        SnackbarUtil.showError("Error", "Failed to compress image.");
       }
     }
   }

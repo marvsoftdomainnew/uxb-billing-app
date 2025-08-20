@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -289,9 +290,7 @@ class _GSTReportScreenState extends State<GSTReportScreen> {
 
   Future<void> _pickToDate() async {
     if (fromDate == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Please select From Date first")),
-      );
+     Fluttertoast.showToast(msg: "Please select From Date first");
       return;
     }
 

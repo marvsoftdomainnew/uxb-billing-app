@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:math';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:uxb/roots/routes.dart';
 import 'package:uxb/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
@@ -54,12 +55,11 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     final verified = await _verifyPaymentController.verifyPaymentCont(verifyRequest, internalOrderId);
 
     if (verified) {
-      SnackbarUtil.showSuccess("Payment", "Your subscription is now active.");
+      Fluttertoast.showToast(msg: "Your subscription is now active");
       Get.offAllNamed(AppRoutes.dashboard);
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("⚠️ Payment verification failed")),
-      );
+      Fluttertoast.showToast(msg: "Payment verification failed");
+
     }
   }
 

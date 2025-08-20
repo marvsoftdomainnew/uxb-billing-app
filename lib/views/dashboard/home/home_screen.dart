@@ -1,4 +1,3 @@
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:in_app_update/in_app_update.dart';
 import 'package:uxb/viewmodels/logout_controller.dart';
 import 'package:uxb/views/dashboard/home/widget/dashboard_item_widget.dart';
@@ -60,7 +59,6 @@ class _HomeScreenState extends State<HomeScreen> {
       }
     } catch (e, st) {
       debugPrint('Update check failed: $e\n$st');
-      _showToast('Unable to check for updates. Please try again later.');
     }
   }
 
@@ -70,34 +68,20 @@ class _HomeScreenState extends State<HomeScreen> {
 
       if (result == AppUpdateResult.success) {
         await InAppUpdate.completeFlexibleUpdate();
-        _showToast('Update downloaded. Restart the app to apply changes.');
-      } else {
-        _showToast('Update cancelled or failed.');
       }
+
     } catch (e, st) {
-      _showToast('Flexible update failed. Please try again later.');
+      debugPrint('Flexible update failed: $e\n$st');
     }
   }
 
   Future<void> startImmediateUpdate() async {
     try {
-      final result = await InAppUpdate.performImmediateUpdate();
-      if (result != AppUpdateResult.success) {
-        _showToast('Immediate update was not successful.');
-      }
+      await InAppUpdate.performImmediateUpdate();
     } catch (e, st) {
-      _showToast('Immediate update failed. Please try again later.');
+      debugPrint('Immediate update failed: $e\n$st');
     }
   }
-
-  void _showToast(String message) {
-    Fluttertoast.showToast(
-      msg: message,
-      toastLength: Toast.LENGTH_SHORT,
-      gravity: ToastGravity.BOTTOM,
-    );
-  }
-
 
   void _showTrialEndedDialog() {
     showGeneralDialog(

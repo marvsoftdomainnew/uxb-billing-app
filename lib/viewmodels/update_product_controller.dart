@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:uxb/repositorys/update_product_repo.dart';
 import 'package:uxb/utils/snackbar_util.dart';
 import 'package:get/get.dart';
@@ -31,7 +32,7 @@ class UpdateProductController extends GetxController {
       print('response.message: ${response.message}');
       if (response.status == true) {
         await ItemUnitManager.addCustomUnit(unit);
-        SnackbarUtil.showSuccess("Success", response.message ?? "Product update successfully",);
+        Fluttertoast.showToast(msg: "Product update successfully");
         return true;
       } else {
         SnackbarUtil.showError("Error", response.message ?? "Unknown error");

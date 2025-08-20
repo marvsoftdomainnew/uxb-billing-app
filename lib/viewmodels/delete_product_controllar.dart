@@ -1,3 +1,4 @@
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:uxb/repositorys/delete_product_repository.dart';
 import 'package:get/get.dart';
 import '../utils/snackbar_util.dart';
@@ -11,10 +12,7 @@ class DeleteProductControllar extends GetxController {
       isLoading.value = true;
       final response = await _repository.deleteProduct(id);
       if (response.status == true) {
-        SnackbarUtil.showSuccess(
-          "Success",
-          response.message ?? "Product deleted successfully.",
-        );
+    Fluttertoast.showToast(msg: "Product deleted successfully");
       } else {
         SnackbarUtil.showError(
           "error",

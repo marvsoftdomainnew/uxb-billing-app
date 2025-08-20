@@ -42,8 +42,6 @@ class OtpVerificationController extends GetxController {
           await prefs.setBool(AppKeys.isProfile, true);
           Get.offAllNamed(AppRoutes.dashboard);
         }
-
-        SnackbarUtil.showSuccess("Success", response.message ?? "OTP verified successfully");
       } else {
         SnackbarUtil.showError("Error", response.message ?? "OTP verification failed");
       }

@@ -1,3 +1,4 @@
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:uxb/roots/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -41,9 +42,7 @@ class _OrderScreenState extends State<OrderScreen> {
 
   Future<void> _pickToDate() async {
     if (fromDate == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Please select From Date first")),
-      );
+     Fluttertoast.showToast(msg: "Please select From Date first");
       return;
     }
 

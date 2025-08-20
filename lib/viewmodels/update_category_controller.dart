@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:uxb/repositorys/update_category_repo.dart';
 import 'package:uxb/utils/snackbar_util.dart';
 import 'package:get/get.dart';
@@ -22,7 +23,7 @@ class UpdateCategoryController extends GetxController {
       );
 
       if (response.status == true) {
-        SnackbarUtil.showSuccess("Success", response.message ?? "Category updated",);
+        Fluttertoast.showToast(msg: "Category updated");
         return true;
       } else {
         SnackbarUtil.showError("Update Failed", response.message ?? "Unknown error",);

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import '../../constants/app_colors.dart';
 import '../../models/responses/item_report_response.dart';
-import '../../viewmodels/get_order_controller.dart';
 import '../../viewmodels/item_report_controller.dart';
 
 class ItemReportScreen extends StatefulWidget {
@@ -236,9 +236,7 @@ class _ItemReportScreenState extends State<ItemReportScreen> {
 
   Future<void> _pickToDate() async {
     if (fromDate == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Please select From Date first")),
-      );
+      Fluttertoast.showToast(msg: "Please select From Date first");
       return;
     }
     final picked = await showDatePicker(

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:uxb/repositorys/update_profile_repository.dart';
 import 'package:uxb/utils/snackbar_util.dart';
 import 'package:get/get.dart';
@@ -41,7 +42,7 @@ class UpdateProfileController extends GetxController {
         final data = response.data!;
         final prefs = await SharedPreferencesService.getInstance();
         await prefs.setBool(AppKeys.isProfile, true);
-        SnackbarUtil.showSuccess("Success",response.message ?? "Profile updated successfully",);
+        Fluttertoast.showToast(msg: "Profile updated successfully");
         if (fromEditProfile) {
           final String userJson = jsonEncode(data.toJson());
           await prefs.setString(AppKeys.userData, userJson);

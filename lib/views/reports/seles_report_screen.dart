@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
-
 import '../../constants/app_colors.dart';
 import '../../viewmodels/get_order_controller.dart';
 
@@ -63,9 +63,7 @@ class _SalesReportScreenNewState extends State<SalesReportScreenNew> {
 
   Future<void> _pickToDate() async {
     if (fromDate == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Please select From Date first")),
-      );
+      Fluttertoast.showToast(msg: "Please select From Date first");
       return;
     }
 
