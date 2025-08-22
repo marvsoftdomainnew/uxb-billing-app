@@ -10,14 +10,20 @@ class CustomImagePicker extends StatelessWidget {
   final double height;
   final void Function(File file) onImagePicked;
   final String label;
+  final double? imageSize;
+  final double? fontLabelSize;
+  final double? fontTextSize;
 
   const CustomImagePicker({
     super.key,
     required this.localImageFile,
     required this.onImagePicked,
     this.networkImagePath,
-    this.height = 150,
+    this.height = 130,
     required this.label,
+    this.imageSize,
+    this.fontLabelSize,
+    this.fontTextSize
   });
 
   @override
@@ -61,14 +67,13 @@ class CustomImagePicker extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.cloud_upload, color: AppColors.primary, size: 28),
+            Icon(Icons.cloud_upload, color: AppColors.primary, size:  imageSize ?? 28 ),
             const SizedBox(height: 6),
-            Text(label, style: const TextStyle(color: AppColors.primary)),
+            Text(label, style: TextStyle(color: AppColors.primary,fontSize: fontLabelSize ?? 12)),
             const SizedBox(height: 4),
-            const Text(
-              "Please avoid uploading images larger than 2MB",
-              style: TextStyle(fontSize: 12,),
-            ),
+             Text("Please avoid uploading images larger than 2MB",
+               style: TextStyle(fontSize: fontTextSize ?? 10,),
+               textAlign: TextAlign.center,),
           ],
         ),
       );

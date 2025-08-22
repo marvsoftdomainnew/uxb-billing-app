@@ -12,6 +12,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as path;
 import '../utils/snackbar_util.dart';
 import '../viewmodels/update_profile_controller.dart';
+import '../widgets/custom_image_picker.dart';
 
 class CompleteProfileScreen extends StatefulWidget {
   const CompleteProfileScreen({super.key});
@@ -35,142 +36,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
   final TextEditingController _pincodeController = TextEditingController();
   final TextEditingController _addressController = TextEditingController();
 
-
-  Widget _buildImagePicker(String label, File? imageFile, VoidCallback onTap, {double? height}) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        height: height ?? 150,
-        width: double.infinity,
-        margin: const EdgeInsets.only(bottom: 12),
-        decoration: BoxDecoration(
-          border: Border.all(color: AppColors.lightGrey),
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: imageFile == null
-            ? Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.cloud_upload, color: AppColors.primary, size: 24),
-            SizedBox(height: 6),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0),
-              child: Text("Upload $label", style: TextStyle(color: AppColors.primary,fontSize: 10)),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
-              child: Text(
-                "Please avoid images larger than 2MB",
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 8,),
-              ),
-            ),
-          ],
-        )
-            : ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: Image.file(
-            imageFile,
-            fit: BoxFit.cover,
-            width: double.infinity,
-          ),
-        ),
-      ),
-    );
-  }
-
-
-  Future<void> _pickImage({required bool isShopImage}) async {
-    final pickedFile = await showDialog<XFile?>(
-      context: context,
-      builder:
-          (context) => AlertDialog(
-            title: const Text("Upload Image"),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ListTile(
-                  leading: const Icon(Icons.camera_alt),
-                  title: const Text('Take a picture'),
-                  onTap:
-                      () async => Navigator.pop(
-                        context,
-                        await picker.pickImage(source: ImageSource.camera),
-                      ),
-                ),
-                ListTile(
-                  leading: const Icon(Icons.photo_library),
-                  title: const Text('Pick from gallery'),
-                  onTap:
-                      () async => Navigator.pop(
-                        context,
-                        await picker.pickImage(source: ImageSource.gallery),
-                      ),
-                ),
-              ],
-            ),
-          ),
-    );
-
-    if (pickedFile != null) {
-      File file = File(pickedFile.path);
-      final compressedFile = await _compressImage(file);
-
-      if (compressedFile != null) {
-        setState(() {
-          if (isShopImage) {
-            _shopImage = compressedFile;
-          } else {
-            _logoImage = compressedFile;
-          }
-        });
-      } else {
-        SnackbarUtil.showError("Error", "Failed to compress image.");
-      }
-    }
-  }
-
-  Future<File?> _compressImage(File file) async {
-    final dir = await getTemporaryDirectory();
-    final targetPath = path.join(
-      dir.path,
-      "compressed_${DateTime.now().millisecondsSinceEpoch}.jpg",
-    );
-
-    XFile? xResult = await FlutterImageCompress.compressAndGetFile(
-      file.absolute.path,
-      targetPath,
-      quality: 70,
-      minWidth: 800,
-      minHeight: 800,
-      format: CompressFormat.jpeg,
-    );
-
-    File? result = xResult != null ? File(xResult.path) : null;
-
-    if (result != null && await result.length() <= 300 * 1024) {
-      return result;
-    }
-
-    int quality = 60;
-    while (result != null &&
-        await result.length() > 300 * 1024 &&
-        quality > 10) {
-      xResult = await FlutterImageCompress.compressAndGetFile(
-        file.absolute.path,
-        targetPath,
-        quality: quality,
-        minWidth: 800,
-        minHeight: 800,
-        format: CompressFormat.jpeg,
-      );
-      result = xResult != null ? File(xResult.path) : null;
-      quality -= 10;
-    }
-
-    return result;
-  }
-
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -193,28 +58,30 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                   key: _formKey,
                   child: Column(
                     children: [
-                      // Image pickers
                       Row(
                         children: [
                           Expanded(
                             child: _buildImagePicker(
-                              "Shop Image",
-                              _shopImage,
-                                  () => _pickImage(isShopImage: true),
-                              height: imagePickerHeight,
+                              height:imagePickerHeight,
+                              label: "Shop Image",
+                              imageSize: 24,
+                              file: _shopImage,
+                              onPicked: (f) => _shopImage = f,
                             ),
                           ),
-                          SizedBox(width: 10),
+                          const SizedBox(width: 10),
                           Expanded(
                             child: _buildImagePicker(
-                              "Business Logo",
-                              _logoImage,
-                                  () => _pickImage(isShopImage: false),
-                              height: imagePickerHeight,
+                              height:imagePickerHeight,
+                              imageSize: 24,
+                              label: "Business Logo",
+                              file: _logoImage,
+                              onPicked: (f) => _logoImage = f,
                             ),
                           ),
                         ],
                       ),
+
                       _buildTextField("Name", _nameController,
                           validator: _requiredValidator,
                           icon: Icons.person,
@@ -331,6 +198,26 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     );
   }
 
+  Widget _buildImagePicker({
+    required String label,
+    required File? file,
+    required Function(File) onPicked,
+    required double imageSize, required double height,
+  }) {
+    return CustomImagePicker(
+      height: height,
+      label: label,
+      imageSize: imageSize,
+      fontLabelSize:10,
+      fontTextSize:8,
+      localImageFile: file,
+      onImagePicked: (pickedFile) {
+        setState(() {
+          onPicked(pickedFile);
+        });
+      },
+    );
+  }
 
   String? _requiredValidator(String? value) {
     if (value == null || value.trim().isEmpty) {
