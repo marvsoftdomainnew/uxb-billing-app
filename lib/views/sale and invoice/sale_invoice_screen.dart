@@ -338,88 +338,11 @@ class _SaleInvoiceScreenState extends State<SaleInvoiceScreen> {
             });
           },
           )
-          // ElevatedButton(
-          //   onPressed: () {
-          //     _selectedIndexController.changeTab(2);
-          //     Future.delayed(const Duration(milliseconds: 300), () {
-          //       Navigator.of(context).pop();
-          //     });
-          //   },
-          //   child: const Text('Add Category'),
-          // ),
         ],
       ),
     );
   }
-
-  // Widget _buildCategoryPanel(List<CategoryModel> categories) {
-  //   return SizedBox(
-  //     height: 90,
-  //     child: ListView.builder(
-  //       scrollDirection: Axis.horizontal,
-  //       itemCount: categories.length,
-  //       padding: const EdgeInsets.symmetric(horizontal: 4),
-  //       itemBuilder: (context, index) {
-  //         final category = categories[index];
-  //         final isSelected = selectedIndex == index;
-  //         return GestureDetector(
-  //           onTap: () {
-  //             scrollToCategory(index);
-  //           },
-  //           child: Container(
-  //             width: 80,
-  //             margin: const EdgeInsets.only(right: 5),
-  //             decoration: BoxDecoration(
-  //               borderRadius: BorderRadius.circular(8),
-  //               color:
-  //               isSelected
-  //                   ? AppColors.primary.withOpacity(0.1)
-  //                   : Colors.transparent,
-  //               border: Border.all(
-  //                 color: isSelected ? AppColors.primary : Colors.grey.shade300,
-  //                 width: 1.5,
-  //               ),
-  //             ),
-  //             padding: const EdgeInsets.all(3),
-  //             child: Column(
-  //               mainAxisAlignment: MainAxisAlignment.center,
-  //               children: [
-  //                 CircleAvatar(
-  //                   radius: 24,
-  //                   backgroundColor: Colors.grey.shade200,
-  //                   backgroundImage: category.image != null && category.image!.isNotEmpty
-  //                       ? NetworkImage(
-  //                     '${ApiConstants.ImageBaseUrl}/${category.image}',
-  //                   )
-  //                       : const AssetImage(
-  //                     "assets/images/placeholder.png",
-  //                   ) as ImageProvider,
-  //                 ),
-  //                 const SizedBox(height: 6),
-  //                 SizedBox(
-  //                   width: 68,
-  //                   child: FittedBox(
-  //                     fit: BoxFit.scaleDown,
-  //                     child: Text(
-  //                       "${category.name ?? ''} (${category.productCount ?? 0})",
-  //                       textAlign: TextAlign.center,
-  //                       maxLines: 2,
-  //                       style: TextStyle(
-  //                         fontSize: 12,
-  //                         fontWeight: FontWeight.w500,
-  //                         color: isSelected ? AppColors.primary : Colors.black,
-  //                       ),
-  //                     ),
-  //                   ),
-  //                 ),
-  //               ],
-  //             ),
-  //           ),
-  //         );
-  //       },
-  //     ),
-  //   );
-  // }
+  
   Widget _buildCategoryPanel(List<CategoryModel> categories) {
     final screenWidth = MediaQuery.of(context).size.width;
 
