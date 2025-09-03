@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:core';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:uxb/roots/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bluetooth_printer/flutter_bluetooth_printer_library.dart';
@@ -181,6 +182,7 @@ class PrinterService {
       keepConnected: true,
       addFeeds: addFeeds,
     );
+    Fluttertoast.showToast(msg: "Printed successfully");
     Get.offAllNamed(AppRoutes.dashboard) ;
   }
 

@@ -13,6 +13,7 @@ import '../../constants/api_constants.dart';
 import '../../constants/app_colors.dart';
 import '../../constants/app_keys.dart';
 import '../../models/responses/get_product_response.dart';
+import '../../roots/routes.dart';
 import '../../services/sharedpreferences_service.dart';
 import '../../utils/bluetooth_utils.dart';
 import '../../viewmodels/payment_method_controller.dart';
@@ -187,96 +188,58 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                       ],
                     ),
 
+                    CustomButton(
+                      text: "Proceed",
+                      onTap: () async {
+                        if (_isAppActive == 0) {
+                          _showSubscriptionDialog(context);
+                          return;
+                        }
+                        try {
+                          final orderId = _findOrderController.currentOrderId.value;
 
-              CustomButton(
-              text: _isPrinting ? "Preparing..." : "Print",
-                onTap: _isPrinting
-                    ? null
-                    : () async {
-                  setState(() => _isPrinting = true);
+                          // 1️⃣ Speak the amount
+                          await _speakAmount(_findOrderController.finalAmount);
 
-                  try {
-                    if (_isAppActive == 0) {
-                      _showSubscriptionDialog(context);
-                      return;
-                    }
+                          // 2️⃣ Complete the order
+                          await _completeOrderControllar.completeOrderCont(
+                            _paymentMethodController.selectedPaymentMethod.toLowerCase(),
+                            orderId,
+                          );
+                          // 3️⃣ Show confirmation popup for printing
+                          await showDialog<bool>(
+                            context: context,
+                            barrierDismissible: false, // prevents tap outside dismiss
+                            builder: (_) => WillPopScope(
+                              onWillPop: () async {
+                                Get.offAllNamed(AppRoutes.dashboard);
+                                return false; // Prevents dialog from auto-closing
+                              },
+                              child: AlertDialog(
+                                title: const Text("Print Receipt"),
+                                content: const Text("Do you want to print the receipt?"),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () => Get.offAllNamed(AppRoutes.dashboard),
+                                    child: const Text("Cancel"),
+                                  ),
+                                  TextButton(
+                                    onPressed: () async {
+                                      await _startPrinting(context);
+                                    },
+                                    child: const Text("Print"),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        } catch (e) {
+                          Fluttertoast.showToast(msg: "Error: $e");
+                        }
+                      },
+                      width: 180,
+                    ),
 
-                    await _speakAmount(_findOrderController.finalAmount);
-
-                    final now = DateTime.now();
-                    final formattedDate = "${now.day.toString().padLeft(2, '0')}-${now.month.toString().padLeft(2, '0')}-${now.year}";
-                    final formattedTime = TimeOfDay.fromDateTime(now).format(context);
-                    final orderId = _findOrderController.currentOrderId.value;
-
-                    final prefs = await SharedPreferencesService.getInstance();
-                    final logoPath = prefs.getString(AppKeys.logoKey);
-                    final shopName = prefs.getString(AppKeys.shopnameKey) ?? "My Shop";
-                    final address = prefs.getString(AppKeys.address) ?? "";
-                    final logoUrl = (logoPath != null && logoPath.isNotEmpty)
-                        ? '${ApiConstants.ImageBaseUrl}/$logoPath'
-                        : null;
-
-                    final isReady = await BluetoothUtils.preparePrinterConnection(context);
-                    if (!isReady) {
-                      Fluttertoast.showToast(msg: "Printer connection failed.");
-                      return;
-                    }
-
-                    if (fromBillButton) {
-                      Map<Product, int> productCounts = {
-                        for (var item in _findOrderController.productDetails)
-                          Product(
-                            id: item['itemId'],
-                            name: item['name'],
-                            price: item['amount'].toString(),
-                          ): item['quantity'].value,
-                      };
-                      final customerMobile = _findOrderController.orderData.value?.customerMobile ?? "N/A";
-
-                      await PrinterService.printBill(
-                        context,
-                        productCounts,
-                        formattedDate,
-                        formattedTime,
-                        _findOrderController,
-                        shopName: shopName,
-                        address: address,
-                        logoUrl: logoUrl,
-                        customerMobile: customerMobile,
-                      );
-                    } else {
-                      final customerName = _findOrderController.orderData.value?.customerName ?? "N/A";
-                      final customerMobile = _findOrderController.orderData.value?.customerMobile ?? "N/A";
-
-                      await PrinterService.printTextInvoice(
-                        context: context,
-                        products: products,
-                        orderId: orderId,
-                        customerName: customerName,
-                        customerMobile: customerMobile,
-                        date: formattedDate,
-                        time: formattedTime,
-                        controller: _findOrderController,
-                        shopName: shopName,
-                        address: address,
-                        logoUrl: logoUrl,
-                      );
-                    }
-
-                    await _completeOrderControllar.completeOrderCont(
-                      _paymentMethodController.selectedPaymentMethod.toLowerCase(),
-                      orderId,
-                    );
-
-                    Fluttertoast.showToast(msg: "Printed successfully");
-                  } catch (e) {
-                    Fluttertoast.showToast(msg: "Error during print: $e");
-                  } finally {
-                    setState(() => _isPrinting = false);
-                  }
-                },
-                width: 180,
-              )
                   ],
                 ),
               ),
@@ -286,6 +249,79 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
       ),
     );
   }
+  Future<void> _startPrinting(BuildContext context) async {
+    if (_isPrinting) return;
+
+    setState(() => _isPrinting = true);
+
+    try {
+      final now = DateTime.now();
+      final formattedDate = "${now.day.toString().padLeft(2, '0')}-${now.month.toString().padLeft(2, '0')}-${now.year}";
+      final formattedTime = TimeOfDay.fromDateTime(now).format(context);
+      final orderId = _findOrderController.currentOrderId.value;
+
+      final prefs = await SharedPreferencesService.getInstance();
+      final logoPath = prefs.getString(AppKeys.logoKey);
+      final shopName = prefs.getString(AppKeys.shopnameKey) ?? "My Shop";
+      final address = prefs.getString(AppKeys.address) ?? "";
+      final logoUrl = (logoPath != null && logoPath.isNotEmpty)
+          ? '${ApiConstants.ImageBaseUrl}/$logoPath'
+          : null;
+
+      final isReady = await BluetoothUtils.preparePrinterConnection(context);
+      if (!isReady) {
+        return;
+      }
+
+      final products = _findOrderController.productDetails;
+
+            if (fromBillButton) {
+              Map<Product, int> productCounts = {
+                for (var item in _findOrderController.productDetails)
+                  Product(
+                    id: item['itemId'],
+                    name: item['name'],
+                    price: item['amount'].toString(),
+                  ): item['quantity'].value,
+              };
+              final customerMobile = _findOrderController.orderData.value?.customerMobile ?? "N/A";
+
+              await PrinterService.printBill(
+                context,
+                productCounts,
+                formattedDate,
+                formattedTime,
+                _findOrderController,
+                shopName: shopName,
+                address: address,
+                logoUrl: logoUrl,
+                customerMobile: customerMobile,
+              );
+            } else {
+              final customerName = _findOrderController.orderData.value?.customerName ?? "N/A";
+              final customerMobile = _findOrderController.orderData.value?.customerMobile ?? "N/A";
+
+              await PrinterService.printTextInvoice(
+                context: context,
+                products: products,
+                orderId: orderId,
+                customerName: customerName,
+                customerMobile: customerMobile,
+                date: formattedDate,
+                time: formattedTime,
+                controller: _findOrderController,
+                shopName: shopName,
+                address: address,
+                logoUrl: logoUrl,
+              );
+            }
+    } catch (e) {
+      Fluttertoast.showToast(msg: "Error during print: $e");
+    } finally {
+      setState(() => _isPrinting = false);
+    }
+  }
+
   void _showSubscriptionDialog(BuildContext context) {
     showDialog(
       context: context,

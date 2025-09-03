@@ -150,7 +150,7 @@ class _ItemReportScreenState extends State<ItemReportScreen> {
                           ),
                           child: Row(
                             children: const [
-                              _TableCell("Product Name", flex: 2, isHeader: true),
+                              _TableCell("Product Name", flex: 1, isHeader: true),
                               _TableCell("Date", flex: 1, isHeader: true),
                               _TableCell("Quantity", flex: 1, isHeader: true),
                               _TableCell("Amount", flex: 1, isHeader: true),
@@ -175,7 +175,7 @@ class _ItemReportScreenState extends State<ItemReportScreen> {
                                 ),
                                 child: Row(
                                   children: [
-                                    _TableCell(order.product?.name ?? '-', flex: 2),
+                                    _TableCell(order.product?.name ?? '-', flex: 1),
                                     _TableCell(
                                         order.createdAt != null
                                             ? _formatDate(order.createdAt!)

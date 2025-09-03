@@ -75,6 +75,7 @@ class BluetoothUtils {
   static Future<void> _showBluetoothEnableDialog(BuildContext context) async {
     return showDialog(
       context: context,
+      barrierDismissible: false,
       builder: (context) => AlertDialog(
         title: const Text("Enable Bluetooth"),
         content: const Text("Bluetooth is required for printing."),
@@ -95,4 +96,5 @@ class BluetoothUtils {
       ),
     );
   }
+
 }
