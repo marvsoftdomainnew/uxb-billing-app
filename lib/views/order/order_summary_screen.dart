@@ -13,9 +13,9 @@ import '../../constants/api_constants.dart';
 import '../../constants/app_colors.dart';
 import '../../constants/app_keys.dart';
 import '../../models/responses/get_product_response.dart';
-import '../../roots/routes.dart';
 import '../../services/sharedpreferences_service.dart';
 import '../../utils/bluetooth_utils.dart';
+import '../../utils/helpers/print_helper.dart';
 import '../../viewmodels/payment_method_controller.dart';
 import '../../services/printer_service.dart';
 
@@ -108,50 +108,6 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                       total: item['total'],
                       itemId: item['itemId'],
                     );
-                    /// 🔄 CHANGED: enabled swipe to delete just uncomment
-                    // return Dismissible(
-                    //   key: Key(item['itemId']),
-                    //   direction: DismissDirection.endToStart,
-                    //   background: Container(
-                    //     alignment: Alignment.centerRight,
-                    //     padding: const EdgeInsets.symmetric(horizontal: 20),
-                    //     color: Colors.redAccent,
-                    //     child: const Icon(Icons.delete, color: Colors.white),
-                    //   ),
-                    //   confirmDismiss: (direction) async {
-                    //     return await DialogUtil.showConfirmDialog(
-                    //       context,
-                    //       title: "Remove Item",
-                    //       content: "Are you sure you want to remove this item from the order?",
-                    //       cancelText: 'No',
-                    //       confirmText: 'Yes',
-                    //       confirmColor: AppColors.alertRed,
-                    //     );
-                    //   },
-                    //   onDismissed: (direction) {
-                    //     _findOrderController.removeItem(item['itemId']); // 🔄 CHANGED
-                    //
-                    //     ScaffoldMessenger.of(context).showSnackBar(
-                    //       SnackBar(
-                    //         content: Text("${item['name']} removed"),
-                    //         action: SnackBarAction(
-                    //           label: "UNDO",
-                    //           onPressed: () {
-                    //             _findOrderController.productDetails.insert(index, item); // 🔄 CHANGED
-                    //           },
-                    //         ),
-                    //       ),
-                    //     );
-                    //   },
-                    //   child: OrderProductCard(
-                    //     name: item['name'],
-                    //     image: item['image'],
-                    //     amount: item['amount'].toString(),
-                    //     quantity: item['quantity'],
-                    //     total: item['total'],
-                    //     itemId: item['itemId'],
-                    //   ),
-                    // );
                   },
                 ),
               ),
@@ -189,12 +145,15 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                     ),
 
                     CustomButton(
-                      text: "Proceed",
+                      text: "Print",
+                      isLoading: _isPrinting,
                       onTap: () async {
+                        if (_isPrinting) return;
                         if (_isAppActive == 0) {
                           _showSubscriptionDialog(context);
                           return;
                         }
+                        setState(() => _isPrinting = true);
                         try {
                           final orderId = _findOrderController.currentOrderId.value;
 
@@ -206,35 +165,15 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                             _paymentMethodController.selectedPaymentMethod.toLowerCase(),
                             orderId,
                           );
-                          // 3️⃣ Show confirmation popup for printing
-                          await showDialog<bool>(
-                            context: context,
-                            barrierDismissible: false, // prevents tap outside dismiss
-                            builder: (_) => WillPopScope(
-                              onWillPop: () async {
-                                Get.offAllNamed(AppRoutes.dashboard);
-                                return false; // Prevents dialog from auto-closing
-                              },
-                              child: AlertDialog(
-                                title: const Text("Print Receipt"),
-                                content: const Text("Do you want to print the receipt?"),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () => Get.offAllNamed(AppRoutes.dashboard),
-                                    child: const Text("Cancel"),
-                                  ),
-                                  TextButton(
-                                    onPressed: () async {
-                                      await _startPrinting(context);
-                                    },
-                                    child: const Text("Print"),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          );
+                          // 3️⃣ start printing
+                          await PrintHelper.startPrinting(context, _findOrderController,
+                              fromBillButton: fromBillButton);
+                          // await _startPrinting(context);
+
                         } catch (e) {
                           Fluttertoast.showToast(msg: "Error: $e");
+                        } finally {
+                          setState(() => _isPrinting = false);
                         }
                       },
                       width: 180,
@@ -345,6 +284,7 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
       ),
     );
   }
+
   void _launchURL(String url) async {
     final uri = Uri.parse(url);
     if (await canLaunchUrl(uri)) {

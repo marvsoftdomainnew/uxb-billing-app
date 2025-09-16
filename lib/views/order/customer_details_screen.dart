@@ -3,10 +3,10 @@ import 'package:uxb/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import '../constants/app_colors.dart';
-import '../constants/app_keys.dart';
-import '../viewmodels/app_state_controller.dart';
-import '../viewmodels/create_order_controller.dart';
+import '../../constants/app_colors.dart';
+import '../../constants/app_keys.dart';
+import '../../viewmodels/app_state_controller.dart';
+import '../../viewmodels/create_order_controller.dart';
 
 class CustomerDetailsScreen extends StatefulWidget {
   const CustomerDetailsScreen({super.key});

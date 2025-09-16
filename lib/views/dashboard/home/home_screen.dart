@@ -37,10 +37,21 @@ class _HomeScreenState extends State<HomeScreen> {
   void _loadData() async {
     await _profileControllar.getProfileData();
     final profile = _profileControllar.userProfile.value;
-    if (profile != null && profile.freeTrial == 0) {
-      _showTrialEndedDialog();
-      return;
+    if (profile != null) {
+      // Agar app active hai, koi bhi card or dilog nahi dikhega
+      if (profile.isAppActive == 1) {
+        await _loadDashboardData();
+        return;
+      }
+      // Agar free trial khatam hai aur app inactive hai
+      if (profile.freeTrial == 0 && profile.isAppActive == 0) {
+        _showTrialEndedDialog();
+        return;
+      }
     }
+    await _loadDashboardData();
+  }
+  Future<void> _loadDashboardData() async {
     await _getDashboardControllar.getDashboardCont();
     await getOrderController.getOrders();
     await checkForUpdate();
@@ -218,7 +229,8 @@ class _HomeScreenState extends State<HomeScreen> {
           final profile = _profileControllar.userProfile.value;
           return Column(
             children: [
-              if (profile?.isAppActive == 0) _buildSubscriptionCard(),
+              if (profile?.isAppActive == 0 && profile?.freeTrial != 0)
+                _buildSubscriptionCard(),
               const SizedBox(height: 16),
               // Full width Today Orders Card
               Padding(
@@ -383,6 +395,7 @@ class _HomeScreenState extends State<HomeScreen> {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }
+
   Widget _buildStatRow(String label, int count) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
@@ -561,6 +574,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+
   Color _getStatusColor(String status) {
     switch (status.toLowerCase()) {
       case 'pending':

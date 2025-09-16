@@ -1,9 +1,9 @@
 class ApiConstants {
   // Base URL
-  // static const String baseUrl = "https://uxbill.com/api/v1";
-  // static const String ImageBaseUrl = "https://uxbill.com/storage/";
-  static const String baseUrl = "https://olive-kangaroo-267574.hostingersite.com/api/v1";
-  static const String ImageBaseUrl = "https://olive-kangaroo-267574.hostingersite.com/storage/";
+  static const String baseUrl = "https://uxbill.com/api/v1";
+  static const String ImageBaseUrl = "https://uxbill.com/storage/";
+  // static const String baseUrl = "https://olive-kangaroo-267574.hostingersite.com/api/v1";
+  // static const String ImageBaseUrl = "https://olive-kangaroo-267574.hostingersite.com/storage/";
 
   // Endpoints
   static const String loginUrl = "$baseUrl/user/login-or-signup-otp-send";

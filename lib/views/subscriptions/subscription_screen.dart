@@ -6,15 +6,15 @@ import 'package:uxb/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
-import '../constants/app_keys.dart';
-import '../models/requests/verify_payment_request.dart';
-import '../models/responses/subscription_response.dart';
-import '../services/sharedpreferences_service.dart';
-import '../utils/snackbar_util.dart';
-import '../viewmodels/create_order_for_payment_controller.dart';
-import '../viewmodels/subscription_controller.dart';
-import '../viewmodels/verify_payment_controller.dart';
-import '../widgets/custom_appBar.dart';
+import '../../constants/app_keys.dart';
+import '../../models/requests/verify_payment_request.dart';
+import '../../models/responses/subscription_response.dart';
+import '../../services/sharedpreferences_service.dart';
+import '../../utils/snackbar_util.dart';
+import '../../viewmodels/create_order_for_payment_controller.dart';
+import '../../viewmodels/subscription_controller.dart';
+import '../../viewmodels/verify_payment_controller.dart';
+import '../../widgets/custom_appBar.dart';
 
 class SubscriptionScreen extends StatefulWidget {
   const SubscriptionScreen({super.key});

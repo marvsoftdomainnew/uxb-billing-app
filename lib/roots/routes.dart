@@ -1,12 +1,12 @@
 import 'package:uxb/views/category/add_category_screen.dart';
-import 'package:uxb/views/complete_profile_screen.dart';
-import 'package:uxb/views/customer_details_screen.dart';
+import 'package:uxb/views/profile/complete_profile_screen.dart';
+import 'package:uxb/views/order/customer_details_screen.dart';
 import 'package:uxb/views/order/order_details_screen.dart';
 import 'package:uxb/views/reports/item_report_screen.dart';
 import 'package:uxb/views/setting/settings_screen.dart';
-import 'package:uxb/views/splashscreen.dart';
-import 'package:uxb/views/subscription_history_screen.dart';
-import 'package:uxb/views/subscription_screen.dart';
+import 'package:uxb/splashscreen.dart';
+import 'package:uxb/views/subscriptions/subscription_history_screen.dart';
+import 'package:uxb/views/subscriptions/subscription_screen.dart';
 import 'package:uxb/views/product/add_product_screen.dart';
 import 'package:uxb/views/auth/login_screen.dart';
 import 'package:uxb/views/auth/otp_verification_screen.dart';

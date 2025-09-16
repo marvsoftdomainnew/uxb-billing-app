@@ -10,9 +10,9 @@ import 'package:image_picker/image_picker.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as path;
-import '../utils/snackbar_util.dart';
-import '../viewmodels/update_profile_controller.dart';
-import '../widgets/custom_image_picker.dart';
+import '../../utils/snackbar_util.dart';
+import '../../viewmodels/update_profile_controller.dart';
+import '../../widgets/custom_image_picker.dart';
 
 class CompleteProfileScreen extends StatefulWidget {
   const CompleteProfileScreen({super.key});
