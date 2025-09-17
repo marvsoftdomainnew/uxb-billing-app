@@ -168,7 +168,6 @@ class _OrderSummaryScreenState extends State<OrderSummaryScreen> {
                           // 3️⃣ start printing
                           await PrintHelper.startPrinting(context, _findOrderController,
                               fromBillButton: fromBillButton);
-                          // await _startPrinting(context);
 
                         } catch (e) {
                           Fluttertoast.showToast(msg: "Error: $e");
