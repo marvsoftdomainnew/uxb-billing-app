@@ -3,6 +3,8 @@ import 'package:uxb/repositorys/complete_order_repository.dart';
 import 'package:uxb/utils/snackbar_util.dart';
 import 'package:get/get.dart';
 
+import 'get_dashboard_controllar.dart';
+
 class CompleteOrderControllar extends GetxController {
 
   final isLoading = false.obs;
@@ -13,6 +15,7 @@ class CompleteOrderControllar extends GetxController {
     try {
       final response = await _repository.completeOrder(CompleteOrderRequest(paymentMode: paymentMode), orderId);
       if (response.status == true) {
+        Get.find<GetDashboardControllar>().getDashboardCont();
         return true;
       } else {
         SnackbarUtil.showError(
